@@ -1,5 +1,6 @@
 import "tokens/spacing.elyx" as Spacing
 import "tokens/colors.elyx" as Colors
+import "tokens/colors.dark.elyx" as colorsdark
 import "design/blocks/videoPlayer.elyx" as videoPlayer
 import "design/controls/slider.elyx" as slider
 import "design/controls/timelineRuler.elyx" as timelineRuler
@@ -17,7 +18,6 @@ import "icons/24 pixels/music-24.svg" as music24
 import "icons/24 pixels/text-24.svg" as text24
 import "design/blocks/sidebar.elyx" as sidebar
 import "icons/24 pixels/notes-24.svg" as notes24
-import "tokens/colors.dark.elyx" as colorsdark
 
 @with-context(theme="dark")
 file {}

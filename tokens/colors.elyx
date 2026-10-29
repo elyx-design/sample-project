@@ -1,7 +1,10 @@
+import "tokens/colors.dark.elyx" as dark
+
 // Defines fixed primitives and palette colors alongside theme-aware neutral,
 // control, surface, status, and gradient tokens.
 file {}
 
+@variants(dark.darkTheme)
 export theme = tokens {
   base: .white,
   baseAlpha50: rgb(100%, 100%, 100%, 50%),
@@ -18,6 +21,7 @@ export theme = tokens {
   contrastAlpha70: rgb(9.8%, 9.8%, 9.8%, 70%)
 }
 
+@variants(dark.darkPalette)
 export palette = tokens {
   blue: rgb(0%, 50.56%, 100%),
   red70: rgb(100%, 10.15%, 17.63%),
@@ -41,12 +45,14 @@ export status = tokens {
   away: rgb(100%, 65.3497%, 0%)
 }
 
+@variants(dark.darkControls)
 export controls = tokens {
   foreground: rgb(98.9987%, 98.9987%, 98.9987%),
   border: rgb(79.9972%, 79.9972%, 79.9972%),
   surface: rgb(89.84%, 89.84%, 89.84%)
 }
 
+@variants(dark.darkSurfaces)
 export surfaces = tokens {
   subtle: rgb(94.9997%, 94.9997%, 94.9997%)
 }
@@ -63,6 +69,7 @@ export primitives = tokens {
   black25: rgb(0%, 0%, 0%, 25%)
 }
 
+@variants(dark.darkGradients)
 export gradients = tokens {
   surfaceTop: .white,
   surfaceBottom: rgb(93.448%, 93.448%, 93.448%),

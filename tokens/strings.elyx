@@ -1,3 +1,6 @@
+import "tokens/strings.fr.elyx" as fr
+
+@variants(fr.actions)
 export actions = tokens {
   follow: "Follow",
   getStarted: "Get Started",
@@ -16,6 +19,7 @@ export actions = tokens {
   scrollDown: "Scroll down"
 }
 
+@variants(fr.forms)
 export forms = tokens {
   accountPrompt: "Use your account to continue.",
   signInTitle: "Sign In",
@@ -26,6 +30,7 @@ export forms = tokens {
   messagePlaceholder: "Write a message"
 }
 
+@variants(fr.navigation)
 export navigation = tokens {
   menu: "Menu",
   product: "Product",
@@ -59,6 +64,7 @@ export navigation = tokens {
   help: "Help"
 }
 
+@variants(fr.status)
 export status = tokens {
   live: "Live",
   liveNow: "Live Now",
@@ -67,6 +73,7 @@ export status = tokens {
   servicesOnline: "All services are online"
 }
 
+@variants(fr.labels)
 export labels = tokens {
   publicProfile: "Public Profile",
   following: "Following",
@@ -92,6 +99,7 @@ export labels = tokens {
   manager: "Manager"
 }
 
+@variants(fr.componentDefaults)
 export componentDefaults = tokens {
   button: "Button",
   title: "Title",
@@ -106,6 +114,7 @@ export componentDefaults = tokens {
   productName: "Product Name"
 }
 
+@variants(fr.stats)
 export stats = tokens {
   books: "Books",
   pages: "Pages",
@@ -113,6 +122,7 @@ export stats = tokens {
   shelves: "Shelves"
 }
 
+@variants(fr.plans)
 export plans = tokens {
   starter: "Starter",
   best: "Best!",
@@ -140,12 +150,14 @@ export plans = tokens {
   hundredGigabytesStorage: "100 GB storage"
 }
 
+@variants(fr.marketing)
 export marketing = tokens {
   newsletterDescription: "Thoughtfully made, page after page. We believe good ideas deserve a place to grow, whether on the shelf or on the screen",
   footerEmailAddress: "Email Address",
   aiDisclaimer: "Overleaf is AI and can make mistakes. Please double-check responses."
 }
 
+@variants(fr.landingPage)
 export landingPage = tokens {
   heroDescription: "Built to grow in the hardest conditions, our tool takes root where others fail. Reliable and resilient, so your work never stops.",
   heroTitle: "Bloom, regardles.",
@@ -159,17 +171,20 @@ export landingPage = tokens {
   collaborationTitle: "Better as a team"
 }
 
+@variants(fr.liveEvent)
 export liveEvent = tokens {
   streamTitle: "Lead cycling duo",
   channelDescription: "Your go-to spot for everything cycling"
 }
 
+@variants(fr.pricingPage)
 export pricingPage = tokens {
   freeRegistration: "Register for free!",
   description: "Flexible pricing for individuals, professionals, and growing teams.",
   title: "Choose the plan that fits your work"
 }
 
+@variants(fr.sampleProject)
 export sampleProject = tokens {
   welcomeTitle: "Welcome to the Elyx sample project",
   welcomeDescription: "This project demonstrates best practices for organizing and building with .elyx files.",
