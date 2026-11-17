@@ -9,6 +9,7 @@ import "design/controls/avatar.elyx" as avatar
 import "design/controls/textField.elyx" as textField
 import "design/controls/divider.elyx" as divider
 
+@variants(loggedInHeader, SiteHeaderVariant, accountHeader)
 export siteHeader = frame : cardBackground.solidFullRadius {
   left: 512px,
   top: 456px,
@@ -20,27 +21,29 @@ export siteHeader = frame : cardBackground.solidFullRadius {
   padding-left: spacing.padding.large,
   padding-bottom: 0px,
   padding-right: spacing.padding.large,
-  layout.align-items: .center,
-  layout.direction: .row,
-  layout.item-gap: spacing.gap.xlarge,
-  layout.justify-content: .space-between,
+  layout.stack.align-items: .center,
+  layout.stack.direction: .row,
+  layout.stack.item-gap: spacing.gap.xlarge,
+  layout.stack.justify-content: .space-between,
   overrides: [
-    insert(small_4, after = .nil),
-    insert(navLinks, after = small_4),
+    insert(brandLogo, after = .nil),
+    insert(navLinks, after = brandLogo),
     insert(headerCta, after = navLinks)
   ],
 
-  small_4 = frame : logo.mediumWordmark {
+  brandLogo = frame : logo.mediumWordmark {
     left: 16px,
     top: 16px
   }
 }
 
+@variants(mutedMenu, iconMenu, mutedIconMenu)
 export menu = frame {
   left: 191px,
   top: 456px,
   width: .auto,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  overflow: .clip,
   children: label,
 
   label = text {
@@ -52,7 +55,6 @@ export menu = frame {
   }
 }
 
-@variant
 mutedMenu = frame : menu {
   left: 191px,
   top: 521px,
@@ -62,18 +64,16 @@ mutedMenu = frame : menu {
   }
 }
 
-@variant
 loggedInHeader = frame : siteHeader {
   left: 512px,
   top: 572px,
   overrides: [insert(headerActionGroup, after = navLinks), remove(headerCta)]
 }
 
-@variant
 iconMenu = frame : menu {
   left: 275px,
   top: 456px,
-  layout.item-gap: spacing.gap.xxsmall,
+  layout.stack.item-gap: spacing.gap.xxsmall,
   overrides: [insert(chevron, after = menu.label)],
 
   chevron = asset {
@@ -86,11 +86,10 @@ iconMenu = frame : menu {
   }
 }
 
-@variant
 mutedIconMenu = frame : menu {
   left: 275px,
   top: 521.6479px,
-  layout.item-gap: spacing.gap.xxsmall,
+  layout.stack.item-gap: spacing.gap.xxsmall,
   overrides: [insert(mutedChevron, after = menu.label)],
 
   label {
@@ -109,8 +108,7 @@ mutedIconMenu = frame : menu {
 
 headerCta = frame {
   height: .auto,
-  layout: {align-items: .center, item-gap: spacing.gap.large},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.large}},
   children: [logInLink, getStartedButton],
 
   logInLink = frame : menu {
@@ -134,8 +132,7 @@ headerCta = frame {
 
 headerActionGroup = frame {
   height: .auto,
-  layout: {justify-content: .end, align-items: .center, item-gap: 40px},
-  overflow: .visible,
+  layout: {stack: {justify-content: .end, align-items: .center, item-gap: 40px}},
   children: [searchField, accountCluster],
 
   searchField = frame : textField.iconPlaceholder {
@@ -151,8 +148,7 @@ headerActionGroup = frame {
 
 accountCluster = frame {
   height: 100%,
-  layout: {align-items: .center, item-gap: spacing.gap.large},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.large}},
   children: [languageMenu, layer],
 
   languageMenu = frame : iconMenu {
@@ -170,7 +166,6 @@ accountCluster = frame {
   }
 }
 
-@variant
 SiteHeaderVariant = frame : siteHeader {
   left: 512px,
   top: 688px,
@@ -180,13 +175,13 @@ SiteHeaderVariant = frame : siteHeader {
   padding-right: 0px,
   border[0]: .nil,
   fill[0]: .nil,
-  layout.direction: .column,
+  layout.stack.direction: .column,
   overrides: [
     insert(bareContent, after = .nil),
     insert(DividerWhite, after = bareContent),
     remove(headerCta),
     remove(navLinks),
-    remove(siteHeader.small_4)
+    remove(siteHeader.brandLogo)
   ],
   shadow[0]: .nil,
 
@@ -207,15 +202,18 @@ bareContent = frame {
   width: 100%,
   height: 100%,
   layout: {
-    justify-content: .space-between,
-    align-items: .center,
-    item-gap: spacing.gap.xlarge
+    stack: {
+      justify-content: .space-between,
+      align-items: .center,
+      item-gap: spacing.gap.xlarge
+    }
   },
+  overflow: .clip,
   padding-left: spacing.padding.xxlarge,
   padding-right: spacing.padding.xxlarge,
-  children: [small_5, bareNav, bareCta],
+  children: [brandLogo, bareNav, bareCta],
 
-  small_5 = frame : logo.mediumWordmark {
+  brandLogo = frame : logo.mediumWordmark {
     left: 452.5px,
     top: 0px
   }
@@ -223,7 +221,8 @@ bareContent = frame {
 
 bareNav = frame {
   height: .auto,
-  layout: {align-items: .center, item-gap: spacing.gap.xlarge},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.xlarge}},
+  overflow: .clip,
   children: [Menu, MenuVariant, bareCompany, bareResources],
 
   Menu = frame : menu {
@@ -265,8 +264,7 @@ bareNav = frame {
 
 bareCta = frame {
   height: .auto,
-  layout: {align-items: .center, item-gap: spacing.gap.large},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.large}},
   children: [bareLogIn, Primary],
 
   bareLogIn = frame : menu {
@@ -288,7 +286,6 @@ bareCta = frame {
   }
 }
 
-@variant
 accountHeader = frame : siteHeader {
   left: 512px,
   top: 804px,
@@ -297,13 +294,13 @@ accountHeader = frame : siteHeader {
   padding-right: 0px,
   border[0]: .nil,
   fill[0]: .nil,
-  layout.direction: .column,
+  layout.stack.direction: .column,
   overrides: [
     insert(accountContent, after = .nil),
     insert(accountDivider, after = accountContent),
     remove(headerCta),
     remove(navLinks),
-    remove(siteHeader.small_4)
+    remove(siteHeader.brandLogo)
   ],
   shadow[0]: .nil,
 
@@ -326,15 +323,18 @@ accountContent = frame {
   width: 100%,
   height: 100%,
   layout: {
-    justify-content: .space-between,
-    align-items: .center,
-    item-gap: spacing.gap.xlarge
+    stack: {
+      justify-content: .space-between,
+      align-items: .center,
+      item-gap: spacing.gap.xlarge
+    }
   },
+  overflow: .clip,
   padding-left: spacing.padding.xxlarge,
   padding-right: spacing.padding.xxlarge,
-  children: [small_6, accountNav, accountActions],
+  children: [brandLogo, accountNav, accountActions],
 
-  small_6 = frame : logo.mediumWordmark {
+  brandLogo = frame : logo.mediumWordmark {
     left: 452.5px,
     top: 0px
   }
@@ -342,7 +342,8 @@ accountContent = frame {
 
 accountNav = frame {
   height: .auto,
-  layout: {align-items: .center, item-gap: spacing.gap.xlarge},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.xlarge}},
+  overflow: .clip,
   children: [accountProduct, accountPricing, accountCompany, accountResources],
 
   accountProduct = frame : menu {
@@ -386,8 +387,7 @@ accountActions = frame {
   left: 361.69px,
   top: 0px,
   height: .auto,
-  layout: {justify-content: .end, align-items: .center, item-gap: 40px},
-  overflow: .visible,
+  layout: {stack: {justify-content: .end, align-items: .center, item-gap: 40px}},
   children: [accountSearch, accountMenu],
 
   accountSearch = frame : textField.iconPlaceholder {
@@ -403,8 +403,7 @@ accountActions = frame {
 
 accountMenu = frame {
   height: 100%,
-  layout: {align-items: .center, item-gap: spacing.gap.large},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.large}},
   children: [accountLanguage, accountAvatar],
 
   accountLanguage = frame : iconMenu {
@@ -424,7 +423,8 @@ accountMenu = frame {
 
 navLinks = frame {
   height: .auto,
-  layout: {align-items: .center, item-gap: spacing.gap.xlarge},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.xlarge}},
+  overflow: .clip,
   children: [navProduct, navPricing, navCompany, navResources],
 
   navProduct = frame : menu {

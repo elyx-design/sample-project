@@ -1,3 +1,4 @@
+import "tokens/colors.elyx" as colors
 import "tokens/spacing.elyx" as Spacing
 import "tokens/typography.elyx" as Typography
 import "tokens/radius.elyx" as radius
@@ -7,10 +8,13 @@ export timelineRuler = frame {
   top: 488px,
   width: 335px,
   layout: {
-    justify-content: .center,
-    align-items: .center,
-    item-gap: Spacing.gap.small
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: Spacing.gap.small
+    }
   },
+  overflow: .clip,
   children: [marker0, marker1, marker2, marker3],
 
   marker0 = frame : timeMarker {
@@ -43,7 +47,8 @@ export timeMarker = frame {
   top: 543.2181px,
   width: 47.5px,
   height: 20px,
-  layout: {direction: .column, item-gap: 3px},
+  layout: {stack: {direction: .column, item-gap: 3px}},
+  overflow: .clip,
   children: [ticks, label],
 
   label = text {
@@ -51,7 +56,7 @@ export timeMarker = frame {
     right: 50.63px,
     width: .auto,
     height: 15px,
-    fill: .white,
+    fill: colors.primitives.white,
     contents: "0",
     font-size: Typography.fontSize.xsmall,
     align: .center
@@ -63,7 +68,8 @@ ticks = frame {
   right: 0px,
   width: 100%,
   height: 4px,
-  layout: {justify-content: .space-between, item-gap: 9.9266px},
+  layout: {stack: {justify-content: .space-between, item-gap: 9.9266px}},
+  overflow: .clip,
   padding-left: 3px,
   children: [
     majorTick,
@@ -79,7 +85,7 @@ ticks = frame {
     top: 0px,
     width: 1px,
     height: 3px,
-    fill: .white,
+    fill: colors.primitives.white,
     type: .rect,
     corner-radius: radius.radius.full
   }
@@ -89,7 +95,7 @@ ticks = frame {
     top: 0px,
     width: 1px,
     height: 2px,
-    fill: .white,
+    fill: colors.primitives.white,
     type: .rect,
     corner-radius: radius.radius.full
   }
@@ -99,7 +105,7 @@ ticks = frame {
     top: 0.39px,
     width: 1px,
     height: 2px,
-    fill: .white,
+    fill: colors.primitives.white,
     type: .rect,
     corner-radius: radius.radius.full
   }
@@ -109,7 +115,7 @@ ticks = frame {
     top: 0.78px,
     width: 1px,
     height: 2px,
-    fill: .white,
+    fill: colors.primitives.white,
     type: .rect,
     corner-radius: radius.radius.full
   }
@@ -119,7 +125,7 @@ ticks = frame {
     top: 1.17px,
     width: 1px,
     height: 2px,
-    fill: .white,
+    fill: colors.primitives.white,
     type: .rect,
     corner-radius: radius.radius.full
   }
@@ -129,7 +135,7 @@ ticks = frame {
     top: 1.56px,
     width: 1px,
     height: 1px,
-    fill: .white,
+    fill: colors.primitives.white,
     type: .rect,
     corner-radius: radius.radius.full
   }

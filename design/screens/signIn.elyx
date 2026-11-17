@@ -18,11 +18,12 @@ export signInScreen = frame {
   top: 147px,
   width: 1440px,
   height: 810px,
-  layout: {direction: .column, align-items: .center, item-gap: 48px},
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 48px}},
   fill: [
     Colors.gradients.surfaceTop,
     {mix-blend-mode: .multiply, image: {ref: desert}}
   ],
+  overflow: .clip,
   padding-top: 0px,
   children: content
 }
@@ -33,12 +34,13 @@ content = frame {
   width: 1280px,
   height: 100%,
   layout: {
-    direction: .column,
-    justify-content: .center,
-    align-items: .center,
-    item-gap: Spacing.gap.huge
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: Spacing.gap.huge
+    }
   },
-  overflow: .visible,
   children: [signInForm, activeUsers, footerLinks],
 
   signInForm = frame : AuthForm.signInForm {
@@ -71,7 +73,8 @@ footerLinks = frame {
   top: 0px,
   width: .auto,
   height: .auto,
-  layout: {align-items: .center, item-gap: 18px},
+  layout: {stack: {align-items: .center, item-gap: 18px}},
+  overflow: .clip,
   children: [privacy, terms, help],
 
   privacy = text {

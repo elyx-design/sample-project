@@ -6,6 +6,7 @@ import "tokens/colors.elyx" as colors
 // borderless, and fully rounded containers.
 file {}
 
+@variants(transparent, none, transparentFullRadius, solidFullRadius)
 export cardBackground = frame {
   left: 80px,
   top: 467px,
@@ -13,7 +14,7 @@ export cardBackground = frame {
   height: .auto,
   min-width: 100px,
   min-height: 60px,
-  layout: {direction: .column, item-gap: Spacing.padding.xlarge},
+  layout: {stack: {direction: .column, item-gap: Spacing.padding.xlarge}},
   fill: colors.theme.base,
   border: {
     color: colors.theme.contrastAlpha25,
@@ -29,11 +30,11 @@ export cardBackground = frame {
     }
   },
   corner-radius: Radius.radius.xlarge,
-  corner-smoothing: 0.6,
+  corner-smoothing: Radius.radius.smoothing,
+  overflow: .clip,
   padding: Spacing.padding.xxlarge
 }
 
-@variant
 transparent = frame : cardBackground {
   left: 80px,
   top: 575px,
@@ -42,7 +43,6 @@ transparent = frame : cardBackground {
   filter[0].type: .background-blur
 }
 
-@variant
 none = frame : cardBackground {
   left: 80px,
   top: 683px,
@@ -51,7 +51,6 @@ none = frame : cardBackground {
   shadow[0]: .nil
 }
 
-@variant
 transparentFullRadius = frame : cardBackground {
   left: 275px,
   top: 575px,
@@ -61,7 +60,6 @@ transparentFullRadius = frame : cardBackground {
   filter[0].type: .background-blur
 }
 
-@variant
 solidFullRadius = frame : cardBackground {
   left: 275.05px,
   top: 467px,

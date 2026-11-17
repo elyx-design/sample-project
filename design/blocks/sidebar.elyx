@@ -23,6 +23,7 @@ import "icons/20 pixels/settings-20.svg" as settings20
 import "icons/20 pixels/dot-20.svg" as dot20
 import "design/controls/sidebarItem.elyx" as sidebarItem
 
+@variants(sidebarLiveEvent)
 export sidebar = frame : cardBackground.transparent {
   left: -123px,
   top: 0px,
@@ -32,28 +33,28 @@ export sidebar = frame : cardBackground.transparent {
   padding-left: 0px,
   padding-bottom: Spacing.padding.small,
   padding-right: 0px,
-  layout.align-items: .center,
-  layout.item-gap: Spacing.gap.large,
-  layout.justify-content: .space-between,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: Spacing.gap.large,
+  layout.stack.justify-content: .space-between,
   overrides: [
     insert(sidebarBody, after = .nil),
     insert(workspaceSelector, after = sidebarBody)
   ]
 }
 
-@variant
 compact = frame {
   left: 498px,
   top: 0px,
   width: 60px,
   height: 456px,
-  layout: {direction: .column, justify-content: .space-between},
+  layout: {stack: {direction: .column, justify-content: .space-between}},
   fill: colors.theme.base,
   border: {
     color: colors.theme.contrastAlpha08,
     visible: .false,
     position: .outside
   },
+  overflow: .clip,
   padding: [Spacing.padding.xlarge, Spacing.padding.medium],
   children: [compactContent, profileAvatar],
 
@@ -66,10 +67,13 @@ compact = frame {
 compactContent = frame {
   width: 100%,
   layout: {
-    direction: .column,
-    justify-content: .center,
-    item-gap: Spacing.gap.xxlarge
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      item-gap: Spacing.gap.xxlarge
+    }
   },
+  overflow: .clip,
   children: [compactLogo, compactNavigation],
 
   compactLogo = frame : logo.medium {
@@ -80,7 +84,8 @@ compactContent = frame {
 
 compactNavigation = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.small},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
+  overflow: .clip,
   slot: .true,
   children: [home, create, folder, cloud, history],
 
@@ -134,10 +139,13 @@ export segmentHeader = frame {
   left: -435px,
   top: 0px,
   layout: {
-    justify-content: .space-between,
-    align-items: .center,
-    item-gap: 39px
+    stack: {
+      justify-content: .space-between,
+      align-items: .center,
+      item-gap: 39px
+    }
   },
+  overflow: .clip,
   children: [segmentTitle, settings20svg],
 
   segmentTitle = text {
@@ -174,11 +182,11 @@ workspaceSelector = frame : selector.Selector {
   selector.Left {
     overrides: [insert(xsmall, after = .nil), remove(selector.Left.small)],
     height: .auto,
-    layout.item-gap: Spacing.gap.small,
+    layout.stack.item-gap: Spacing.gap.small,
 
     smallLeft {
       overrides: [remove(selector.header.smallLeft.smallSubtitle)],
-      layout.item-gap: Spacing.gap.xxsmall,
+      layout.stack.item-gap: Spacing.gap.xxsmall,
 
       smallTitle {
         font-size: Typography.fontSize.small
@@ -198,8 +206,7 @@ workspaceSelector = frame : selector.Selector {
 
 workspaceActions = frame {
   height: .auto,
-  layout: {align-items: .center, item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
   children: [searchIcon, sidebarIcon],
 
   searchIcon = asset {
@@ -221,7 +228,6 @@ workspaceActions = frame {
   }
 }
 
-@variant
 sidebarLiveEvent = frame : sidebar {
   left: 151.53px,
   top: 0px,
@@ -248,14 +254,14 @@ sidebarLiveEvent = frame : sidebar {
 
         secondaryItems {
           overrides: [
-            insert(campaignsItem_11, after = secondaryItems.campaignsItem_6),
-            insert(campaignsItem_12, after = campaignsItem_11)
+            insert(turnTvItem, after = secondaryItems.draftEmailItem),
+            insert(respawnRegretItem, after = turnTvItem)
           ],
 
           @with-variant(sideBarMenuEvent)
-          campaignsItem_6 {
-            sideBarMenuEvent.eventTag_2 {
-              layout.item-gap: Spacing.gap.xsmall,
+          draftEmailItem {
+            sideBarMenuEvent.viewerCount {
+              layout.stack.item-gap: Spacing.gap.xsmall,
 
               viewerCount {
                 contents: "5.1k"
@@ -268,9 +274,9 @@ sidebarLiveEvent = frame : sidebar {
           }
 
           @with-variant(sideBarMenuEvent)
-          campaignsItem_5 {
-            sideBarMenuEvent.eventTag_2 {
-              layout.item-gap: Spacing.gap.xsmall,
+          personalNotesItem {
+            sideBarMenuEvent.viewerCount {
+              layout.stack.item-gap: Spacing.gap.xsmall,
 
               viewerCount {
                 contents: "3.1k"
@@ -283,9 +289,9 @@ sidebarLiveEvent = frame : sidebar {
           }
 
           @with-variant(sideBarMenuEvent)
-          campaignsItem_3 {
-            sideBarMenuEvent.eventTag_2 {
-              layout.item-gap: Spacing.gap.xsmall,
+          reactComponentItem {
+            sideBarMenuEvent.viewerCount {
+              layout.stack.item-gap: Spacing.gap.xsmall,
 
               viewerCount {
                 contents: "9.7k"
@@ -298,9 +304,9 @@ sidebarLiveEvent = frame : sidebar {
           }
 
           @with-variant(sideBarMenuEvent)
-          campaignsItem_4 {
-            sideBarMenuEvent.eventTag_2 {
-              layout.item-gap: Spacing.gap.xsmall,
+          groceryListItem {
+            sideBarMenuEvent.viewerCount {
+              layout.stack.item-gap: Spacing.gap.xsmall,
 
               viewerCount {
                 contents: "21.2k"
@@ -315,7 +321,7 @@ sidebarLiveEvent = frame : sidebar {
           }
         }
 
-        segmentHeader_2 {
+        chatsAndTasksHeading {
           settings20svg {
             display: .hidden
           }
@@ -328,12 +334,12 @@ sidebarLiveEvent = frame : sidebar {
     }
   }
 
-  campaignsItem_11 = frame : sideBarMenuEvent {
+  turnTvItem = frame : sideBarMenuEvent {
     left: 40px,
     top: 164px,
 
-    eventTag_2 {
-      layout.item-gap: Spacing.gap.xsmall,
+    viewerCount {
+      layout.stack.item-gap: Spacing.gap.xsmall,
 
       viewerCount {
         contents: "71.1k"
@@ -345,12 +351,12 @@ sidebarLiveEvent = frame : sidebar {
     }
   }
 
-  campaignsItem_12 = frame : sideBarMenuEvent {
+  respawnRegretItem = frame : sideBarMenuEvent {
     left: 40px,
     top: 192px,
 
-    eventTag_2 {
-      layout.item-gap: Spacing.gap.xsmall,
+    viewerCount {
+      layout.stack.item-gap: Spacing.gap.xsmall,
 
       viewerCount {
         contents: "5.9k"
@@ -363,16 +369,15 @@ sidebarLiveEvent = frame : sidebar {
   }
 }
 
-@variant
-sideBarMenuEvent = frame : sidebarItem.sidebarMenu {
+export sideBarMenuEvent = frame : sidebarItem.sidebarMenu {
   left: -435px,
   top: 68px,
   overflow: .visible,
-  layout.item-gap: Spacing.gap.small,
-  layout.justify-content: .space-between,
+  layout.stack.item-gap: Spacing.gap.small,
+  layout.stack.justify-content: .space-between,
   overrides: [
     insert(eventLabel, after = .nil),
-    insert(eventTag_2, after = eventLabel),
+    insert(viewerCount, after = eventLabel),
     remove(sidebarItem.sidebarMenu.menuLabel),
     remove(sidebarItem.sidebarMenu.menuIcon)
   ],
@@ -386,7 +391,7 @@ sideBarMenuEvent = frame : sidebarItem.sidebarMenu {
     font-style: "Medium"
   }
 
-  eventTag_2 = frame : eventTag {
+  viewerCount = frame : eventTag {
     left: -251px,
     top: 161px,
 
@@ -401,14 +406,15 @@ eventNavigation = frame {
   top: 340px,
   width: 100%,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.small
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.small
+    }
   },
-  overflow: .visible,
-  children: [segmentHeader_3, eventItems],
+  children: [forYouHeading, eventItems],
 
-  segmentHeader_3 = frame : segmentHeader {
+  forYouHeading = frame : segmentHeader {
     left: 10px,
     top: 222px,
     width: 100%,
@@ -427,24 +433,18 @@ eventItems = frame {
   left: 0px,
   top: 236px,
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
   slot: .true,
   padding-left: 0px,
   padding-right: 0px,
-  children: [
-    campaignsItem_7,
-    campaignsItem_8,
-    campaignsItem_9,
-    campaignsItem_10
-  ],
+  children: [pixelDriftItem, chessKingItem, inkAndPixelsItem, paletteRiotItem],
 
-  campaignsItem_7 = frame : sideBarMenuEvent {
+  pixelDriftItem = frame : sideBarMenuEvent {
     left: 20px,
     top: 84px,
 
-    eventTag_2 {
-      layout.item-gap: Spacing.gap.xsmall,
+    viewerCount {
+      layout.stack.item-gap: Spacing.gap.xsmall,
 
       viewerCount {
         contents: "5.5k"
@@ -456,12 +456,12 @@ eventItems = frame {
     }
   }
 
-  campaignsItem_8 = frame : sideBarMenuEvent {
+  chessKingItem = frame : sideBarMenuEvent {
     left: 20px,
     top: 54px,
 
-    eventTag_2 {
-      layout.item-gap: Spacing.gap.xsmall,
+    viewerCount {
+      layout.stack.item-gap: Spacing.gap.xsmall,
 
       viewerCount {
         contents: "1.2k"
@@ -473,12 +473,12 @@ eventItems = frame {
     }
   }
 
-  campaignsItem_9 = frame : sideBarMenuEvent {
+  inkAndPixelsItem = frame : sideBarMenuEvent {
     left: 20px,
     top: 114px,
 
-    eventTag_2 {
-      layout.item-gap: Spacing.gap.xsmall,
+    viewerCount {
+      layout.stack.item-gap: Spacing.gap.xsmall,
 
       viewerCount {
         contents: "13.4k"
@@ -490,12 +490,12 @@ eventItems = frame {
     }
   }
 
-  campaignsItem_10 = frame : sideBarMenuEvent {
+  paletteRiotItem = frame : sideBarMenuEvent {
     left: 20px,
     top: 144px,
 
     @with-variant(eventTagOffline)
-    eventTag_2 {}
+    viewerCount {}
 
     eventLabel {
       contents: "PaletteRiot"
@@ -503,11 +503,13 @@ eventItems = frame {
   }
 }
 
+@variants(eventTagOffline)
 export eventTag = frame {
   left: -435px,
   top: 144px,
-  layout: {justify-content: .center, align-items: .center, item-gap: 7px},
-  overflow: .visible,
+  layout: {
+    stack: {justify-content: .center, align-items: .center, item-gap: 7px}
+  },
   children: [status, viewerCount],
 
   status = shape : avatar.status {
@@ -526,7 +528,6 @@ export eventTag = frame {
   }
 }
 
-@variant
 eventTagOffline = frame : eventTag {
   left: -435px,
   top: 207px,
@@ -544,18 +545,18 @@ sidebarContent = frame {
   width: 100%,
   height: .auto,
   layout: {
-    direction: .column,
-    justify-content: .space-between,
-    item-gap: Spacing.gap.small
+    stack: {
+      direction: .column,
+      justify-content: .space-between,
+      item-gap: Spacing.gap.small
+    }
   },
-  overflow: .visible,
   padding: [0px, Spacing.padding.medium],
   children: brandRow,
 
   brandRow = frame {
     width: 100%,
-    layout: {align-items: .center, item-gap: Spacing.gap.medium},
-    overflow: .visible,
+    layout: {stack: {align-items: .center, item-gap: Spacing.gap.medium}},
     padding: [Spacing.padding.small, 0px],
     children: primaryBrand
   }
@@ -580,8 +581,7 @@ primaryNavigation = frame {
   left: 0px,
   top: 72px,
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
   slot: .true,
   padding-left: 10px,
   padding-right: 10px,
@@ -656,17 +656,17 @@ primaryNavigation = frame {
 sidebarBody = frame {
   width: 100%,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.large
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.large
+    }
   },
-  overflow: .visible,
   children: [sidebarSections, sidebarNavigation],
 
   sidebarSections = frame {
     width: 100%,
-    layout: {direction: .column, item-gap: Spacing.gap.large},
-    overflow: .visible,
+    layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
     padding-left: 0px,
     padding-right: 0px,
     children: sidebarContent
@@ -675,11 +675,12 @@ sidebarBody = frame {
   sidebarNavigation = frame {
     width: 100%,
     layout: {
-      direction: .column,
-      align-items: .center,
-      item-gap: Spacing.gap.xlarge
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: Spacing.gap.xlarge
+      }
     },
-    overflow: .visible,
     children: [primaryNavigation, secondaryNavigation]
   }
 }
@@ -687,16 +688,17 @@ sidebarBody = frame {
 secondaryNavigation = frame {
   width: 100%,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.small
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.small
+    }
   },
-  overflow: .visible,
   padding-left: 10px,
   padding-right: 10px,
-  children: [segmentHeader_2, secondaryItems],
+  children: [chatsAndTasksHeading, secondaryItems],
 
-  segmentHeader_2 = frame : segmentHeader {
+  chatsAndTasksHeading = frame : segmentHeader {
     left: 10px,
     top: 222px,
     width: 100%
@@ -707,14 +709,18 @@ secondaryItems = frame {
   left: 0px,
   top: 236px,
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
   slot: .true,
   padding-left: 0px,
   padding-right: 0px,
-  children: [campaignsItem_4, campaignsItem_3, campaignsItem_5, campaignsItem_6],
+  children: [
+    groceryListItem,
+    reactComponentItem,
+    personalNotesItem,
+    draftEmailItem
+  ],
 
-  campaignsItem_4 = frame : sidebarItem.selected {
+  groceryListItem = frame : sidebarItem.selected {
     left: 20px,
     top: 84px,
     fill[0].color: colors.primitives.blackAlpha05,
@@ -729,7 +735,7 @@ secondaryItems = frame {
     }
   }
 
-  campaignsItem_3 = frame : sidebarItem.sidebarMenu {
+  reactComponentItem = frame : sidebarItem.sidebarMenu {
     left: 20px,
     top: 54px,
 
@@ -743,7 +749,7 @@ secondaryItems = frame {
     }
   }
 
-  campaignsItem_5 = frame : sidebarItem.sidebarMenu {
+  personalNotesItem = frame : sidebarItem.sidebarMenu {
     left: 20px,
     top: 114px,
 
@@ -757,7 +763,7 @@ secondaryItems = frame {
     }
   }
 
-  campaignsItem_6 = frame : sidebarItem.sidebarMenu {
+  draftEmailItem = frame : sidebarItem.sidebarMenu {
     left: 20px,
     top: 144px,
 

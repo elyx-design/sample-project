@@ -3,12 +3,14 @@ import "tokens/spacing.elyx" as Spacing
 import "tokens/typography.elyx" as Typography
 import "tokens/colors.elyx" as Colors
 
+@variants(mediumCenter)
 export mediumLeft = frame {
   left: 524px,
   top: 20px,
   width: 100%,
   height: .auto,
-  layout: {direction: .column, item-gap: Spacing.gap.xxsmall},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.xxsmall}},
+  overflow: .clip,
   children: [mediumTitle, mediumSubtitle],
 
   mediumTitle = text {
@@ -29,11 +31,10 @@ export mediumLeft = frame {
   }
 }
 
-@variant
 mediumCenter = frame : mediumLeft {
   left: 524px,
   top: 166px,
-  layout.align-items: .center,
+  layout.stack.align-items: .center,
 
   mediumSubtitle {
     align: .center
@@ -44,12 +45,14 @@ mediumCenter = frame : mediumLeft {
   }
 }
 
+@variants(smallCenter)
 export smallLeft = frame {
   left: 654px,
   top: 20px,
   width: 100%,
   height: .auto,
-  layout: {direction: .column, item-gap: Spacing.gap.xsmall},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.xsmall}},
+  overflow: .clip,
   children: [smallTitle, smallSubtitle],
 
   smallTitle = text {
@@ -69,11 +72,10 @@ export smallLeft = frame {
   }
 }
 
-@variant
 smallCenter = frame : smallLeft {
   left: 654px,
   top: 166px,
-  layout.align-items: .center,
+  layout.stack.align-items: .center,
 
   smallSubtitle {
     align: .center
@@ -84,12 +86,14 @@ smallCenter = frame : smallLeft {
   }
 }
 
+@variants(largeCenter)
 export largeLeft = frame {
   left: 287.708px,
   top: 21.3172px,
   width: 100%,
   height: .auto,
-  layout: {direction: .column, item-gap: Spacing.gap.xxsmall},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.xxsmall}},
+  overflow: .clip,
   children: [largeTitle, largeSubtitle],
 
   largeTitle = text {
@@ -110,11 +114,10 @@ export largeLeft = frame {
   }
 }
 
-@variant
 largeCenter = frame : largeLeft {
   left: 287.708px,
   top: 166.3172px,
-  layout.align-items: .center,
+  layout.stack.align-items: .center,
 
   largeSubtitle {
     align: .center

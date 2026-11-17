@@ -15,8 +15,8 @@ export signInForm = frame : cardBackground.transparent {
   left: 39px,
   top: 21px,
   padding-top: 48px,
-  layout.align-items: .center,
-  layout.item-gap: 48px,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: 48px,
   overrides: [
     insert(signInLogo, after = .nil),
     insert(content, after = signInLogo)
@@ -31,11 +31,12 @@ export signInForm = frame : cardBackground.transparent {
 content = frame {
   width: 100%,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.xlarge
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.xlarge
+    }
   },
-  overflow: .visible,
   children: [header, credentialFields, options, signInButton],
 
   header = frame : header2.mediumCenter {
@@ -64,8 +65,7 @@ credentialFields = frame {
   left: 0px,
   top: 42.75px,
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.medium},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
   children: [emailField, passwordField],
 
   emailField = frame : TextField.iconPlaceholder {
@@ -94,7 +94,8 @@ options = frame {
   top: 62.75px,
   width: 100%,
   height: .auto,
-  layout: {align-items: .center, item-gap: Spacing.gap.small},
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
+  overflow: .clip,
   children: [rememberToggle, rememberLabel],
 
   rememberToggle = frame : Checkbox.on {

@@ -1,15 +1,17 @@
 import "tokens/radius.elyx" as radius
 import "tokens/colors.elyx" as colors
 
+@variants(thumb, full)
 export slider = frame {
   left: 702px,
   top: 539px,
   width: 203px,
   height: 6px,
-  layout: {align-items: .center},
+  layout: {stack: {align-items: .center}},
   fill: colors.theme.contrastAlpha25,
   filter: {type: .background-blur, radius: 40px},
   corner-radius: radius.radius.full,
+  overflow: .clip,
   padding-left: 1px,
   padding-right: 1px,
   children: track,
@@ -25,7 +27,6 @@ export slider = frame {
   }
 }
 
-@variant
 thumb = frame : slider {
   left: 702px,
   top: 591px,
@@ -43,7 +44,6 @@ thumb = frame : slider {
   }
 }
 
-@variant
 full = frame : slider {
   left: 702px,
   top: 645px,
@@ -66,6 +66,7 @@ export handle = frame {
   top: 539px,
   width: 10px,
   height: 10px,
+  overflow: .clip,
   children: thumbHandle_2,
 
   thumbHandle_2 = shape {

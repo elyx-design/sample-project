@@ -9,19 +9,23 @@ import "design/controls/segmentedControl.elyx" as segmentedControl
 import "icons/24 pixels/group-24.svg" as group24
 import "icons/24 pixels/settings-24.svg" as settings24
 
+@variants(liveChat)
 export chatWindow = frame {
   left: 659px,
   top: 241px,
   width: 327px,
   height: 316px,
   layout: {
-    direction: .column,
-    justify-content: .center,
-    align-items: .center,
-    item-gap: 38px
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 38px
+    }
   },
   fill: colors.theme.baseAlpha50,
   filter: {type: .background-blur, radius: 40px},
+  overflow: .clip,
   padding: [
     Spacing.padding.xxlarge,
     Spacing.padding.medium,
@@ -43,18 +47,19 @@ messageThread = frame {
   width: 100%,
   height: 100%,
   layout: {
-    direction: .column,
-    align-items: .stretch,
-    item-gap: Spacing.gap.xxlarge
+    stack: {
+      direction: .column,
+      align-items: .stretch,
+      item-gap: Spacing.gap.xxlarge
+    }
   },
-  overflow: .visible,
   slot: .true,
   children: [userMessage, replyMessages],
 
   userMessage = frame : chatBubble.user {
     left: 1px,
     top: 0px,
-    layout.justify-content: .end,
+    layout.stack.justify-content: .end,
 
     chatBubble.message {
       messageText {
@@ -67,11 +72,12 @@ messageThread = frame {
 replyMessages = frame {
   width: 100%,
   layout: {
-    direction: .column,
-    align-items: .stretch,
-    item-gap: Spacing.gap.small
+    stack: {
+      direction: .column,
+      align-items: .stretch,
+      item-gap: Spacing.gap.small
+    }
   },
-  overflow: .visible,
   children: [firstReply, secondReply],
 
   firstReply = frame : chatBubble.chatBubble {
@@ -97,7 +103,6 @@ replyMessages = frame {
   }
 }
 
-@variant
 liveChat = frame : chatWindow {
   left: 659px,
   top: 605px,
@@ -107,8 +112,8 @@ liveChat = frame : chatWindow {
   padding-bottom: 0px,
   padding-right: 0px,
   fill[0].color: colors.theme.base,
-  layout.align-items: .start,
-  layout.justify-content: .space-between,
+  layout.stack.align-items: .start,
+  layout.stack.justify-content: .space-between,
   overrides: [
     insert(messageActionGroup, after = .nil),
     insert(footer, after = messageActionGroup),
@@ -118,15 +123,14 @@ liveChat = frame : chatWindow {
 
   messageActionGroup = frame {
     width: 100%,
-    layout: {direction: .column, item-gap: Spacing.gap.xxlarge},
-    overflow: .visible,
+    layout: {stack: {direction: .column, item-gap: Spacing.gap.xxlarge}},
     children: [chatPanel, chat]
   }
 }
 
 chatPanel = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.large},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
   fill: colors.theme.base,
   shadow: {
     drop-shadow: {
@@ -136,7 +140,6 @@ chatPanel = frame {
       spread: 0px
     }
   },
-  overflow: .visible,
   padding: [
     Spacing.padding.large,
     Spacing.padding.medium,
@@ -175,11 +178,12 @@ chatHeader = frame {
   width: 100%,
   height: .auto,
   layout: {
-    justify-content: .space-between,
-    align-items: .center,
-    item-gap: 38px
+    stack: {
+      justify-content: .space-between,
+      align-items: .center,
+      item-gap: 38px
+    }
   },
-  overflow: .visible,
   padding-left: 0px,
   padding-right: 0px,
   children: [chatTitle, onlineStatus],
@@ -196,8 +200,7 @@ chatHeader = frame {
 
 onlineStatus = frame {
   height: 100%,
-  layout: {align-items: .center, item-gap: Spacing.gap.xsmall},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.xsmall}},
   children: [onlineIcon, onlineLabel],
 
   onlineIcon = asset {
@@ -222,8 +225,7 @@ onlineStatus = frame {
 
 chat = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.large},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
   slot: .true,
   padding-left: Spacing.padding.xlarge,
   padding-right: Spacing.padding.xlarge,
@@ -235,13 +237,13 @@ chat = frame {
     width: 100%,
 
     chatBubble.messageActionGroup {
-      messageText_3 {
+      senderName {
         fill[0].color: colors.palette.pink,
         contents: "oasis_rider"
       }
     }
 
-    messageText_2 {
+    liveMessage {
       contents: "This is cycling history right here"
     }
   }
@@ -252,17 +254,17 @@ chat = frame {
     width: 100%,
 
     chatBubble.messageActionGroup {
-      messageText_3 {
+      senderName {
         fill[0].color: colors.palette.purple,
         contents: "Mirage_FC"
       }
 
-      messageText_4 {
+      timestamp {
         contents: "14:12"
       }
     }
 
-    messageText_2 {
+    liveMessage {
       contents: "Chahold this break to the finish please"
     }
   }
@@ -273,17 +275,17 @@ chat = frame {
     width: 100%,
 
     chatBubble.messageActionGroup {
-      messageText_3 {
+      senderName {
         fill[0].color: colors.palette.cyan,
         contents: "joana.rd"
       }
 
-      messageText_4 {
+      timestamp {
         contents: "14:10"
       }
     }
 
-    messageText_2 {
+    liveMessage {
       contents: "that crosswind s going to do damage. 4 so far because of the heat"
     }
   }
@@ -294,17 +296,17 @@ chat = frame {
     width: 100%,
 
     chatBubble.messageActionGroup {
-      messageText_3 {
+      senderName {
         fill[0].color: colors.palette.green,
         contents: "MODYara"
       }
 
-      messageText_4 {
+      timestamp {
         contents: "14:09"
       }
     }
 
-    messageText_2 {
+    liveMessage {
       contents: "he will blow up before the climb"
     }
   }
@@ -316,15 +318,16 @@ footer = frame {
   width: 100%,
   height: .auto,
   layout: {
-    justify-content: .center,
-    align-items: .center,
-    item-gap: Spacing.gap.medium
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: Spacing.gap.medium
+    }
   },
-  overflow: .visible,
   padding: Spacing.padding.medium,
-  children: [messageField_2, settingsButton],
+  children: [messageInput, settingsButton],
 
-  messageField_2 = frame : textField.buttonPlaceholder {
+  messageInput = frame : textField.buttonPlaceholder {
     left: 0px,
     top: -48px,
 

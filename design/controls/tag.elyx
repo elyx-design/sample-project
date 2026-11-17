@@ -7,11 +7,12 @@ import "icons/20 pixels/star-20.svg" as star20
 import "icons/20 pixels/close-20.svg" as close20
 import "icons/20 pixels/status-20.svg" as status20
 
+@variants(labelAndClose, status, iconAndLabel)
 export tagTransparent = frame {
   left: 542px,
   top: 548px,
   height: spacing.size.small,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
   fill: colors.theme.baseAlpha50,
   border: {
     color: colors.theme.contrastAlpha25,
@@ -20,6 +21,7 @@ export tagTransparent = frame {
   },
   filter: {type: .background-blur, radius: 40px},
   corner-radius: radius.radius.full,
+  overflow: .clip,
   padding-left: spacing.padding.medium,
   padding-right: spacing.padding.medium,
   children: label,
@@ -34,12 +36,11 @@ export tagTransparent = frame {
   }
 }
 
-@variant
 labelAndClose = frame : tagTransparent {
   left: 542px,
   top: 700px,
   padding-right: spacing.padding.small,
-  layout.item-gap: spacing.gap.xsmall,
+  layout.stack.item-gap: spacing.gap.xsmall,
   overrides: [insert(closeIcon, after = tagTransparent.label)],
 
   closeIcon = asset {
@@ -52,7 +53,6 @@ labelAndClose = frame : tagTransparent {
   }
 }
 
-@variant
 status = frame : tagTransparent {
   left: 545px,
   top: 776px,
@@ -69,12 +69,11 @@ status = frame : tagTransparent {
   }
 }
 
-@variant
 iconAndLabel = frame : tagTransparent {
   left: 542px,
   top: 624px,
   padding-left: spacing.padding.small,
-  layout.item-gap: spacing.gap.xsmall,
+  layout.stack.item-gap: spacing.gap.xsmall,
   overrides: [insert(tagIcon, after = .nil)],
 
   tagIcon = asset {

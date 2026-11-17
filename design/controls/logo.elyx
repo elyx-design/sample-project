@@ -3,14 +3,24 @@ import "tokens/typography.elyx" as Typography
 import "images/misc/logo.png" as logo2
 import "tokens/colors.elyx" as Colors
 
+@variants(
+  large,
+  extraLarge,
+  medium,
+  extraLargeWordmark,
+  largeWordmark,
+  mediumWordmark,
+  smallWordmark
+)
 export small = frame {
   left: 340px,
   top: 519px,
   width: .auto,
   height: .auto,
-  layout: {align-items: .center},
+  layout: {stack: {align-items: .center}},
   fill: {color: Colors.controls.border, visible: .false},
   corner-radius: 0px,
+  overflow: .clip,
   children: smallArtwork,
 
   smallArtwork = shape {
@@ -23,7 +33,6 @@ export small = frame {
   }
 }
 
-@variant
 large = frame : small {
   left: 340px,
   top: 677px,
@@ -39,7 +48,6 @@ large = frame : small {
   }
 }
 
-@variant
 extraLarge = frame : small {
   left: 340px,
   top: 769px,
@@ -58,7 +66,6 @@ extraLarge = frame : small {
   }
 }
 
-@variant
 medium = frame : small {
   left: 340px,
   top: 597px,
@@ -69,11 +76,10 @@ medium = frame : small {
   }
 }
 
-@variant
 extraLargeWordmark = frame : small {
   left: 475px,
   top: 769px,
-  layout.item-gap: Spacing.gap.xxlarge,
+  layout.stack.item-gap: Spacing.gap.xxlarge,
   overrides: [insert(extraLargeWordmarkLabel, after = small.smallArtwork)],
 
   smallArtwork {
@@ -91,11 +97,10 @@ extraLargeWordmark = frame : small {
   }
 }
 
-@variant
 largeWordmark = frame : small {
   left: 475px,
   top: 677px,
-  layout.item-gap: Spacing.gap.medium,
+  layout.stack.item-gap: Spacing.gap.medium,
   overrides: [insert(largeWordmarkLabel, after = small.smallArtwork)],
 
   smallArtwork {
@@ -113,11 +118,10 @@ largeWordmark = frame : small {
   }
 }
 
-@variant
 mediumWordmark = frame : small {
   left: 475px,
   top: 597px,
-  layout.item-gap: Spacing.gap.small,
+  layout.stack.item-gap: Spacing.gap.small,
   overrides: [insert(mediumWordmarkLabel, after = small.smallArtwork)],
 
   smallArtwork {
@@ -135,11 +139,10 @@ mediumWordmark = frame : small {
   }
 }
 
-@variant
 smallWordmark = frame : small {
   left: 475px,
   top: 519px,
-  layout.item-gap: Spacing.gap.small,
+  layout.stack.item-gap: Spacing.gap.small,
   overrides: [insert(smallWordmarkLabel, after = small.smallArtwork)],
 
   smallWordmarkLabel = text {

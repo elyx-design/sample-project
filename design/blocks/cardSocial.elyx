@@ -20,9 +20,9 @@ export socialCard = frame : cardBackground.transparent {
   padding-left: 0px,
   padding-bottom: 0px,
   padding-right: 0px,
-  layout.align-items: .center,
-  layout.item-gap: Spacing.gap.large,
-  layout.justify-content: .space-between,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: Spacing.gap.large,
+  layout.stack.justify-content: .space-between,
   overrides: [
     insert(cardContent, after = .nil),
     insert(socialFooter, after = cardContent)
@@ -32,9 +32,11 @@ export socialCard = frame : cardBackground.transparent {
     width: 100%,
     height: 100%,
     layout: {
-      direction: .column,
-      align-items: .end,
-      item-gap: Spacing.gap.xxlarge
+      stack: {
+        direction: .column,
+        align-items: .end,
+        item-gap: Spacing.gap.xxlarge
+      }
     },
     fill: {visible: .false, image: {ref: dots}},
     border: {
@@ -53,11 +55,12 @@ socialFooter = frame {
   width: 100%,
   height: .auto,
   layout: {
-    justify-content: .space-between,
-    align-items: .center,
-    item-gap: Spacing.gap.xlarge
+    stack: {
+      justify-content: .space-between,
+      align-items: .center,
+      item-gap: Spacing.gap.xlarge
+    }
   },
-  overflow: .visible,
   padding: Spacing.padding.large,
   children: [followerAvatars, followButton],
 
@@ -79,10 +82,13 @@ socialFooter = frame {
 cardActions = frame {
   width: .auto,
   layout: {
-    justify-content: .end,
-    align-items: .end,
-    item-gap: Spacing.gap.small
+    stack: {
+      justify-content: .end,
+      align-items: .end,
+      item-gap: Spacing.gap.small
+    }
   },
+  overflow: .clip,
   slot: .true,
   children: [favoriteButton, likeButton, closeButton],
 
@@ -115,19 +121,24 @@ profileInfo = frame {
   width: 100%,
   height: 100%,
   layout: {
-    direction: .column,
-    justify-content: .space-between,
-    align-items: .center,
-    item-gap: Spacing.gap.huge
+    stack: {
+      direction: .column,
+      justify-content: .space-between,
+      align-items: .center,
+      item-gap: Spacing.gap.huge
+    }
   },
+  overflow: .clip,
   children: [profileSummary, profileStats],
 
   profileStats = frame {
     width: 100%,
     layout: {
-      justify-content: .space-evenly,
-      align-items: .center,
-      item-gap: Spacing.gap.xxlarge
+      stack: {
+        justify-content: .space-evenly,
+        align-items: .center,
+        item-gap: Spacing.gap.xxlarge
+      }
     },
     children: [followingStat, followersStat, postsStat]
   }
@@ -136,11 +147,12 @@ profileInfo = frame {
 profileSummary = frame {
   width: 100%,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.large
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.large
+    }
   },
-  overflow: .visible,
   children: [profileIdentity, bio],
 
   profileIdentity = frame : userSummary.UserSummaryMVariant {
@@ -171,11 +183,14 @@ followingStat = frame {
   left: 49px,
   top: 367px,
   layout: {
-    direction: .column,
-    justify-content: .center,
-    align-items: .center,
-    item-gap: 3px
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 3px
+    }
   },
+  overflow: .clip,
   children: [followingCount, followingLabel],
 
   followingCount = text {
@@ -202,11 +217,14 @@ followersStat = frame {
   left: 69px,
   top: 387px,
   layout: {
-    direction: .column,
-    justify-content: .center,
-    align-items: .center,
-    item-gap: 3px
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 3px
+    }
   },
+  overflow: .clip,
   children: [followerCount, followersLabel],
 
   followerCount = text {
@@ -233,11 +251,14 @@ postsStat = frame {
   left: 89px,
   top: 407px,
   layout: {
-    direction: .column,
-    justify-content: .center,
-    align-items: .center,
-    item-gap: 3px
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 3px
+    }
   },
+  overflow: .clip,
   children: [postCount, postsLabel],
 
   postCount = text {

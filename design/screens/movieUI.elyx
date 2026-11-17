@@ -25,8 +25,9 @@ export MovieUI = frame {
   top: 257px,
   width: 1440px,
   height: 810px,
-  layout: {direction: .column, align-items: .center},
+  layout: {stack: {direction: .column, align-items: .center}},
   fill: .black,
+  overflow: .clip,
   padding-top: 0px,
   children: [movieBackground, movieHeader, movieContent],
 
@@ -36,8 +37,7 @@ export MovieUI = frame {
     width: 100%,
     height: 687px,
     ignore-stack: .true,
-    fill: {image: {ref: woman}},
-    overflow: .visible
+    fill: {image: {ref: woman}}
   }
 
   movieHeader = frame : siteHeader.accountHeader {
@@ -106,7 +106,7 @@ export MovieUI = frame {
         }
       }
 
-      small_6 {
+      brandLogo {
         mediumWordmarkLabel {
           fill[0].color: colors.theme.base
         }
@@ -119,11 +119,12 @@ movieContent = frame {
   width: 70%,
   height: 100%,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.large
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.large
+    }
   },
-  overflow: .visible,
   padding-top: 0px,
   children: [movieHero, movieTitleRow, contentDivider, movieDetails],
 
@@ -141,8 +142,7 @@ movieContent = frame {
 
   movieDetails = frame {
     width: 100%,
-    layout: {item-gap: Spacing.gap.xxlarge},
-    overflow: .visible,
+    layout: {stack: {item-gap: Spacing.gap.xxlarge}},
     children: [details, gallerySection]
   }
 }
@@ -153,12 +153,13 @@ movieHero = frame {
   width: 100%,
   height: 280px,
   layout: {
-    direction: .column,
-    justify-content: .center,
-    align-items: .center,
-    item-gap: Spacing.gap.large
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: Spacing.gap.large
+    }
   },
-  overflow: .visible,
   padding-top: 0px,
   padding-bottom: 0px,
   children: Play,
@@ -171,8 +172,7 @@ movieHero = frame {
 
 movieTitleRow = frame {
   width: 100%,
-  layout: {justify-content: .space-between},
-  overflow: .visible,
+  layout: {stack: {justify-content: .space-between}},
   children: [movieTitle, movieTags],
 
   movieTitle = text {
@@ -187,8 +187,7 @@ movieTitleRow = frame {
 
 movieTags = frame {
   height: 100%,
-  layout: {item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {item-gap: Spacing.gap.small}},
   children: [genreTag, themeTag],
 
   genreTag = frame : tag.tagTransparent {
@@ -212,8 +211,7 @@ movieTags = frame {
 
 details = frame {
   width: 100%,
-  layout: {item-gap: Spacing.gap.xxlarge},
-  overflow: .visible,
+  layout: {stack: {item-gap: Spacing.gap.xxlarge}},
   children: [movieInfo, aboutSection],
 
   movieInfo = frame : productInfo.productInfo {
@@ -249,11 +247,12 @@ details = frame {
 aboutSection = frame {
   width: 100%,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.large
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.large
+    }
   },
-  overflow: .visible,
   children: [
     synopsisSection,
     detailsDivider,
@@ -276,8 +275,7 @@ aboutSection = frame {
 
   castSections = frame {
     width: 100%,
-    layout: {item-gap: Spacing.gap.large},
-    overflow: .visible,
+    layout: {stack: {item-gap: Spacing.gap.large}},
     children: [starringSection, crewSection]
   }
 
@@ -297,11 +295,12 @@ aboutSection = frame {
 synopsisSection = frame {
   width: 100%,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.small
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.small
+    }
   },
-  overflow: .visible,
   children: [synopsisHeading, synopsisBody],
 
   synopsisHeading = text {
@@ -329,8 +328,7 @@ starringSection = frame {
   left: 20px,
   top: 109px,
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.medium},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
   children: [starringHeading, actors],
 
   starringHeading = text {
@@ -345,16 +343,14 @@ starringSection = frame {
 
   actors = frame {
     width: 100%,
-    layout: {direction: .column, item-gap: Spacing.gap.xsmall},
-    overflow: .visible,
+    layout: {stack: {direction: .column, item-gap: Spacing.gap.xsmall}},
     children: [niaActor, danielActor, simoneActor, graceActor]
   }
 }
 
 niaActor = frame {
   width: 100%,
-  layout: {align-items: .center, item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
   children: [niaAvatar, niaName],
 
   niaAvatar = frame : avatar.xsmallPhoto {
@@ -385,8 +381,7 @@ danielActor = frame {
   left: 20px,
   top: 83px,
   width: 100%,
-  layout: {align-items: .center, item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
   children: [danielAvatar, danielName],
 
   danielAvatar = frame : avatar.xsmallPhoto {
@@ -417,8 +412,7 @@ simoneActor = frame {
   left: 40px,
   top: 103px,
   width: 100%,
-  layout: {align-items: .center, item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
   children: [simoneAvatar, simoneName],
 
   simoneAvatar = frame : avatar.xsmallPhoto {
@@ -449,8 +443,7 @@ graceActor = frame {
   left: 60px,
   top: 123px,
   width: 100%,
-  layout: {align-items: .center, item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
   children: [graceAvatar, graceName],
 
   graceAvatar = frame : avatar.xsmallPhoto {
@@ -481,8 +474,7 @@ crewSection = frame {
   left: 40px,
   top: 129px,
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.medium},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
   children: [crewHeading, crewCredits],
 
   crewHeading = text {
@@ -500,8 +492,7 @@ crewCredits = frame {
   left: 0px,
   top: 31px,
   width: 100%,
-  layout: {item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {item-gap: Spacing.gap.small}},
   children: crewText,
 
   crewText = text {
@@ -527,11 +518,12 @@ ratingsSummary = frame {
   top: 126px,
   width: 100%,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.small
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.small
+    }
   },
-  overflow: .visible,
   children: ratingsText,
 
   ratingsText = text {
@@ -547,8 +539,7 @@ ratingsSummary = frame {
 
 gallerySection = frame {
   height: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.large},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
   children: [galleryHeading, galleryThumbnails],
 
   galleryHeading = text {
@@ -564,8 +555,7 @@ gallerySection = frame {
 
 galleryThumbnails = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
   children: [featuredThumbnail, thumbnailRow],
 
   featuredThumbnail = frame : thumbnailImage.thumbnailVideo {
@@ -582,8 +572,7 @@ galleryThumbnails = frame {
 
 thumbnailRow = frame {
   width: 100%,
-  layout: {item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {item-gap: Spacing.gap.small}},
   children: [secondaryThumbnail, tertiaryThumbnail],
 
   secondaryThumbnail = frame : thumbnailImage.thumbnailImage {

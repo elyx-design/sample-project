@@ -11,7 +11,7 @@ export productGallery = frame : cardBackground.cardBackground {
   top: 240px,
   width: 888px,
   overflow: .visible,
-  layout.item-gap: Spacing.gap.xlarge,
+  layout.stack.item-gap: Spacing.gap.xlarge,
   overrides: [insert(title, after = .nil), insert(productList, after = title)],
 
   title = text {
@@ -27,8 +27,9 @@ export productGallery = frame : cardBackground.cardBackground {
 productList = frame {
   width: 100%,
   height: .auto,
-  layout: {justify-content: .space-between, item-gap: Spacing.gap.xlarge},
-  overflow: .visible,
+  layout: {
+    stack: {justify-content: .space-between, item-gap: Spacing.gap.xlarge}
+  },
   slot: .true,
   children: [designBook, candyBook, seaLifeBook, wildlifeBook],
 
@@ -133,7 +134,7 @@ productList = frame {
 
         productName {
           width: 155px,
-          contents: "Widlife"
+          contents: "Wildlife"
         }
       }
     }

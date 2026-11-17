@@ -16,8 +16,9 @@ export liveEvent = frame {
   top: -511px,
   width: 1440px,
   height: 810px,
-  layout: {direction: .column, align-items: .center},
+  layout: {stack: {direction: .column, align-items: .center}},
   fill: colors.theme.base,
+  overflow: .clip,
   children: [eventHeader, eventContent],
 
   eventHeader = frame : siteHeader.accountHeader {
@@ -65,9 +66,8 @@ eventContent = frame {
   top: 0px,
   width: 100%,
   height: 100%,
-  layout: {direction: .row},
+  layout: {stack: {}},
   corner-radius: 0px,
-  overflow: .visible,
   children: [eventSidebar, eventVideo, eventChat],
 
   eventSidebar = frame : sideBar.sidebarLiveEvent {
@@ -92,7 +92,13 @@ eventVideo = frame {
   top: 0px,
   width: 65%,
   height: 100%,
-  layout: {direction: .column, align-items: .end, item-gap: Spacing.gap.xxsmall},
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .end,
+      item-gap: Spacing.gap.xxsmall
+    }
+  },
   overflow: .scroll,
   children: [videoPlayerView, aboutSection],
 
@@ -138,11 +144,10 @@ aboutSection = frame {
   top: 654px,
   width: 100%,
   height: 320px,
-  layout: {direction: .column, item-gap: Spacing.gap.xxlarge},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.xxlarge}},
   fill: {image: {ref: bikeBGBanner}},
   corner-radius: radius.radius.small,
   corner-smoothing: radius.radius.smoothing,
-  overflow: .visible,
   padding: Spacing.padding.xlarge,
   children: [channelSummary, actionButtons],
 
@@ -168,8 +173,7 @@ aboutSection = frame {
 
 actionButtons = frame {
   width: 100%,
-  layout: {item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {item-gap: Spacing.gap.small}},
   children: [followButton, giftButton, subscribeButton],
 
   followButton = frame : button.small {

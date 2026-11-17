@@ -9,12 +9,23 @@ import "icons/20 pixels/arrowUp-20.svg" as arrowUp20
 import "icons/24 pixels/search-24.svg" as search24
 import "icons/20 pixels/emoji-20.svg" as emoji20
 
+@variants(
+  placeholder,
+  focused,
+  error,
+  withIcon,
+  iconPlaceholder,
+  iconFocused,
+  iconError,
+  withButton,
+  buttonPlaceholder
+)
 export textField = frame {
   left: 869px,
   top: 770px,
   width: 100%,
   height: Spacing.size.medium,
-  layout: {align-items: .center, item-gap: Spacing.gap.xsmall},
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.xsmall}},
   fill: Colors.theme.base,
   border: {
     color: Colors.theme.contrastAlpha25,
@@ -22,6 +33,7 @@ export textField = frame {
     position: .outside
   },
   corner-radius: Radius.radius.full,
+  overflow: .clip,
   padding-left: Spacing.gap.large,
   padding-right: Spacing.gap.large,
   children: label,
@@ -36,7 +48,6 @@ export textField = frame {
   }
 }
 
-@variant
 placeholder = frame : textField {
   left: 869px,
   top: 850px,
@@ -46,7 +57,6 @@ placeholder = frame : textField {
   }
 }
 
-@variant
 focused = frame : textField {
   left: 869px,
   top: 930px,
@@ -55,7 +65,6 @@ focused = frame : textField {
   border[0].width: 1.5px
 }
 
-@variant
 error = frame : textField {
   left: 869px,
   top: 1010px,
@@ -68,7 +77,6 @@ error = frame : textField {
   }
 }
 
-@variant
 withIcon = frame : textField {
   left: 989.73px,
   top: 770px,
@@ -86,7 +94,6 @@ withIcon = frame : textField {
   }
 }
 
-@variant
 iconPlaceholder = frame : textField {
   left: 988.65px,
   top: 850px,
@@ -108,7 +115,6 @@ iconPlaceholder = frame : textField {
   }
 }
 
-@variant
 iconFocused = frame : textField {
   left: 987.9291px,
   top: 930px,
@@ -128,7 +134,6 @@ iconFocused = frame : textField {
   }
 }
 
-@variant
 iconError = frame : textField {
   left: 988.2896px,
   top: 1010px,
@@ -152,12 +157,11 @@ iconError = frame : textField {
   }
 }
 
-@variant
 withButton = frame : textField {
   left: 1139px,
   top: 770px,
   padding-right: Spacing.padding.xsmall,
-  layout.justify-content: .space-between,
+  layout.stack.justify-content: .space-between,
   overrides: [insert(submitButton, after = textField.label)],
 
   submitButton = frame : button.smallPrimaryRounded {
@@ -170,12 +174,11 @@ withButton = frame : textField {
   }
 }
 
-@variant
 buttonPlaceholder = frame : textField {
   left: 1142.4px,
   top: 850px,
   padding-right: Spacing.padding.xsmall,
-  layout.justify-content: .space-between,
+  layout.stack.justify-content: .space-between,
   overrides: [insert(inputActionGroup, after = textField.label)],
 
   label {
@@ -185,8 +188,7 @@ buttonPlaceholder = frame : textField {
 
 inputActionGroup = frame {
   height: .auto,
-  layout: {align-items: .center, item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
   children: [small, placeholderButton],
 
   small = frame : button.smallIcon {

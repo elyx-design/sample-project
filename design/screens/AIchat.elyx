@@ -12,11 +12,12 @@ export AIChat = frame {
   top: 303px,
   width: 1440px,
   height: 810px,
-  layout: {align-items: .center},
+  layout: {stack: {align-items: .center}},
   fill: [
     colors.gradients.surfaceTop,
     {mix-blend-mode: .multiply, image: {ref: waves}}
   ],
+  overflow: .clip,
   padding: Spacing.padding.medium,
   children: [chatSidebar, layer1],
 
@@ -43,12 +44,13 @@ layer1 = frame {
   width: 100%,
   height: 100%,
   layout: {
-    direction: .column,
-    justify-content: .space-between,
-    align-items: .center,
-    item-gap: Spacing.gap.large
+    stack: {
+      direction: .column,
+      justify-content: .space-between,
+      align-items: .center,
+      item-gap: Spacing.gap.large
+    }
   },
-  overflow: .visible,
   padding-top: 120px,
   padding-bottom: 48px,
   children: [AIChat.chatBackdrop, chatPanel, bottomBar],
@@ -62,11 +64,12 @@ layer1 = frame {
 bottomBar = frame {
   width: 100%,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.large
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.large
+    }
   },
-  overflow: .visible,
   children: [composer, aiDisclaimer],
 
   composer = frame : chatAIComposer.chatAIComposer {

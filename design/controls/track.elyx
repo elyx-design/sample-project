@@ -11,10 +11,11 @@ export track = frame {
   top: 518px,
   width: 361px,
   height: spacing.size.medium,
-  layout: {justify-content: .space-between, align-items: .center},
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
   fill: colors.palette.limeBright,
-  border: {color: rgb(0%, 0%, 0%, 25%), width: 0.5px, position: .outside},
+  border: {color: colors.primitives.black25, width: 0.5px, position: .outside},
   corner-radius: radius.radius.xsmall,
+  overflow: .clip,
   padding: [spacing.padding.xsmall, 0px],
   children: [startHandle, content, endHandle]
 }
@@ -24,7 +25,8 @@ startHandle = frame {
   top: 32px,
   width: 12px,
   height: spacing.size.small,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  overflow: .clip,
   children: startGrip,
 
   startGrip = shape {
@@ -32,7 +34,7 @@ startHandle = frame {
     top: 532px,
     width: 2px,
     height: 16px,
-    fill: rgb(0%, 0%, 0%, 25%),
+    fill: colors.primitives.black25,
     type: .rect,
     corner-radius: radius.radius.full
   }
@@ -41,20 +43,21 @@ startHandle = frame {
 content = frame {
   width: 100%,
   height: 100%,
-  layout: {justify-content: .space-between, align-items: .center},
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  overflow: .clip,
   children: [left, dateLabel],
 
   left = frame {
     height: .auto,
-    layout: {align-items: .center},
-    overflow: .visible,
+    layout: {stack: {align-items: .center}},
     children: label
   }
 }
 
 label = frame {
   height: 100%,
-  layout: {align-items: .center, item-gap: spacing.gap.xxsmall},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.xxsmall}},
+  overflow: .clip,
   children: [typeIcon, trackName],
 
   typeIcon = asset {
@@ -80,7 +83,8 @@ dateLabel = frame {
   left: 128px,
   top: 20px,
   height: .auto,
-  layout: {align-items: .center, item-gap: spacing.gap.xxsmall},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.xxsmall}},
+  overflow: .clip,
   children: [dateIcon, dateText],
 
   dateIcon = asset {
@@ -88,14 +92,14 @@ dateLabel = frame {
     top: 522px,
     width: 24px,
     height: 24px,
-    fill: rgb(0%, 0%, 0%, 25%),
+    fill: colors.primitives.black25,
     contents: calendar24
   }
 
   dateText = text {
     left: 263px,
     top: 553px,
-    fill: rgb(0%, 0%, 0%, 25%),
+    fill: colors.primitives.black25,
     contents: "8 Jul",
     font-size: typography.fontSize.small,
     font-style: "SemiBold"
@@ -105,7 +109,8 @@ dateLabel = frame {
 endHandle = frame {
   width: 12px,
   height: 100%,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  overflow: .clip,
   children: endGrip,
 
   endGrip = shape {
@@ -113,7 +118,7 @@ endHandle = frame {
     top: 532px,
     width: 2px,
     height: 16px,
-    fill: rgb(0%, 0%, 0%, 25%),
+    fill: colors.primitives.black25,
     type: .rect,
     corner-radius: radius.radius.full
   }

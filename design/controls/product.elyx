@@ -5,6 +5,7 @@ import "images/misc/book4.png" as book4
 import "images/misc/book5.png" as book5
 import "tokens/radius.elyx" as radius
 
+@variants(productFive, productFour, productThree, productTwo)
 export product = frame {
   left: 409.71px,
   top: 494px,
@@ -12,7 +13,6 @@ export product = frame {
   height: 211px,
   corner-radius: radius.radius.smoothing,
   corner-smoothing: radius.radius.smoothing,
-  overflow: .visible,
   children: coverOne,
 
   coverOne = shape {
@@ -25,7 +25,6 @@ export product = frame {
   }
 }
 
-@variant
 productFive = frame : product {
   left: 1162px,
   top: 494px,
@@ -41,7 +40,6 @@ productFive = frame : product {
   }
 }
 
-@variant
 productFour = frame : product {
   left: 976.71px,
   top: 494px,
@@ -57,7 +55,6 @@ productFour = frame : product {
   }
 }
 
-@variant
 productThree = frame : product {
   left: 780px,
   top: 494px,
@@ -73,7 +70,6 @@ productThree = frame : product {
   }
 }
 
-@variant
 productTwo = frame : product {
   left: 594.71px,
   top: 494px,

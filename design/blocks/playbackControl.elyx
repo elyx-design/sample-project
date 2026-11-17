@@ -19,9 +19,9 @@ export playbackControl = frame : cardBackground.none {
   padding-left: 0px,
   padding-bottom: 0px,
   padding-right: 0px,
-  layout.align-items: .center,
-  layout.direction: .row,
-  layout.item-gap: spacing.gap.medium,
+  layout.stack.align-items: .center,
+  layout.stack.direction: .row,
+  layout.stack.item-gap: spacing.gap.medium,
   overrides: [
     insert(scrubber, after = .nil),
     insert(playbackTime, after = scrubber),
@@ -40,7 +40,8 @@ export playbackControl = frame : cardBackground.none {
 
 tools = frame {
   height: 100%,
-  layout: {align-items: .center},
+  layout: {stack: {align-items: .center}},
+  overflow: .clip,
   slot: .true,
   children: [settingsButton, likeButton, moreButton],
 
@@ -75,7 +76,8 @@ tools = frame {
 scrubber = frame {
   width: 100%,
   height: 100%,
-  layout: {align-items: .center, item-gap: spacing.gap.xxsmall},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.xxsmall}},
+  overflow: .clip,
   children: [playButton, progressSlider],
 
   playButton = frame : button.smallIcon {

@@ -8,11 +8,12 @@ export Selector = frame {
   left: 268px,
   top: 443px,
   layout: {
-    justify-content: .space-between,
-    align-items: .center,
-    item-gap: 15px
+    stack: {
+      justify-content: .space-between,
+      align-items: .center,
+      item-gap: 15px
+    }
   },
-  overflow: .visible,
   children: [Left, selectionIcon],
 
   selectionIcon = asset {
@@ -27,8 +28,7 @@ export Selector = frame {
 
 Left = frame {
   height: 100%,
-  layout: {align-items: .center, item-gap: 15px},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: 15px}},
   children: [small, smallLeft],
 
   small = frame : avatar.smallPhoto {

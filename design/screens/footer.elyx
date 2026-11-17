@@ -8,11 +8,12 @@ export Footer = frame {
   top: 312px,
   width: 1440px,
   height: 810px,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
   fill: [
     colors.gradients.surfaceTop,
     {mix-blend-mode: .multiply, image: {ref: plain}}
   ],
+  overflow: .clip,
   padding-top: 0px,
   padding-left: spacing.padding.xxlarge,
   padding-right: spacing.padding.xxlarge,

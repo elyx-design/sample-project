@@ -7,11 +7,11 @@ import "tokens/radius.elyx" as radius
 import "images/profileImgs/005.jpg" as module
 import "images/profileImgs/001.jpg" as module4
 
+@variants(user, liveBubble)
 export chatBubble = frame {
   left: 602px,
   top: 476px,
-  layout: {align-items: .center, item-gap: spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.small}},
   children: [profileAvatar, message],
 
   profileAvatar = frame : avatar.smallPhoto {
@@ -28,11 +28,10 @@ export chatBubble = frame {
   }
 }
 
-@variant
 user = frame : chatBubble {
   left: 602px,
   top: 560px,
-  layout.justify-content: .end,
+  layout.stack.justify-content: .end,
   overrides: [move(message, after = .nil)],
 
   profileAvatar {
@@ -50,21 +49,20 @@ user = frame : chatBubble {
   }
 }
 
-@variant
 liveBubble = frame : chatBubble {
   left: 602px,
   top: 644px,
-  layout.align-items: .start,
-  layout.direction: .column,
-  layout.item-gap: spacing.gap.xsmall,
+  layout.stack.align-items: .start,
+  layout.stack.direction: .column,
+  layout.stack.item-gap: spacing.gap.xsmall,
   overrides: [
     insert(messageActionGroup, after = .nil),
-    insert(messageText_2, after = messageActionGroup),
+    insert(liveMessage, after = messageActionGroup),
     remove(message),
     remove(chatBubble.profileAvatar)
   ],
 
-  messageText_2 = text {
+  liveMessage = text {
     left: 0px,
     top: 30.5px,
     width: 100%,
@@ -76,11 +74,10 @@ liveBubble = frame : chatBubble {
 
 messageActionGroup = frame {
   width: 100%,
-  layout: {align-items: .end, item-gap: spacing.gap.small},
-  overflow: .visible,
-  children: [messageText_3, messageText_4],
+  layout: {stack: {align-items: .end, item-gap: spacing.gap.small}},
+  children: [senderName, timestamp],
 
-  messageText_3 = text {
+  senderName = text {
     left: 0px,
     top: 5.5px,
     fill: colors.theme.contrastStrongest,
@@ -88,7 +85,7 @@ messageActionGroup = frame {
     font-style: "Bold"
   }
 
-  messageText_4 = text {
+  timestamp = text {
     left: 20px,
     top: 25.5px,
     fill: colors.theme.contrastAlpha25,
@@ -103,9 +100,10 @@ message = frame {
   top: 0px,
   width: .auto,
   height: spacing.size.medium,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
   fill: colors.theme.contrastAlpha08,
   corner-radius: radius.radius.full,
+  overflow: .clip,
   padding-left: spacing.padding.medium,
   padding-right: spacing.padding.medium,
   children: messageText,

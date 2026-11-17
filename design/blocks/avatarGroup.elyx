@@ -7,12 +7,12 @@ import "images/profileImgs/002.jpg" as module6
 import "images/profileImgs/003.jpg" as module7
 import "images/profileImgs/004.jpg" as module8
 
+@variants(labelRight, labelBottom, labelTop)
 export avatarGroup = frame {
   left: 484px,
   top: 511px,
   width: 140px,
-  layout: {align-items: .center},
-  overflow: .visible,
+  layout: {stack: {align-items: .center}},
   children: baseStack
 }
 
@@ -21,7 +21,6 @@ baseStack = frame {
   top: 0px,
   width: 140px,
   height: Spacing.size.medium,
-  overflow: .visible,
   children: [
     baseFifthPhoto,
     baseFourthPhoto,
@@ -96,12 +95,11 @@ baseStack = frame {
   }
 }
 
-@variant
 labelRight = frame : avatarGroup {
   left: 484px,
   top: 595px,
   width: .auto,
-  layout.item-gap: Spacing.gap.small,
+  layout.stack.item-gap: Spacing.gap.small,
   overrides: [
     insert(rightStack, after = .nil),
     insert(rightCount, after = rightStack),
@@ -109,13 +107,12 @@ labelRight = frame : avatarGroup {
   ]
 }
 
-@variant
 labelBottom = frame : avatarGroup {
   left: 487.3293px,
   top: 679px,
   width: .auto,
-  layout.direction: .column,
-  layout.item-gap: Spacing.gap.small,
+  layout.stack.direction: .column,
+  layout.stack.item-gap: Spacing.gap.small,
   overrides: [
     insert(bottomStack, after = .nil),
     insert(bottomCount, after = bottomStack),
@@ -126,7 +123,8 @@ labelBottom = frame : avatarGroup {
 rightCount = frame {
   left: 148px,
   top: 9.5px,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  overflow: .clip,
   children: rightCountText,
 
   rightCountText = text {
@@ -144,7 +142,6 @@ bottomStack = frame {
   top: 0px,
   width: 140px,
   height: Spacing.size.medium,
-  overflow: .visible,
   children: [
     bottomFifthPhoto,
     bottomFourthPhoto,
@@ -222,7 +219,8 @@ bottomStack = frame {
 bottomCount = frame {
   left: 148px,
   top: 9.5px,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  overflow: .clip,
   children: bottomCountText,
 
   bottomCountText = text {
@@ -235,13 +233,12 @@ bottomCount = frame {
   }
 }
 
-@variant
 labelTop = frame : avatarGroup {
   left: 484px,
   top: 788px,
-  layout.align-items: .start,
-  layout.direction: .column,
-  layout.item-gap: Spacing.gap.xsmall,
+  layout.stack.align-items: .start,
+  layout.stack.direction: .column,
+  layout.stack.item-gap: Spacing.gap.xsmall,
   overrides: [
     insert(title, after = .nil),
     insert(topStack, after = title),
@@ -254,7 +251,6 @@ topStack = frame {
   top: 0px,
   width: 140px,
   height: Spacing.size.medium,
-  overflow: .visible,
   children: [
     topFifthPhoto,
     topFourthPhoto,
@@ -334,7 +330,6 @@ rightStack = frame {
   top: 0px,
   width: 140px,
   height: Spacing.size.medium,
-  overflow: .visible,
   children: [
     rightFifthPhoto,
     rightFourthPhoto,
@@ -412,7 +407,8 @@ rightStack = frame {
 title = frame {
   left: 65px,
   top: 9.5px,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  overflow: .clip,
   children: titleText,
 
   titleText = text {

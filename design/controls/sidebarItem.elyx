@@ -4,8 +4,8 @@ import "tokens/colors.elyx" as colors
 import "tokens/spacing.elyx" as Spacing
 import "tokens/typography.elyx" as Typography
 import "tokens/strings.elyx" as strings
+import "design/blocks/sidebar.elyx" as sidebarVariants
 
-@variant
 selected = frame : sidebarMenu {
   left: -492px,
   top: 76px,
@@ -13,12 +13,14 @@ selected = frame : sidebarMenu {
   fill[0].color: colors.theme.contrastAlpha25
 }
 
+@variants(sidebarVariants.sideBarMenuEvent, selected)
 export sidebarMenu = frame {
   left: -492px,
   top: 0px,
   width: 100%,
   height: Spacing.size.small,
-  layout: {align-items: .center, item-gap: Spacing.gap.xsmall},
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.xsmall}},
+  overflow: .clip,
   padding-left: Spacing.padding.small,
   padding-right: Spacing.padding.small,
   children: [menuIcon, menuLabel],

@@ -14,15 +14,18 @@ export pricingPage = frame {
   width: 1440px,
   height: 810px,
   layout: {
-    direction: .column,
-    justify-content: .center,
-    align-items: .center,
-    item-gap: 34px
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 34px
+    }
   },
   fill: [
     colors.gradients.surfaceTop,
     {mix-blend-mode: .multiply, image: {ref: sea}}
   ],
+  overflow: .clip,
   children: [pricingHeader, pricingCards],
 
   pricingHeader = frame : header.mediumCenter {
@@ -43,7 +46,7 @@ export pricingPage = frame {
 pricingCards = frame {
   left: 125.5px,
   top: 202px,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
   fill: colors.theme.baseAlpha50,
   border: {
     color: colors.theme.contrastAlpha25,
@@ -60,6 +63,7 @@ pricingCards = frame {
   },
   filter: {type: .background-blur, radius: 40px},
   corner-radius: Radius.radius.xlarge,
+  overflow: .clip,
   padding: Spacing.padding.medium,
   children: [freePlan, proPlan, businessPlan],
 

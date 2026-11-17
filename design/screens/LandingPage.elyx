@@ -26,7 +26,7 @@ export LandingPage = frame {
   top: 137px,
   width: 1440px,
   height: 810px,
-  layout: {direction: .column, align-items: .center, item-gap: 248px},
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 248px}},
   fill: [colors.theme.base, {mix-blend-mode: .multiply, image: {ref: night}}],
   overflow: .scroll,
   padding-top: Spacing.padding.xxlarge,
@@ -36,8 +36,7 @@ export LandingPage = frame {
 
 top = frame {
   width: 100%,
-  layout: {direction: .column, align-items: .center, item-gap: 96px},
-  overflow: .visible,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 96px}},
   children: [pageHeader, heroContent],
 
   pageHeader = frame : siteHeader.siteHeader {
@@ -69,8 +68,13 @@ top = frame {
 
 heroContent = frame {
   width: 100%,
-  layout: {direction: .column, align-items: .center, item-gap: Spacing.gap.huge},
-  overflow: .visible,
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.huge
+    }
+  },
   children: [heroHeading, heroActions],
 
   heroHeading = frame : header.largeCenter {
@@ -92,11 +96,12 @@ heroContent = frame {
 heroActions = frame {
   width: 100%,
   layout: {
-    justify-content: .center,
-    align-items: .center,
-    item-gap: Spacing.gap.xlarge
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: Spacing.gap.xlarge
+    }
   },
-  overflow: .visible,
   children: [getStartedButton, watchDemoLabel],
 
   getStartedButton = frame : button.medium {
@@ -119,8 +124,13 @@ heroActions = frame {
 
 featureSection = frame {
   width: 100%,
-  layout: {direction: .column, align-items: .center, item-gap: Spacing.gap.huge},
-  overflow: .visible,
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.huge
+    }
+  },
   children: [bottom, base],
 
   bottom = frame {
@@ -128,8 +138,7 @@ featureSection = frame {
     top: 840px,
     width: 60%,
     height: .auto,
-    layout: {align-items: .center, item-gap: Spacing.gap.xxlarge},
-    overflow: .visible,
+    layout: {stack: {align-items: .center, item-gap: Spacing.gap.xxlarge}},
     children: [layer1, layer2, layer3]
   }
 
@@ -157,11 +166,10 @@ layer1 = frame {
   top: 0px,
   width: 100%,
   height: 100%,
-  layout: {item-gap: Spacing.gap.medium},
+  layout: {stack: {item-gap: Spacing.gap.medium}},
   fill: colors.theme.baseAlpha50,
   filter: {type: .background-blur, radius: 40px},
   corner-radius: Radius.radius.medium,
-  overflow: .visible,
   padding: Spacing.padding.large,
   children: [directIcon, directHeader],
 
@@ -192,11 +200,10 @@ layer2 = frame {
   top: 0px,
   width: 100%,
   height: 100%,
-  layout: {item-gap: Spacing.gap.medium},
+  layout: {stack: {item-gap: Spacing.gap.medium}},
   fill: colors.theme.baseAlpha50,
   filter: {type: .background-blur, radius: 40px},
   corner-radius: Radius.radius.medium,
-  overflow: .visible,
   padding: Spacing.padding.large,
   children: [reliabilityIcon, steadyHeader],
 
@@ -227,11 +234,10 @@ layer3 = frame {
   top: 0px,
   width: 100%,
   height: 100%,
-  layout: {item-gap: Spacing.gap.medium},
+  layout: {stack: {item-gap: Spacing.gap.medium}},
   fill: colors.theme.baseAlpha50,
   filter: {type: .background-blur, radius: 40px},
   corner-radius: Radius.radius.medium,
-  overflow: .visible,
   padding: Spacing.padding.large,
   children: [collaborationIcon, teamHeader],
 
@@ -259,8 +265,7 @@ layer3 = frame {
 
 gallerySection = frame {
   width: 100%,
-  layout: {direction: .column, align-items: .center, item-gap: 96px},
-  overflow: .visible,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 96px}},
   children: [galleryHeading, galleryGrid],
 
   galleryHeading = frame : header.largeCenter {

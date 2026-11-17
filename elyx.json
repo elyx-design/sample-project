@@ -1,5 +1,16 @@
 {
+  "defaults": {
+    "text": {
+      "font": {
+        "family": "Inter",
+        "style": "Regular"
+      }
+    }
+  },
   "assets": {
-    "include": ["images", "icons"]
+    "include": [
+      "images",
+      "icons"
+    ]
   }
 }

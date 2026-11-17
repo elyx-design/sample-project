@@ -4,14 +4,16 @@ import "tokens/spacing.elyx" as Spacing
 import "tokens/typography.elyx" as Typography
 import "tokens/radius.elyx" as Radius
 
+@variants(small)
 export medium = frame {
   left: 623px,
   top: 656px,
   width: 100%,
   height: Spacing.size.medium,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
   fill: Colors.controls.surface,
   corner-radius: Radius.radius.full,
+  overflow: .clip,
   padding: Spacing.padding.xsmall,
   children: [leadingSegment, middleSegment, trailingSegment],
 
@@ -34,12 +36,13 @@ export medium = frame {
   }
 }
 
+@variants(mediumInactive, smallInactive, smallSelected)
 export mediumSelected = frame {
   left: 623px,
   top: 736px,
   width: .auto,
   height: Spacing.size.small,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
   fill: {
     linear-gradient: {
       angle: 180deg,
@@ -65,7 +68,6 @@ export mediumSelected = frame {
     }
   },
   corner-radius: Radius.radius.full,
-  overflow: .visible,
   padding-left: Spacing.padding.medium,
   padding-right: Spacing.padding.medium,
   children: label,
@@ -80,7 +82,6 @@ export mediumSelected = frame {
   }
 }
 
-@variant
 mediumInactive = frame : mediumSelected {
   left: 623px,
   top: 812px,
@@ -92,7 +93,6 @@ mediumInactive = frame : mediumSelected {
   }
 }
 
-@variant
 small = frame : medium {
   left: 913px,
   top: 656px,
@@ -117,7 +117,6 @@ small = frame : medium {
   }
 }
 
-@variant
 smallInactive = frame : mediumSelected {
   left: 756px,
   top: 812px,
@@ -133,7 +132,6 @@ smallInactive = frame : mediumSelected {
   }
 }
 
-@variant
 smallSelected = frame : mediumSelected {
   left: 756px,
   top: 736px,

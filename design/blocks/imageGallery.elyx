@@ -14,11 +14,14 @@ export imageGallery = frame {
   width: 585px,
   height: 444px,
   layout: {
-    direction: .column,
-    justify-content: .center,
-    align-items: .center,
-    item-gap: Spacing.gap.xxsmall
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: Spacing.gap.xxsmall
+    }
   },
+  overflow: .clip,
   children: [topRow, middleRow, bottomRow]
 }
 
@@ -28,10 +31,13 @@ topRow = frame {
   width: 100%,
   height: 100%,
   layout: {
-    justify-content: .center,
-    align-items: .center,
-    item-gap: Spacing.gap.xxsmall
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: Spacing.gap.xxsmall
+    }
   },
+  overflow: .clip,
   children: [topLeft, topCenter, topRight],
 
   topLeft = frame : thumbnailImage.thumbnailImage {
@@ -64,10 +70,13 @@ middleRow = frame {
   width: 100%,
   height: 100%,
   layout: {
-    justify-content: .center,
-    align-items: .center,
-    item-gap: Spacing.gap.xxsmall
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: Spacing.gap.xxsmall
+    }
   },
+  overflow: .clip,
   children: [middleLeft, middleCenter, middleRight],
 
   middleLeft = frame : thumbnailImage.thumbnailImage {
@@ -101,10 +110,13 @@ bottomRow = frame {
   width: 100%,
   height: 100%,
   layout: {
-    justify-content: .center,
-    align-items: .center,
-    item-gap: Spacing.gap.xxsmall
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: Spacing.gap.xxsmall
+    }
   },
+  overflow: .clip,
   children: [bottomLeft, bottomCenter, bottomRight],
 
   bottomLeft = frame : thumbnailImage.thumbnailImage {

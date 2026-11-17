@@ -8,12 +8,12 @@ import "design/blocks/cardInfo.elyx" as cardInfo
 import "images/intro/introBG.png" as introBG
 import "images/intro/elyxLogo.png" as elyxLogo
 
-controlInstance = frame : button.medium {
+buttonExample = frame : button.medium {
   left: -8px,
   top: 489px
 }
 
-blockExample = frame : cardInfo.reviewCard {
+reviewCardExample = frame : cardInfo.reviewCard {
   left: 282px,
   top: 489px
 }
@@ -22,17 +22,18 @@ intro = frame {
   left: -412px,
   top: -389px,
   height: .auto,
-  layout: {justify-content: .center, align-items: .center},
-  corner-radius: 20px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  corner-radius: Radius.radius.large,
+  overflow: .clip,
   children: [welcome, sampleProjectContent],
 
-  welcomeDescription = text {
+  conceptsHeading = text {
     left: -46.02px,
     top: -273px,
     width: 100%,
     fill: colors.palette.tealDark,
     contents: "Elyx concepts",
-    font-size: 24,
+    font-size: Typography.fontSize.xxxlarge,
     font-style: "Medium",
     line-height: 1.3
   }
@@ -43,17 +44,24 @@ welcome = frame {
   top: 0px,
   width: 700px,
   height: 100%,
-  layout: {direction: .column, justify-content: .end, item-gap: 12px},
+  layout: {
+    stack: {
+      direction: .column,
+      justify-content: .end,
+      item-gap: Spacing.gap.medium
+    }
+  },
   fill: {image: {ref: introBG}},
   shadow: {
     drop-shadow: {
-      color: rgb(0%, 0%, 0%, 10%),
+      color: colors.primitives.blackAlpha10,
       offset: point(0px, 5px),
       blur-radius: 10px,
       spread: 0px
     }
   },
   corner-radius: 0px,
+  overflow: .clip,
   padding: [0px, 56px, 56px],
   children: [elyxLogoImage, introCopy],
 
@@ -69,8 +77,9 @@ welcome = frame {
 
 introCopy = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.small},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
   corner-radius: 0px,
+  overflow: .clip,
   padding: 0px,
   children: welcomeHeading,
 
@@ -80,7 +89,7 @@ introCopy = frame {
     mix-blend-mode: .overlay,
     fill: colors.primitives.white70,
     contents: Strings.sampleProject.welcomeTitle,
-    font-size: 24,
+    font-size: Typography.fontSize.xxxlarge,
     font-style: "Medium",
     align: .center
   }
@@ -91,27 +100,34 @@ sampleProjectContent = frame {
   top: 0px,
   width: 831px,
   height: .auto,
-  layout: {direction: .column, align-items: .center, item-gap: 24px},
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.xxlarge
+    }
+  },
   fill: rgb(92.94%, 92.94%, 92.1569%),
   shadow: {
     drop-shadow: {
-      color: rgb(0%, 0%, 0%, 10%),
+      color: colors.primitives.blackAlpha10,
       offset: point(0px, 5px),
       blur-radius: 10px,
       spread: 0px
     }
   },
   corner-radius: 0px,
+  overflow: .clip,
   padding: 56px,
   children: [welcomeIntro, layerTypesOverview, projectResourcesOverview],
 
   layerTypesOverview = frame {
     width: 100%,
-    layout: {item-gap: 8px},
+    layout: {stack: {item-gap: Spacing.gap.small}},
     fill: rgb(7.0588%, 7.0588%, 7.0588%),
     corner-radius: 12px,
-    corner-smoothing: 0.6,
-    padding: 8px,
+    corner-smoothing: Radius.radius.smoothing,
+    padding: Spacing.padding.small,
     children: [controlsOverviewCard, blocksOverviewCard, screensOverviewCard]
   }
 }
@@ -121,8 +137,9 @@ controlsOverviewCard = frame {
   top: 0px,
   width: 100%,
   height: 100%,
-  layout: {direction: .column, item-gap: 10px},
+  layout: {stack: {direction: .column, item-gap: 10px}},
   corner-radius: Radius.radius.small,
+  overflow: .clip,
   padding: Spacing.padding.large,
   children: [controlsLabel, controlsDescription],
 
@@ -152,8 +169,9 @@ blocksOverviewCard = frame {
   top: 0px,
   width: 100%,
   height: 100%,
-  layout: {direction: .column, item-gap: 10px},
+  layout: {stack: {direction: .column, item-gap: 10px}},
   corner-radius: Radius.radius.small,
+  overflow: .clip,
   padding: Spacing.padding.large,
   children: [blocksLabel, blocksDescription],
 
@@ -183,8 +201,9 @@ screensOverviewCard = frame {
   top: 0px,
   width: 100%,
   height: 100%,
-  layout: {direction: .column, item-gap: 10px},
+  layout: {stack: {direction: .column, item-gap: 10px}},
   corner-radius: Radius.radius.small,
+  overflow: .clip,
   padding: Spacing.padding.large,
   children: [screensLabel, screensDescription],
 
@@ -212,8 +231,13 @@ screensOverviewCard = frame {
 
 projectResourcesOverview = frame {
   width: 100%,
-  layout: {direction: .column, align-items: .center, item-gap: 12px},
-  overflow: .visible,
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.medium
+    }
+  },
   children: [assetFoldersDescription, tokensFolderDescription],
 
   assetFoldersDescription = text {
@@ -228,7 +252,7 @@ projectResourcesOverview = frame {
       {range: [239, 244], font-style: "Bold"}
     ],
     contents: "This project demonstrates best practices for organizing and building with .elyx files. Fundamentally everything is just a component, but for organizational purposes we group these components in four folders: controls, blocks, screens, and flows; \n\nThe project also includes folders for assets such as images and icons. Add a fonts folder if the project needs custom fonts.",
-    font-size: 14,
+    font-size: Typography.fontSize.medium,
     line-height: 1.5
   }
 
@@ -238,19 +262,24 @@ projectResourcesOverview = frame {
     width: 100%,
     fill: colors.palette.tealDark,
     contents: "The tokens folder contains related token families, such as color, typography, spacing, and radius, that are referenced throughout the project.",
-    font-size: 14,
+    font-size: Typography.fontSize.medium,
     line-height: 1.5
   }
 }
 
 welcomeIntro = frame {
   width: 100%,
-  layout: {direction: .column, align-items: .center, item-gap: 12px},
-  overflow: .visible,
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.medium
+    }
+  },
   children: [
     welcomeDescription,
     projectStructureOverview,
-    intro.welcomeDescription
+    intro.conceptsHeading
   ],
 
   welcomeDescription = text {
@@ -259,7 +288,7 @@ welcomeIntro = frame {
     width: 100%,
     fill: colors.palette.tealDark,
     contents: "Elyx is a new take on design. We believe design needs to get closer to development and friendlier to agents.",
-    font-size: 24,
+    font-size: Typography.fontSize.xxxlarge,
     font-style: "Medium",
     line-height: 1.3
   }
@@ -270,7 +299,7 @@ welcomeIntro = frame {
     width: 100%,
     fill: colors.palette.tealDark,
     contents: "Rather than large, opaque design files, Elyx splits design up into many small files; agent-friendly and git-friendly. We’re also moving to design to where developers live, in the codebase. By following this approach, you can create a knowledge base for your product.",
-    font-size: 14,
+    font-size: Typography.fontSize.medium,
     line-height: 1.5
   }
 }

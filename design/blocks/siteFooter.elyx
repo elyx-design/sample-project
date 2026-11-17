@@ -13,23 +13,21 @@ export siteFooter = frame {
   top: 450px,
   width: 100%,
   height: .auto,
-  layout: {direction: .column, item-gap: Spacing.gap.huge},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.huge}},
   children: [content, bottom]
 }
 
 content = frame {
   width: 100%,
   height: .auto,
-  layout: {justify-content: .space-between, item-gap: 63.62px},
-  overflow: .visible,
+  layout: {stack: {justify-content: .space-between, item-gap: 63.62px}},
   children: [brandColumn, linkColumns],
 
   linkColumns = frame {
     left: 354.62px,
     top: 0px,
     width: .auto,
-    layout: {justify-content: .end, item-gap: 50px},
+    layout: {stack: {justify-content: .end, item-gap: 50px}},
     children: [productColumn, companyColumn, contactColumn]
   }
 }
@@ -40,11 +38,12 @@ brandColumn = frame {
   width: 291px,
   height: 100%,
   layout: {
-    direction: .column,
-    justify-content: .space-between,
-    item-gap: Spacing.gap.xxlarge
+    stack: {
+      direction: .column,
+      justify-content: .space-between,
+      item-gap: Spacing.gap.xxlarge
+    }
   },
-  overflow: .visible,
   children: [small, Newsletter],
 
   small = frame : logo.mediumWordmark {
@@ -54,16 +53,14 @@ brandColumn = frame {
 
   Newsletter = frame {
     width: 100%,
-    layout: {direction: .column, item-gap: Spacing.gap.large},
-    overflow: .visible,
+    layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
     children: [newsletterCopy, newsletterForm]
   }
 }
 
 newsletterCopy = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.xsmall},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.xsmall}},
   children: [blurb, blurb_2],
 
   blurb = text {
@@ -91,8 +88,7 @@ newsletterCopy = frame {
 newsletterForm = frame {
   width: 100%,
   height: .auto,
-  layout: {item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {item-gap: Spacing.gap.small}},
   children: [base, medium],
 
   base = frame : textField.iconPlaceholder {
@@ -122,7 +118,10 @@ productColumn = frame {
   left: 0px,
   top: 0px,
   width: 130px,
-  layout: {direction: .column, justify-content: .center, item-gap: 26px},
+  layout: {
+    stack: {direction: .column, justify-content: .center, item-gap: 26px}
+  },
+  overflow: .clip,
   children: [productHeading, productLinks],
 
   productHeading = text {
@@ -140,7 +139,8 @@ productColumn = frame {
 
 productLinks = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.medium},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
+  overflow: .clip,
   slot: .true,
   children: [
     howItWorksLink,
@@ -216,7 +216,10 @@ companyColumn = frame {
   left: 0px,
   top: 0px,
   width: 130px,
-  layout: {direction: .column, justify-content: .center, item-gap: 26px},
+  layout: {
+    stack: {direction: .column, justify-content: .center, item-gap: 26px}
+  },
+  overflow: .clip,
   children: [companyHeading, companyLinks],
 
   companyHeading = text {
@@ -234,7 +237,8 @@ companyColumn = frame {
 
 companyLinks = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.medium},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
+  overflow: .clip,
   slot: .true,
   children: [aboutLink, contactLink, careersLink, pressLink, ourStoryLink],
 
@@ -293,7 +297,10 @@ contactColumn = frame {
   left: 0px,
   top: 0px,
   width: 130px,
-  layout: {direction: .column, justify-content: .center, item-gap: 26px},
+  layout: {
+    stack: {direction: .column, justify-content: .center, item-gap: 26px}
+  },
+  overflow: .clip,
   children: [contactHeading, contactLinks],
 
   contactHeading = text {
@@ -311,7 +318,8 @@ contactColumn = frame {
 
 contactLinks = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.medium},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
+  overflow: .clip,
   slot: .true,
   children: [privacyLink, termsLink, contactCareersLink, securityLink],
 
@@ -358,8 +366,7 @@ contactLinks = frame {
 
 bottom = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.large},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
   children: [bottomDivider, copy],
 
   bottomDivider = frame : divider.horizontal {
@@ -373,8 +380,9 @@ bottom = frame {
 
 copy = frame {
   width: 100%,
-  layout: {justify-content: .space-between, item-gap: Spacing.gap.large},
-  overflow: .visible,
+  layout: {
+    stack: {justify-content: .space-between, item-gap: Spacing.gap.large}
+  },
   children: [copyright, statusNote],
 
   copyright = text {

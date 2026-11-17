@@ -9,11 +9,12 @@ export productInfo = frame {
   left: -167px,
   top: 300px,
   layout: {
-    direction: .column,
-    justify-content: .center,
-    item-gap: Spacing.gap.xlarge
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      item-gap: Spacing.gap.xlarge
+    }
   },
-  overflow: .visible,
   children: [productPreview, productDetails],
 
   productPreview = frame : product.product {
@@ -24,8 +25,7 @@ export productInfo = frame {
 
 productDetails = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.large},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
   children: [productCopy, ratingTag],
 
   ratingTag = frame : tag.iconAndLabel {
@@ -41,7 +41,8 @@ productDetails = frame {
 
 productCopy = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.xsmall},
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.xsmall}},
+  overflow: .clip,
   children: [productName, subtitle],
 
   productName = text {

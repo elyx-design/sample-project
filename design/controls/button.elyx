@@ -9,11 +9,22 @@ import "icons/24 pixels/calendar-24.svg" as calendar24
 import "icons/20 pixels/trash-20.svg" as trash20
 import "icons/20 pixels/play-20.svg" as play20
 
+@variants(
+  mediumPrimary,
+  mediumDanger,
+  mediumPressed,
+  mediumPrimaryPressed,
+  mediumDangerPressed,
+  mediumIcon,
+  mediumClose,
+  mediumPrimaryRounded,
+  mediumPlainIcon
+)
 export medium = frame {
   left: 962px,
   top: 689px,
   height: Spacing.size.medium,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
   fill: {
     linear-gradient: {
       angle: 180deg,
@@ -34,6 +45,7 @@ export medium = frame {
     }
   },
   corner-radius: Radius.radius.full,
+  overflow: .clip,
   padding-left: Spacing.padding.large,
   padding-right: Spacing.padding.large,
   children: mediumLabel,
@@ -50,7 +62,6 @@ export medium = frame {
   }
 }
 
-@variant
 mediumPrimary = frame : medium {
   left: 1132px,
   top: 689px,
@@ -68,16 +79,15 @@ mediumPrimary = frame : medium {
   }
 }
 
-@variant
 mediumDanger = frame : medium {
   left: 1301px,
   top: 689px,
   border[0].color: Colors.palette.red50,
   fill[0].linear-gradient.stops[0].color: Colors.gradients.dangerTop,
   fill[0].linear-gradient.stops[1].color: Colors.gradients.dangerBottom,
-  shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 5%),
+  shadow[0].drop-shadow.color: Colors.primitives.blackAlpha05,
   shadow[1].inner-shadow.blur-radius: 0.5px,
-  shadow[1].inner-shadow.color: rgb(100%, 100%, 100%, 50%),
+  shadow[1].inner-shadow.color: Colors.primitives.white50,
   shadow[1].inner-shadow.offset: [0px, 1.5px],
   shadow[1].inner-shadow.spread: 0px,
 
@@ -86,7 +96,6 @@ mediumDanger = frame : medium {
   }
 }
 
-@variant
 mediumPressed = frame : medium {
   left: 962px,
   top: 769px,
@@ -98,7 +107,6 @@ mediumPressed = frame : medium {
   shadow[0].inner-shadow.style: .normal
 }
 
-@variant
 mediumPrimaryPressed = frame : medium {
   left: 1132px,
   top: 769px,
@@ -114,7 +122,6 @@ mediumPrimaryPressed = frame : medium {
   }
 }
 
-@variant
 mediumDangerPressed = frame : medium {
   left: 1301px,
   top: 769px,
@@ -131,11 +138,22 @@ mediumDangerPressed = frame : medium {
   }
 }
 
+@variants(
+  smallDangerPressed,
+  smallDanger,
+  smallPressed,
+  smallPrimary,
+  smallPrimaryPressed,
+  smallIconBackground,
+  smallClose,
+  smallPrimaryRounded,
+  smallIcon
+)
 export small = frame {
   left: 962px,
   top: 917px,
   height: Spacing.size.small,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
   fill: {
     linear-gradient: {
       angle: 180deg,
@@ -156,6 +174,7 @@ export small = frame {
     }
   },
   corner-radius: Radius.radius.full,
+  overflow: .clip,
   padding: [0px, Spacing.padding.medium],
   children: smallLabel,
 
@@ -171,7 +190,6 @@ export small = frame {
   }
 }
 
-@variant
 smallDangerPressed = frame : small {
   left: 1301px,
   top: 993px,
@@ -187,7 +205,6 @@ smallDangerPressed = frame : small {
   }
 }
 
-@variant
 smallDanger = frame : small {
   left: 1301px,
   top: 917px,
@@ -195,7 +212,7 @@ smallDanger = frame : small {
   fill[0].linear-gradient.stops[0].color: Colors.gradients.dangerTop,
   fill[0].linear-gradient.stops[1].color: Colors.gradients.dangerBottom,
   shadow[1].inner-shadow.blur-radius: 0.5px,
-  shadow[1].inner-shadow.color: rgb(100%, 100%, 100%, 50%),
+  shadow[1].inner-shadow.color: Colors.primitives.white50,
   shadow[1].inner-shadow.offset: [0px, 1.5px],
   shadow[1].inner-shadow.spread: 0px,
 
@@ -204,7 +221,6 @@ smallDanger = frame : small {
   }
 }
 
-@variant
 smallPressed = frame : small {
   left: 962px,
   top: 993px,
@@ -216,7 +232,6 @@ smallPressed = frame : small {
   shadow[0].inner-shadow.style: .normal
 }
 
-@variant
 smallPrimary = frame : small {
   left: 1132px,
   top: 917px,
@@ -234,7 +249,6 @@ smallPrimary = frame : small {
   }
 }
 
-@variant
 smallPrimaryPressed = frame : small {
   left: 1132px,
   top: 993px,
@@ -249,7 +263,6 @@ smallPrimaryPressed = frame : small {
   }
 }
 
-@variant
 mediumIcon = frame : medium {
   left: 1588px,
   top: 689px,
@@ -268,7 +281,6 @@ mediumIcon = frame : medium {
   }
 }
 
-@variant
 mediumClose = frame : medium {
   left: 1511px,
   top: 689px,
@@ -292,7 +304,6 @@ mediumClose = frame : medium {
   }
 }
 
-@variant
 smallIconBackground = frame : small {
   left: 1588px,
   top: 917px,
@@ -314,7 +325,6 @@ smallIconBackground = frame : small {
   }
 }
 
-@variant
 smallClose = frame : small {
   left: 1511px,
   top: 917px,
@@ -338,7 +348,6 @@ smallClose = frame : small {
   }
 }
 
-@variant
 smallPrimaryRounded = frame : small {
   left: 1665px,
   top: 917px,
@@ -362,7 +371,6 @@ smallPrimaryRounded = frame : small {
   }
 }
 
-@variant
 smallIcon = frame : small {
   left: 1742px,
   top: 917px,
@@ -384,7 +392,6 @@ smallIcon = frame : small {
   }
 }
 
-@variant
 mediumPrimaryRounded = frame : medium {
   left: 1665px,
   top: 689px,
@@ -413,7 +420,6 @@ mediumPrimaryRounded = frame : medium {
   }
 }
 
-@variant
 mediumPlainIcon = frame : medium {
   left: 1742px,
   top: 689px,
@@ -443,7 +449,8 @@ export Play = frame {
   top: 673px,
   width: 96px,
   height: 96px,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  overflow: .clip,
   children: [playSurface, play20svg],
 
   playSurface = shape {

@@ -4,14 +4,14 @@ import "tokens/colors.elyx" as Colors
 import "tokens/radius.elyx" as Radius
 import "images/profileImgs/005.jpg" as module
 
+@variants(smallPhoto)
 export small = frame {
   left: -94px,
   top: 137px,
   width: Spacing.size.medium,
   height: Spacing.size.medium,
-  layout: {justify-content: .center, align-items: .center},
+  layout: {stack: {justify-content: .center, align-items: .center}},
   corner-radius: Radius.radius.full,
-  overflow: .visible,
   children: [smallBackground, smallInitials, smallStatus],
 
   smallBackground = shape {
@@ -44,6 +44,7 @@ export small = frame {
   }
 }
 
+@variants(statusAway, statusOffline)
 export status = shape {
   left: -94px,
   top: -72.12px,
@@ -54,14 +55,12 @@ export status = shape {
   type: .ellipse
 }
 
-@variant
 statusAway = shape : status {
   left: -58px,
   top: -72px,
   fill[0].color: Colors.status.away
 }
 
-@variant
 smallPhoto = frame : small {
   left: 45px,
   top: 137px,
@@ -83,13 +82,15 @@ smallPhoto = frame : small {
   }
 }
 
+@variants(mediumPhoto)
 export medium = frame {
   left: -94px,
   top: 15px,
   width: 72px,
   height: 72px,
-  layout: {direction: .column, justify-content: .center, align-items: .center},
-  overflow: .visible,
+  layout: {
+    stack: {direction: .column, justify-content: .center, align-items: .center}
+  },
   children: [mediumBackground, mediumInitials, mediumStatus],
 
   mediumBackground = shape {
@@ -119,11 +120,10 @@ export medium = frame {
   }
 }
 
-@variant
 mediumPhoto = frame : medium {
   left: 45px,
   top: 15px,
-  layout.include-borders: .true,
+  layout.stack.include-borders: .true,
   overrides: [
     insert(mediumImage, after = .nil),
     remove(medium.mediumInitials),
@@ -142,12 +142,12 @@ mediumPhoto = frame : medium {
   }
 }
 
+@variants(xsmallPhoto)
 export xsmall = frame {
   left: -94px,
   top: 223px,
   width: Spacing.size.small,
   height: Spacing.size.small,
-  overflow: .visible,
   children: [xsmallBackground, xsmallInitials, xsmallStatus],
 
   xsmallBackground = shape {
@@ -181,7 +181,6 @@ export xsmall = frame {
   }
 }
 
-@variant
 xsmallPhoto = frame : xsmall {
   left: 45px,
   top: 223px,
@@ -206,7 +205,6 @@ xsmallPhoto = frame : xsmall {
   }
 }
 
-@variant
 statusOffline = shape : status {
   left: -22px,
   top: -72px,

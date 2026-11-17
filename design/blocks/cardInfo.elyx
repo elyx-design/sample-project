@@ -15,8 +15,8 @@ export reviewCard = frame : cardBackground.cardBackground {
   height: 470px,
   border[0].color: colors.primitives.black25,
   fill[0].image.ref: nightMountain,
-  layout.item-gap: Spacing.gap.xlarge,
-  layout.justify-content: .space-between,
+  layout.stack.item-gap: Spacing.gap.xlarge,
+  layout.stack.justify-content: .space-between,
   overrides: [
     insert(reviewAuthor, after = .nil),
     insert(reviewFooter, after = reviewAuthor)
@@ -25,8 +25,7 @@ export reviewCard = frame : cardBackground.cardBackground {
 
 reviewFooter = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.huge},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.huge}},
   children: [reviewInfo, readReviewButton],
 
   readReviewButton = frame : button.medium {
@@ -41,8 +40,7 @@ reviewFooter = frame {
 
 reviewInfo = frame {
   width: 100%,
-  layout: {direction: .column, item-gap: Spacing.gap.large},
-  overflow: .visible,
+  layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
   children: [reviewHeader, tags],
 
   reviewHeader = frame : header.mediumLeft {
@@ -63,8 +61,7 @@ reviewInfo = frame {
 
 tags = frame {
   width: 100%,
-  layout: {item-gap: Spacing.gap.small},
-  overflow: .visible,
+  layout: {stack: {item-gap: Spacing.gap.small}},
   slot: .true,
   children: [ratingTag, thrillerTag, dramaTag],
 
@@ -106,8 +103,9 @@ tags = frame {
 
 reviewAuthor = frame {
   width: 100%,
-  layout: {justify-content: .space-between, item-gap: Spacing.gap.xlarge},
-  overflow: .visible,
+  layout: {
+    stack: {justify-content: .space-between, item-gap: Spacing.gap.xlarge}
+  },
   children: [small, closeButton],
 
   small = frame : avatar.smallPhoto {

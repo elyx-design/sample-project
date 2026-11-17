@@ -3,12 +3,12 @@ import "tokens/typography.elyx" as Typography
 import "design/controls/avatar.elyx" as userAvatar
 import "design/blocks/header.elyx" as header
 
+@variants(UserSummarySVariant)
 export small = frame {
   left: 558px,
   top: 0px,
   height: Spacing.size.medium,
-  layout: {align-items: .center, item-gap: Spacing.gap.medium},
-  overflow: .visible,
+  layout: {stack: {align-items: .center, item-gap: Spacing.gap.medium}},
   children: [smallAvatar, smallHeader],
 
   smallAvatar = frame : userAvatar.smallPhoto {
@@ -31,27 +31,28 @@ export small = frame {
   }
 }
 
-@variant
 UserSummarySVariant = frame : small {
   left: 558px,
   top: 192px,
   height: .auto,
-  layout.direction: .column,
+  layout.stack.direction: .column,
 
   @with-variant(header.smallCenter)
   smallHeader {}
 }
 
+@variants(UserSummaryMVariant)
 export medium = frame {
   left: 229px,
   top: 0px,
   height: 72px,
   layout: {
-    justify-content: .end,
-    align-items: .center,
-    item-gap: Spacing.gap.xlarge
+    stack: {
+      justify-content: .end,
+      align-items: .center,
+      item-gap: Spacing.gap.xlarge
+    }
   },
-  overflow: .visible,
   children: [mediumAvatar, mediumHeader],
 
   mediumAvatar = frame : userAvatar.mediumPhoto {
@@ -76,12 +77,11 @@ export medium = frame {
   }
 }
 
-@variant
 UserSummaryMVariant = frame : medium {
   left: 229px,
   top: 192px,
   height: .auto,
-  layout.direction: .column,
+  layout.stack.direction: .column,
 
   @with-variant(header.mediumCenter)
   mediumHeader {}

@@ -17,7 +17,7 @@ export profileCard = frame : cardBackground.transparent {
   padding-right: 0px,
   border[0].color: colors.primitives.black25,
   fill[0].color: colors.palette.yellowAlpha50,
-  layout.item-gap: 0,
+  layout.stack.item-gap: 0,
   overrides: [
     insert(content, after = .nil),
     insert(profileStats, after = content)
@@ -57,12 +57,15 @@ content = frame {
   width: 100%,
   height: .auto,
   layout: {
-    direction: .column,
-    align-items: .center,
-    item-gap: Spacing.gap.large
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: Spacing.gap.large
+    }
   },
   fill: colors.theme.base,
   corner-radius: [0px, 0px, Radius.radius.xlarge, Radius.radius.xlarge],
+  overflow: .clip,
   padding: Spacing.padding.xxlarge,
   children: [profileHeader, bio],
 
@@ -80,7 +83,8 @@ profileHeader = frame {
   left: 0px,
   top: 0px,
   width: 100%,
-  layout: {justify-content: .space-between, align-items: .center},
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  overflow: .clip,
   children: profileTitle,
 
   profileTitle = frame : header.mediumLeft {
