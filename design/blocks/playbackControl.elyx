@@ -42,7 +42,6 @@ tools = frame {
   height: 100%,
   layout: {stack: {align-items: .center}},
   overflow: .clip,
-  slot: .true,
   children: [settingsButton, likeButton, moreButton],
 
   settingsButton = frame : button.smallIcon {

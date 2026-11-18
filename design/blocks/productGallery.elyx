@@ -30,7 +30,6 @@ productList = frame {
   layout: {
     stack: {justify-content: .space-between, item-gap: Spacing.gap.xlarge}
   },
-  slot: .true,
   children: [designBook, candyBook, seaLifeBook, wildlifeBook],
 
   designBook = frame : productInfo.productInfo {

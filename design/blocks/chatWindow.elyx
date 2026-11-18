@@ -53,7 +53,6 @@ messageThread = frame {
       item-gap: Spacing.gap.xxlarge
     }
   },
-  slot: .true,
   children: [userMessage, replyMessages],
 
   userMessage = frame : chatBubble.user {
@@ -226,7 +225,6 @@ onlineStatus = frame {
 chat = frame {
   width: 100%,
   layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
-  slot: .true,
   padding-left: Spacing.padding.xlarge,
   padding-right: Spacing.padding.xlarge,
   children: [firstMessage, secondMessage, thirdMessage, fourthMessage],

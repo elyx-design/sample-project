@@ -35,7 +35,6 @@ export chatAIComposer = frame : cardBackground.transparent {
 attachmentActions = frame {
   height: 100%,
   layout: {stack: {item-gap: Spacing.gap.small}},
-  slot: .true,
   children: [add, modelSelector, search, more],
 
   add = frame : button.smallIconBackground {
@@ -78,7 +77,6 @@ attachmentActions = frame {
 messageActions = frame {
   height: 100%,
   layout: {stack: {item-gap: Spacing.gap.small}},
-  slot: .true,
   children: [voice, send],
 
   voice = frame : button.smallIconBackground {

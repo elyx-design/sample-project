@@ -86,7 +86,6 @@ compactNavigation = frame {
   width: 100%,
   layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
   overflow: .clip,
-  slot: .true,
   children: [home, create, folder, cloud, history],
 
   home = frame : button.mediumPlainIcon {
@@ -434,7 +433,6 @@ eventItems = frame {
   top: 236px,
   width: 100%,
   layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
-  slot: .true,
   padding-left: 0px,
   padding-right: 0px,
   children: [pixelDriftItem, chessKingItem, inkAndPixelsItem, paletteRiotItem],
@@ -582,7 +580,6 @@ primaryNavigation = frame {
   top: 72px,
   width: 100%,
   layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
-  slot: .true,
   padding-left: 10px,
   padding-right: 10px,
   children: [campaignsItem, overviewItem, salesItem, tasksItem, settingsItem],
@@ -710,7 +707,6 @@ secondaryItems = frame {
   top: 236px,
   width: 100%,
   layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
-  slot: .true,
   padding-left: 0px,
   padding-right: 0px,
   children: [

@@ -141,7 +141,6 @@ productLinks = frame {
   width: 100%,
   layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
   overflow: .clip,
-  slot: .true,
   children: [
     howItWorksLink,
     pricingFooterLink,
@@ -239,7 +238,6 @@ companyLinks = frame {
   width: 100%,
   layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
   overflow: .clip,
-  slot: .true,
   children: [aboutLink, contactLink, careersLink, pressLink, ourStoryLink],
 
   aboutLink = text {
@@ -320,7 +318,6 @@ contactLinks = frame {
   width: 100%,
   layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
   overflow: .clip,
-  slot: .true,
   children: [privacyLink, termsLink, contactCareersLink, securityLink],
 
   privacyLink = text {

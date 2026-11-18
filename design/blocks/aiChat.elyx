@@ -14,7 +14,6 @@ export aiChat = frame {
   layout: {stack: {direction: .column, item-gap: Spacing.gap.xxlarge}},
   corner-radius: cardBackground.Radius.radius.xlarge,
   overflow: .clip,
-  slot: .true,
   padding: [0px, Spacing.padding.medium],
   children: [userMessage, assistantResponse],
 

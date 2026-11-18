@@ -42,7 +42,6 @@ filmstrip = frame {
   layout: {stack: {align-items: .center, item-gap: 1px}},
   corner-radius: 4px,
   overflow: .clip,
-  slot: .true,
   children: [frameOne, frameTwo, frameThree],
 
   frameOne = shape {

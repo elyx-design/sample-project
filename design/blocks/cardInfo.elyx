@@ -62,7 +62,6 @@ reviewInfo = frame {
 tags = frame {
   width: 100%,
   layout: {stack: {item-gap: Spacing.gap.small}},
-  slot: .true,
   children: [ratingTag, thrillerTag, dramaTag],
 
   ratingTag = frame : tag.iconAndLabel {

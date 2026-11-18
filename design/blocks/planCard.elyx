@@ -150,7 +150,6 @@ features = frame {
   width: 100%,
   layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
   overflow: .clip,
-  slot: .true,
   children: [
     projectsFeature,
     projectsFeature_2,

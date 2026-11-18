@@ -89,7 +89,6 @@ cardActions = frame {
     }
   },
   overflow: .clip,
-  slot: .true,
   children: [favoriteButton, likeButton, closeButton],
 
   favoriteButton = frame : button.smallIcon {
