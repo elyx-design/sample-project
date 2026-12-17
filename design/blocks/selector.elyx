@@ -1,4 +1,4 @@
-import "tokens/strings.elyx" as Strings
+import "tokens/strings.elyx" as strings
 import "design/controls/avatar.elyx" as avatar
 import "tokens/colors.elyx" as colors
 import "design/blocks/header.elyx" as header
@@ -41,7 +41,7 @@ Left = frame {
     top: 0px,
 
     smallSubtitle {
-      contents: Strings.labels.manager
+      contents: strings.labels.manager
     }
 
     smallTitle {

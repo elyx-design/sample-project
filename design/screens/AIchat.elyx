@@ -1,6 +1,6 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "tokens/colors.elyx" as colors
 import "design/blocks/chatAIComposer.elyx" as chatAIComposer
 import "images/background/waves.jpg" as waves
@@ -18,7 +18,7 @@ export AIChat = frame {
     {mix-blend-mode: .multiply, image: {ref: waves}}
   ],
   overflow: .clip,
-  padding: Spacing.padding.medium,
+  padding: spacing.padding.medium,
   children: [chatSidebar, layer1],
 
   chatSidebar = frame : sidebar.sidebar {
@@ -48,7 +48,7 @@ layer1 = frame {
       direction: .column,
       justify-content: .space-between,
       align-items: .center,
-      item-gap: Spacing.gap.large
+      item-gap: spacing.gap.large
     }
   },
   padding-top: 120px,
@@ -67,7 +67,7 @@ bottomBar = frame {
     stack: {
       direction: .column,
       align-items: .center,
-      item-gap: Spacing.gap.large
+      item-gap: spacing.gap.large
     }
   },
   children: [composer, aiDisclaimer],
@@ -82,8 +82,8 @@ bottomBar = frame {
     left: 1412px,
     top: 1073px,
     fill: colors.theme.contrastAlpha50,
-    contents: Strings.marketing.aiDisclaimer,
-    font-size: Typography.fontSize.small,
+    contents: strings.marketing.aiDisclaimer,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 }

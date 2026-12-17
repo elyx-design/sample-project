@@ -1,27 +1,27 @@
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
-import "tokens/colors.elyx" as Colors
-import "tokens/radius.elyx" as Radius
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
+import "tokens/colors.elyx" as colors
+import "tokens/radius.elyx" as radius
 import "images/profileImgs/005.jpg" as module
 
 @variants(smallPhoto)
 export small = frame {
   left: -94px,
   top: 137px,
-  width: Spacing.size.medium,
-  height: Spacing.size.medium,
+  width: spacing.size.medium,
+  height: spacing.size.medium,
   layout: {stack: {justify-content: .center, align-items: .center}},
-  corner-radius: Radius.radius.full,
+  corner-radius: radius.radius.full,
   children: [smallBackground, smallInitials, smallStatus],
 
   smallBackground = shape {
     left: 0px,
     top: 0px,
-    width: Spacing.size.medium,
-    height: Spacing.size.medium,
+    width: spacing.size.medium,
+    height: spacing.size.medium,
     ignore-stack: .true,
-    fill: Colors.theme.contrastSubtle,
-    border: {color: Colors.theme.base, width: 2px, position: .outside},
+    fill: colors.theme.contrastSubtle,
+    border: {color: colors.theme.base, width: 2px, position: .outside},
     type: .ellipse
   }
 
@@ -30,9 +30,9 @@ export small = frame {
     top: 10.5px,
     width: 16px,
     height: 15px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: "JC",
-    font-size: Typography.fontSize.small,
+    font-size: typography.fontSize.small,
     font-style: "SemiBold"
   }
 
@@ -50,15 +50,15 @@ export status = shape {
   top: -72.12px,
   width: 8px,
   height: 8px,
-  fill: Colors.status.visible,
-  border: {color: Colors.theme.base, position: .outside},
+  fill: colors.status.visible,
+  border: {color: colors.theme.base, position: .outside},
   type: .ellipse
 }
 
 statusAway = shape : status {
   left: -58px,
   top: -72px,
-  fill[0].color: Colors.status.away
+  fill[0].color: colors.status.away
 }
 
 smallPhoto = frame : small {
@@ -73,11 +73,11 @@ smallPhoto = frame : small {
   smallImage = shape {
     left: 0px,
     top: 0px,
-    width: Spacing.size.medium,
-    height: Spacing.size.medium,
+    width: spacing.size.medium,
+    height: spacing.size.medium,
     ignore-stack: .true,
     fill: {image: {ref: module}},
-    border: {color: Colors.theme.base, width: 2px, position: .outside},
+    border: {color: colors.theme.base, width: 2px, position: .outside},
     type: .ellipse
   }
 }
@@ -99,14 +99,14 @@ export medium = frame {
     width: 72px,
     height: 72px,
     ignore-stack: .true,
-    fill: Colors.theme.contrastSubtle,
-    border: {color: Colors.theme.base, width: 2px, position: .outside},
+    fill: colors.theme.contrastSubtle,
+    border: {color: colors.theme.base, width: 2px, position: .outside},
     type: .ellipse
   }
 
   mediumInitials = text {
     left: 21.5px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: "JC",
     font-size: 22,
     font-style: "SemiBold"
@@ -137,7 +137,7 @@ mediumPhoto = frame : medium {
     height: 72px,
     ignore-stack: .true,
     fill: {image: {ref: module}},
-    border: {color: Colors.theme.base, width: 2px, position: .outside},
+    border: {color: colors.theme.base, width: 2px, position: .outside},
     type: .ellipse
   }
 }
@@ -146,18 +146,18 @@ mediumPhoto = frame : medium {
 export xsmall = frame {
   left: -94px,
   top: 223px,
-  width: Spacing.size.small,
-  height: Spacing.size.small,
+  width: spacing.size.small,
+  height: spacing.size.small,
   children: [xsmallBackground, xsmallInitials, xsmallStatus],
 
   xsmallBackground = shape {
     left: 0px,
     top: 0px,
-    width: Spacing.size.small,
-    height: Spacing.size.small,
+    width: spacing.size.small,
+    height: spacing.size.small,
     ignore-stack: .true,
-    fill: Colors.theme.contrastFaint,
-    border: {color: Colors.theme.base, width: 2px, position: .outside},
+    fill: colors.theme.contrastFaint,
+    border: {color: colors.theme.base, width: 2px, position: .outside},
     type: .ellipse
   }
 
@@ -166,7 +166,7 @@ export xsmall = frame {
     top: 7px,
     width: 16px,
     height: 15px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: "JC",
     font-size: 11,
     font-style: "SemiBold",
@@ -196,11 +196,11 @@ xsmallPhoto = frame : xsmall {
   xsmallImage = shape {
     left: 0px,
     top: 0px,
-    width: Spacing.size.small,
-    height: Spacing.size.small,
+    width: spacing.size.small,
+    height: spacing.size.small,
     ignore-stack: .true,
     fill: {image: {ref: module}},
-    border: {color: Colors.theme.base, width: 2px, position: .outside},
+    border: {color: colors.theme.base, width: 2px, position: .outside},
     type: .ellipse
   }
 }
@@ -208,5 +208,5 @@ xsmallPhoto = frame : xsmall {
 statusOffline = shape : status {
   left: -22px,
   top: -72px,
-  fill[0].color: Colors.theme.contrastMuted
+  fill[0].color: colors.theme.contrastMuted
 }

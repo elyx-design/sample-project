@@ -1,6 +1,6 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "design/controls/logo.elyx" as logo
 import "tokens/colors.elyx" as colors
 import "design/controls/divider.elyx" as divider
@@ -13,7 +13,7 @@ export siteFooter = frame {
   top: 450px,
   width: 100%,
   height: .auto,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.huge}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.huge}},
   children: [content, bottom]
 }
 
@@ -41,7 +41,7 @@ brandColumn = frame {
     stack: {
       direction: .column,
       justify-content: .space-between,
-      item-gap: Spacing.gap.xxlarge
+      item-gap: spacing.gap.xxlarge
     }
   },
   children: [small, Newsletter],
@@ -53,14 +53,14 @@ brandColumn = frame {
 
   Newsletter = frame {
     width: 100%,
-    layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
+    layout: {stack: {direction: .column, item-gap: spacing.gap.large}},
     children: [newsletterCopy, newsletterForm]
   }
 }
 
 newsletterCopy = frame {
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.xsmall}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.xsmall}},
   children: [blurb, blurb_2],
 
   blurb = text {
@@ -68,10 +68,10 @@ newsletterCopy = frame {
     top: 7px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.labels.newsletter,
-    font-size: Typography.fontSize.small,
+    contents: strings.labels.newsletter,
+    font-size: typography.fontSize.small,
     font-style: "Bold",
-    line-height: Typography.lineHeight.relaxed
+    line-height: typography.lineHeight.relaxed
   }
 
   blurb_2 = text {
@@ -79,16 +79,16 @@ newsletterCopy = frame {
     top: 27px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.marketing.newsletterDescription,
-    font-size: Typography.fontSize.small,
-    line-height: Typography.lineHeight.relaxed
+    contents: strings.marketing.newsletterDescription,
+    font-size: typography.fontSize.small,
+    line-height: typography.lineHeight.relaxed
   }
 }
 
 newsletterForm = frame {
   width: 100%,
   height: .auto,
-  layout: {stack: {item-gap: Spacing.gap.small}},
+  layout: {stack: {item-gap: spacing.gap.small}},
   children: [base, medium],
 
   base = frame : textField.iconPlaceholder {
@@ -100,7 +100,7 @@ newsletterForm = frame {
     }
 
     label {
-      contents: Strings.marketing.footerEmailAddress
+      contents: strings.marketing.footerEmailAddress
     }
   }
 
@@ -109,7 +109,7 @@ newsletterForm = frame {
     top: 0px,
 
     mediumLabel {
-      contents: Strings.actions.signUp
+      contents: strings.actions.signUp
     }
   }
 }
@@ -129,17 +129,17 @@ productColumn = frame {
     top: 61px,
     width: 100%,
     fill: colors.theme.contrastAlpha25,
-    contents: Strings.labels.productSection,
-    font-size: Typography.fontSize.xsmall,
+    contents: strings.labels.productSection,
+    font-size: typography.fontSize.xsmall,
     font-style: "ExtraBold",
-    line-height: Typography.lineHeight.relaxed,
-    letter-spacing: Typography.letterSpacing.wide
+    line-height: typography.lineHeight.relaxed,
+    letter-spacing: typography.letterSpacing.wide
   }
 }
 
 productLinks = frame {
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.medium}},
   overflow: .clip,
   children: [
     howItWorksLink,
@@ -155,8 +155,8 @@ productLinks = frame {
     top: 522px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.howItWorks,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.howItWorks,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -165,8 +165,8 @@ productLinks = frame {
     top: 542px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.pricing,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.pricing,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -175,8 +175,8 @@ productLinks = frame {
     top: 562px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.faq,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.faq,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -185,8 +185,8 @@ productLinks = frame {
     top: 585px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.resources,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.resources,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -195,8 +195,8 @@ productLinks = frame {
     top: 605px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.features,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.features,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -205,8 +205,8 @@ productLinks = frame {
     top: 625px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.roadmap,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.roadmap,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 }
@@ -226,17 +226,17 @@ companyColumn = frame {
     top: 61px,
     width: 100%,
     fill: colors.theme.contrastAlpha25,
-    contents: Strings.labels.companySection,
-    font-size: Typography.fontSize.xsmall,
+    contents: strings.labels.companySection,
+    font-size: typography.fontSize.xsmall,
     font-style: "ExtraBold",
-    line-height: Typography.lineHeight.relaxed,
-    letter-spacing: Typography.letterSpacing.wide
+    line-height: typography.lineHeight.relaxed,
+    letter-spacing: typography.letterSpacing.wide
   }
 }
 
 companyLinks = frame {
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.medium}},
   overflow: .clip,
   children: [aboutLink, contactLink, careersLink, pressLink, ourStoryLink],
 
@@ -245,8 +245,8 @@ companyLinks = frame {
     top: 522px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.about,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.about,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -255,8 +255,8 @@ companyLinks = frame {
     top: 542px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.contact,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.contact,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -265,8 +265,8 @@ companyLinks = frame {
     top: 562px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.careers,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.careers,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -275,8 +275,8 @@ companyLinks = frame {
     top: 582px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.press,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.press,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -285,8 +285,8 @@ companyLinks = frame {
     top: 602px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.ourStory,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.ourStory,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 }
@@ -306,17 +306,17 @@ contactColumn = frame {
     top: 61px,
     width: 100%,
     fill: colors.theme.contrastAlpha25,
-    contents: Strings.labels.contactSection,
-    font-size: Typography.fontSize.xsmall,
+    contents: strings.labels.contactSection,
+    font-size: typography.fontSize.xsmall,
     font-style: "ExtraBold",
-    line-height: Typography.lineHeight.relaxed,
-    letter-spacing: Typography.letterSpacing.wide
+    line-height: typography.lineHeight.relaxed,
+    letter-spacing: typography.letterSpacing.wide
   }
 }
 
 contactLinks = frame {
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.medium}},
   overflow: .clip,
   children: [privacyLink, termsLink, contactCareersLink, securityLink],
 
@@ -325,8 +325,8 @@ contactLinks = frame {
     top: 522px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.privacyPolicy,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.privacyPolicy,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -335,8 +335,8 @@ contactLinks = frame {
     top: 542px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.termsOfService,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.termsOfService,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -345,8 +345,8 @@ contactLinks = frame {
     top: 562px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.careers,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.careers,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 
@@ -355,15 +355,15 @@ contactLinks = frame {
     top: 582px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.security,
-    font-size: Typography.fontSize.small,
+    contents: strings.navigation.security,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 }
 
 bottom = frame {
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.large}},
   children: [bottomDivider, copy],
 
   bottomDivider = frame : divider.horizontal {
@@ -378,7 +378,7 @@ bottom = frame {
 copy = frame {
   width: 100%,
   layout: {
-    stack: {justify-content: .space-between, item-gap: Spacing.gap.large}
+    stack: {justify-content: .space-between, item-gap: spacing.gap.large}
   },
   children: [copyright, statusNote],
 
@@ -389,9 +389,9 @@ copy = frame {
     height: .auto,
     fill: colors.theme.contrastAlpha70,
     contents: "© 2026 Overleaf. All rights reserved.",
-    font-size: Typography.fontSize.small,
+    font-size: typography.fontSize.small,
     font-style: "Medium",
-    line-height: Typography.lineHeight.relaxed
+    line-height: typography.lineHeight.relaxed
   }
 
   statusNote = text {
@@ -400,9 +400,9 @@ copy = frame {
     width: .auto,
     height: .auto,
     fill: colors.theme.contrastAlpha70,
-    contents: Strings.status.servicesOnline,
-    font-size: Typography.fontSize.small,
+    contents: strings.status.servicesOnline,
+    font-size: typography.fontSize.small,
     font-style: "Medium",
-    line-height: Typography.lineHeight.relaxed
+    line-height: typography.lineHeight.relaxed
   }
 }

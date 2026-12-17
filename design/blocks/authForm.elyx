@@ -1,7 +1,7 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/colors.elyx" as Colors
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/strings.elyx" as strings
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "design/controls/button.elyx" as Button
 import "design/controls/checkbox.elyx" as Checkbox
 import "design/controls/textField.elyx" as TextField
@@ -34,7 +34,7 @@ content = frame {
     stack: {
       direction: .column,
       align-items: .center,
-      item-gap: Spacing.gap.xlarge
+      item-gap: spacing.gap.xlarge
     }
   },
   children: [header, credentialFields, options, signInButton],
@@ -44,11 +44,11 @@ content = frame {
     top: 120px,
 
     mediumSubtitle {
-      contents: Strings.forms.accountPrompt
+      contents: strings.forms.accountPrompt
     }
 
     mediumTitle {
-      contents: Strings.forms.signInTitle
+      contents: strings.forms.signInTitle
     }
   }
 
@@ -56,7 +56,7 @@ content = frame {
     width: 100%,
 
     mediumLabel {
-      contents: Strings.actions.signIn
+      contents: strings.actions.signIn
     }
   }
 }
@@ -65,7 +65,7 @@ credentialFields = frame {
   left: 0px,
   top: 42.75px,
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.medium}},
   children: [emailField, passwordField],
 
   emailField = frame : TextField.iconPlaceholder {
@@ -74,7 +74,7 @@ credentialFields = frame {
     }
 
     label {
-      contents: Strings.forms.emailAddress
+      contents: strings.forms.emailAddress
     }
   }
 
@@ -84,7 +84,7 @@ credentialFields = frame {
     }
 
     label {
-      contents: Strings.forms.password
+      contents: strings.forms.password
     }
   }
 }
@@ -94,7 +94,7 @@ options = frame {
   top: 62.75px,
   width: 100%,
   height: .auto,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.small}},
   overflow: .clip,
   children: [rememberToggle, rememberLabel],
 
@@ -104,8 +104,8 @@ options = frame {
   }
 
   rememberLabel = text {
-    fill: Colors.theme.contrastStrongest,
-    contents: Strings.forms.rememberMe,
-    font-size: Typography.fontSize.medium
+    fill: colors.theme.contrastStrongest,
+    contents: strings.forms.rememberMe,
+    font-size: typography.fontSize.medium
   }
 }

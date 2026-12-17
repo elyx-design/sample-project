@@ -1,4 +1,4 @@
-import "tokens/strings.elyx" as Strings
+import "tokens/strings.elyx" as strings
 import "design/controls/avatar.elyx" as avatar
 import "tokens/spacing.elyx" as spacing
 import "tokens/typography.elyx" as typography
@@ -67,7 +67,7 @@ liveBubble = frame : chatBubble {
     top: 30.5px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.chatText,
+    contents: strings.componentDefaults.chatText,
     font-size: typography.fontSize.small
   }
 }
@@ -81,7 +81,7 @@ messageActionGroup = frame {
     left: 0px,
     top: 5.5px,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.name,
+    contents: strings.componentDefaults.name,
     font-style: "Bold"
   }
 
@@ -112,6 +112,6 @@ message = frame {
     left: 0px,
     top: 0px,
     fill: .black,
-    contents: Strings.componentDefaults.chatText
+    contents: strings.componentDefaults.chatText
   }
 }

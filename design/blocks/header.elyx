@@ -1,7 +1,7 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
-import "tokens/colors.elyx" as Colors
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
+import "tokens/colors.elyx" as colors
 
 @variants(mediumCenter)
 export mediumLeft = frame {
@@ -9,25 +9,25 @@ export mediumLeft = frame {
   top: 20px,
   width: 100%,
   height: .auto,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.xxsmall}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.xxsmall}},
   overflow: .clip,
   children: [mediumTitle, mediumSubtitle],
 
   mediumTitle = text {
     width: 100%,
-    fill: Colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.title,
-    font-size: Typography.fontSize.xxlarge,
+    fill: colors.theme.contrastStrongest,
+    contents: strings.componentDefaults.title,
+    font-size: typography.fontSize.xxlarge,
     font-style: "SemiBold"
   }
 
   mediumSubtitle = text {
     width: 100%,
-    fill: Colors.theme.contrastAlpha70,
-    contents: Strings.componentDefaults.subtitle,
-    font-size: Typography.fontSize.medium,
+    fill: colors.theme.contrastAlpha70,
+    contents: strings.componentDefaults.subtitle,
+    font-size: typography.fontSize.medium,
     font-style: "Medium",
-    line-height: Typography.lineHeight.relaxed
+    line-height: typography.lineHeight.relaxed
   }
 }
 
@@ -51,23 +51,23 @@ export smallLeft = frame {
   top: 20px,
   width: 100%,
   height: .auto,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.xsmall}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.xsmall}},
   overflow: .clip,
   children: [smallTitle, smallSubtitle],
 
   smallTitle = text {
     width: 100%,
-    fill: Colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.title,
-    font-size: Typography.fontSize.medium,
+    fill: colors.theme.contrastStrongest,
+    contents: strings.componentDefaults.title,
+    font-size: typography.fontSize.medium,
     font-style: "SemiBold"
   }
 
   smallSubtitle = text {
     width: 100%,
-    fill: Colors.theme.contrastAlpha70,
-    contents: Strings.componentDefaults.subtitle,
-    font-size: Typography.fontSize.small,
+    fill: colors.theme.contrastAlpha70,
+    contents: strings.componentDefaults.subtitle,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 }
@@ -92,25 +92,25 @@ export largeLeft = frame {
   top: 21.3172px,
   width: 100%,
   height: .auto,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.xxsmall}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.xxsmall}},
   overflow: .clip,
   children: [largeTitle, largeSubtitle],
 
   largeTitle = text {
     width: 100%,
-    fill: Colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.title,
+    fill: colors.theme.contrastStrongest,
+    contents: strings.componentDefaults.title,
     font-size: 56,
     font-style: "Bold"
   }
 
   largeSubtitle = text {
     width: 100%,
-    fill: Colors.theme.contrastAlpha70,
-    contents: Strings.componentDefaults.subtitle,
-    font-size: Typography.fontSize.xlarge,
+    fill: colors.theme.contrastAlpha70,
+    contents: strings.componentDefaults.subtitle,
+    font-size: typography.fontSize.xlarge,
     font-style: "Medium",
-    line-height: Typography.lineHeight.relaxed
+    line-height: typography.lineHeight.relaxed
   }
 }
 

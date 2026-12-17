@@ -30,4 +30,12 @@ Screens are complete views or standalone states. Sign in, pricing, and editor vi
 To help you visualize flows in your product it can be helpful to collect multiple screens into a single file and draw connections between them.
 We like to organize these elyx files into the `design/flows/` folder. Useful when a prototype needs multi-screen paths or flow-specific annotations.
 
+## Tokens and assets
+
 Tokens and assets remain at the project root. `tokens/` contains shared colors, typography, spacing, strings, and radii. Images and icons live in their matching asset folders.
+
+Tokens can change with context. `tokens/colors.dark.elyx` gives colors their dark appearance values, and `tokens/strings.fr.elyx` translates the project's text into French. Reference the base token and Elyx picks the right value for the canvas's appearance and language.
+
+## Project settings
+
+`elyx.json` holds the project's settings: its color space, default text font, asset folders, and the screens it exports for other projects to import. `elyx.collections.json` sets up the galleries in the Collections panel.

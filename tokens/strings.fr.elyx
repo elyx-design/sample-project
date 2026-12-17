@@ -7,18 +7,17 @@ file {}
 
 export sampleProject = tokens : strings.sampleProject {
   welcomeTitle: "Bienvenue dans le projet d’exemple Elyx",
-  welcomeDescription: "Ce document présente les bonnes pratiques pour configurer les fichiers .elyx dans votre projet",
-  structureDescription: "Les fichiers d’interface sont organisés sous design/ en quatre niveaux : contrôles, blocs, écrans et parcours.",
-  controlsTitle: "CONTRÔLES",
-  controlsDescription: "Les contrôles sont des éléments d’interface réutilisables et ciblés, comme les boutons, champs de texte, étiquettes et avatars.",
-  blocksTitle: "BLOCS",
-  blocksDescription: "Les blocs combinent des contrôles en sections réutilisables, comme les panneaux, menus, formulaires et alertes.",
-  screensTitle: "ÉCRANS",
-  screensDescription: "Les écrans sont des vues complètes ou des états autonomes, comme Connexion, Tableau de bord, Paramètres ou Compte.",
-  flowsTitle: "PARCOURS",
-  flowsDescription: "Les parcours relient les écrans en séquences et contiennent les annotations propres au parcours.",
-  assetsDescription: "Le projet contient également des dossiers pour d’autres ressources, comme les images et les icônes. Pour ajouter des polices, créez un dossier /fonts.",
-  tokensDescription: "Enfin, le dossier tokens/ regroupe les différentes familles de jetons — couleurs, typographie, espacement et rayons — utilisées dans l’ensemble du projet."
+  conceptsTitle: "Concepts d’Elyx",
+  introDescription: "Elyx propose une nouvelle approche du design. Nous pensons que le design doit se rapprocher du développement et mieux s’adapter aux agents.",
+  introDetails: "Plutôt que de gros fichiers de design opaques, Elyx divise le design en nombreux petits fichiers, adaptés aux agents et à git. Nous rapprochons aussi le design de l’endroit où vivent les développeurs : le code. Cette approche vous permet de créer une base de connaissances pour votre produit.",
+  componentsTitle: "COMPOSANTS",
+  componentsDescription: "Nous vous encourageons à créer des composants, des contrôles les plus simples aux vues complètes. Considérez Elyx comme la base de connaissances de votre projet.",
+  projectTitle: "LE PROJET EST L’UNITÉ",
+  projectDescription: "Ce projet d’exemple contient des dizaines de petits fichiers. Utilisez un seul projet pour le produit sur lequel vous travaillez, d’un site web à une application.",
+  agentsTitle: "AGENTS ET DÉVELOPPEURS",
+  agentsDescription: "Elyx est stocké sous forme de fichiers texte : faciles à lire pour les agents et compatibles avec git. Les agents peuvent convertir les fichiers .elyx dans le format de votre choix. Pas besoin de MCP : les fichiers sont déjà sur votre ordinateur.",
+  structureDescription: "Ce projet présente les bonnes pratiques pour organiser et construire avec des fichiers .elyx. Au fond, tout est un composant, mais pour mieux nous organiser, nous regroupons ces composants dans quatre dossiers : contrôles, blocs, écrans et parcours.\n\nLe projet contient également des dossiers pour les ressources, comme les images et les icônes. Ajoutez un dossier fonts si le projet a besoin de polices personnalisées.",
+  tokensDescription: "Le dossier tokens regroupe les familles de jetons, comme les couleurs, la typographie, l’espacement et les rayons, utilisées dans l’ensemble du projet."
 }
 
 export pricingPage = tokens : strings.pricingPage {
@@ -157,7 +156,7 @@ export navigation = tokens : strings.navigation {
   playlists: "Listes de lecture",
   categories: "Catégories",
   browse: "Parcourir",
-  favourites: "Favoris",
+  favorites: "Favoris",
   tvShows: "Séries TV",
   movies: "Films",
   privacy: "Confidentialité",

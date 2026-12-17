@@ -1,6 +1,6 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "design/controls/divider.elyx" as divider
 import "tokens/colors.elyx" as colors
 
@@ -13,7 +13,7 @@ export stats = frame {
     stack: {
       direction: .column,
       justify-content: .center,
-      item-gap: Spacing.gap.small
+      item-gap: spacing.gap.small
     }
   },
   overflow: .clip,
@@ -45,7 +45,7 @@ row = frame {
   top: 74px,
   width: 100%,
   layout: {
-    stack: {justify-content: .space-around, item-gap: Spacing.gap.xxlarge}
+    stack: {justify-content: .space-around, item-gap: spacing.gap.xxlarge}
   },
   overflow: .clip,
   children: [
@@ -98,7 +98,7 @@ books = frame {
       direction: .column,
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.xsmall
+      item-gap: spacing.gap.xsmall
     }
   },
   overflow: .clip,
@@ -110,7 +110,7 @@ books = frame {
     width: .auto,
     fill: colors.primitives.black,
     contents: "41",
-    font-size: Typography.fontSize.huge,
+    font-size: typography.fontSize.huge,
     align: .center
   }
 
@@ -119,8 +119,8 @@ books = frame {
     top: 39px,
     width: .auto,
     fill: rgb(9%, 9%, 9%, 25%),
-    contents: Strings.stats.books,
-    font-size: Typography.fontSize.medium,
+    contents: strings.stats.books,
+    font-size: typography.fontSize.medium,
     font-style: "SemiBold",
     align: .center
   }
@@ -135,7 +135,7 @@ pages = frame {
       direction: .column,
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.xsmall
+      item-gap: spacing.gap.xsmall
     }
   },
   overflow: .clip,
@@ -147,7 +147,7 @@ pages = frame {
     width: .auto,
     fill: colors.primitives.black,
     contents: "11k",
-    font-size: Typography.fontSize.huge,
+    font-size: typography.fontSize.huge,
     align: .center
   }
 
@@ -156,8 +156,8 @@ pages = frame {
     top: 39px,
     width: .auto,
     fill: rgb(9%, 9%, 9%, 25%),
-    contents: Strings.stats.pages,
-    font-size: Typography.fontSize.medium,
+    contents: strings.stats.pages,
+    font-size: typography.fontSize.medium,
     font-style: "SemiBold",
     align: .center
   }
@@ -172,7 +172,7 @@ rating = frame {
       direction: .column,
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.xsmall
+      item-gap: spacing.gap.xsmall
     }
   },
   overflow: .clip,
@@ -184,7 +184,7 @@ rating = frame {
     width: .auto,
     fill: colors.primitives.black,
     contents: "4.2",
-    font-size: Typography.fontSize.huge,
+    font-size: typography.fontSize.huge,
     align: .center
   }
 
@@ -193,8 +193,8 @@ rating = frame {
     top: 39px,
     width: .auto,
     fill: rgb(9%, 9%, 9%, 25%),
-    contents: Strings.stats.rating,
-    font-size: Typography.fontSize.medium,
+    contents: strings.stats.rating,
+    font-size: typography.fontSize.medium,
     font-style: "SemiBold",
     align: .center
   }
@@ -209,7 +209,7 @@ shelves = frame {
       direction: .column,
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.xsmall
+      item-gap: spacing.gap.xsmall
     }
   },
   overflow: .clip,
@@ -221,7 +221,7 @@ shelves = frame {
     width: .auto,
     fill: colors.primitives.black,
     contents: "9",
-    font-size: Typography.fontSize.huge,
+    font-size: typography.fontSize.huge,
     align: .center
   }
 
@@ -230,8 +230,8 @@ shelves = frame {
     top: 39px,
     width: .auto,
     fill: rgb(9%, 9%, 9%, 25%),
-    contents: Strings.stats.shelves,
-    font-size: Typography.fontSize.medium,
+    contents: strings.stats.shelves,
+    font-size: typography.fontSize.medium,
     font-style: "SemiBold",
     align: .center
   }

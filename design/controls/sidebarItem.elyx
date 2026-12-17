@@ -1,8 +1,8 @@
 import "icons/20 pixels/cloud-20.svg" as cloud20
 import "tokens/radius.elyx" as radius
 import "tokens/colors.elyx" as colors
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "tokens/strings.elyx" as strings
 import "design/blocks/sidebar.elyx" as sidebarVariants
 
@@ -18,11 +18,11 @@ export sidebarMenu = frame {
   left: -492px,
   top: 0px,
   width: 100%,
-  height: Spacing.size.small,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.xsmall}},
+  height: spacing.size.small,
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.xsmall}},
   overflow: .clip,
-  padding-left: Spacing.padding.small,
-  padding-right: Spacing.padding.small,
+  padding-left: spacing.padding.small,
+  padding-right: spacing.padding.small,
   children: [menuIcon, menuLabel],
 
   menuIcon = asset {
@@ -39,7 +39,7 @@ export sidebarMenu = frame {
     top: 7px,
     fill: colors.theme.contrastStrongest,
     contents: strings.navigation.menu,
-    font-size: Typography.fontSize.small,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 }

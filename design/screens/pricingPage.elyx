@@ -1,8 +1,8 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
 import "tokens/colors.elyx" as colors
 import "design/blocks/planCard.elyx" as planCard
-import "tokens/radius.elyx" as Radius
+import "tokens/radius.elyx" as radius
 import "icons/24 pixels/dashboard.svg" as dashboard
 import "icons/24 pixels/processor.svg" as processor
 import "design/blocks/header.elyx" as header
@@ -34,11 +34,11 @@ export pricingPage = frame {
     width: 62.5%,
 
     mediumSubtitle {
-      contents: Strings.pricingPage.description
+      contents: strings.pricingPage.description
     }
 
     mediumTitle {
-      contents: Strings.pricingPage.title
+      contents: strings.pricingPage.title
     }
   }
 }
@@ -62,9 +62,9 @@ pricingCards = frame {
     }
   },
   filter: {type: .background-blur, radius: 40px},
-  corner-radius: Radius.radius.xlarge,
+  corner-radius: radius.radius.xlarge,
   overflow: .clip,
-  padding: Spacing.padding.medium,
+  padding: spacing.padding.medium,
   children: [freePlan, proPlan, businessPlan],
 
   freePlan = frame : planCard.planCard {
@@ -76,7 +76,7 @@ pricingCards = frame {
 
     manageButton {
       mediumLabel {
-        contents: Strings.pricingPage.freeRegistration
+        contents: strings.pricingPage.freeRegistration
       }
     }
 
@@ -109,7 +109,7 @@ proPlan = frame : planCard.planCard {
 
   manageButton {
     mediumLabel {
-      contents: Strings.actions.getStarted
+      contents: strings.actions.getStarted
     }
   }
 
@@ -124,7 +124,7 @@ proPlan = frame : planCard.planCard {
 
       planCard.pricingCopy {
         description {
-          contents: Strings.plans.proDescription
+          contents: strings.plans.proDescription
         }
       }
     }
@@ -140,7 +140,7 @@ proPlan = frame : planCard.planCard {
 
       planCard.planHeader {
         planName {
-          contents: Strings.plans.pro
+          contents: strings.plans.pro
         }
       }
     }
@@ -151,7 +151,7 @@ proPlan = frame : planCard.planCard {
     top: 115px,
 
     projectsLabel {
-      contents: Strings.plans.hundredGigabytesStorage
+      contents: strings.plans.hundredGigabytesStorage
     }
   }
 
@@ -160,7 +160,7 @@ proPlan = frame : planCard.planCard {
     top: 140px,
 
     projectsLabel {
-      contents: Strings.plans.versionHistory
+      contents: strings.plans.versionHistory
     }
   }
 }
@@ -170,11 +170,11 @@ businessPlan = frame : planCard.planCard {
   top: 0px,
   width: 380px,
   height: 100%,
-  corner-radius: [0px, Radius.radius.large, Radius.radius.large, 0px],
+  corner-radius: [0px, radius.radius.large, radius.radius.large, 0px],
 
   manageButton {
     mediumLabel {
-      contents: Strings.actions.contactSales
+      contents: strings.actions.contactSales
     }
   }
 
@@ -189,7 +189,7 @@ businessPlan = frame : planCard.planCard {
 
       planCard.pricingCopy {
         description {
-          contents: Strings.plans.businessDescription
+          contents: strings.plans.businessDescription
         }
 
         planCard.priceRow {
@@ -205,7 +205,7 @@ businessPlan = frame : planCard.planCard {
         overrides: [remove(planCard.planHeader.badge)],
 
         planName {
-          contents: Strings.plans.business
+          contents: strings.plans.business
         }
       }
 
@@ -224,7 +224,7 @@ businessPlan = frame : planCard.planCard {
     top: 115px,
 
     projectsLabel {
-      contents: Strings.plans.oneTerabyteStorage
+      contents: strings.plans.oneTerabyteStorage
     }
   }
 
@@ -233,7 +233,7 @@ businessPlan = frame : planCard.planCard {
     top: 140px,
 
     projectsLabel {
-      contents: Strings.plans.adminControls
+      contents: strings.plans.adminControls
     }
   }
 }

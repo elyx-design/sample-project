@@ -1,8 +1,8 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/colors.elyx" as Colors
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
-import "tokens/radius.elyx" as Radius
+import "tokens/strings.elyx" as strings
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
+import "tokens/radius.elyx" as radius
 import "icons/24 pixels/close-24.svg" as close24
 import "icons/20 pixels/close-20.svg" as close20
 import "icons/24 pixels/calendar-24.svg" as calendar24
@@ -23,40 +23,40 @@ import "icons/20 pixels/play-20.svg" as play20
 export medium = frame {
   left: 962px,
   top: 689px,
-  height: Spacing.size.medium,
+  height: spacing.size.medium,
   layout: {stack: {justify-content: .center, align-items: .center}},
   fill: {
     linear-gradient: {
       angle: 180deg,
       stops: [
-        stop(2.58%, Colors.gradients.surfaceTop),
-        stop(100%, Colors.gradients.surfaceBottom)
+        stop(2.58%, colors.gradients.surfaceTop),
+        stop(100%, colors.gradients.surfaceBottom)
       ]
     }
   },
-  border: {color: Colors.theme.contrastAlpha25, width: 0.5px},
+  border: {color: colors.theme.contrastAlpha25, width: 0.5px},
   shadow: {
     drop-shadow: {
-      color: Colors.primitives.blackAlpha05,
+      color: colors.primitives.blackAlpha05,
       offset: point(0px, 1px),
       blur-radius: 1px,
       spread: 0px,
       style: .smooth
     }
   },
-  corner-radius: Radius.radius.full,
+  corner-radius: radius.radius.full,
   overflow: .clip,
-  padding-left: Spacing.padding.large,
-  padding-right: Spacing.padding.large,
+  padding-left: spacing.padding.large,
+  padding-right: spacing.padding.large,
   children: mediumLabel,
 
   mediumLabel = text {
     left: 12px,
     top: 9.5px,
     width: .auto,
-    fill: Colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.button,
-    font-size: Typography.fontSize.medium,
+    fill: colors.theme.contrastStrongest,
+    contents: strings.componentDefaults.button,
+    font-size: typography.fontSize.medium,
     font-style: "SemiBold",
     align: .center
   }
@@ -65,16 +65,16 @@ export medium = frame {
 mediumPrimary = frame : medium {
   left: 1132px,
   top: 689px,
-  border[0].color: Colors.theme.contrastStrongest,
-  fill[0].linear-gradient.stops[0].color: Colors.gradients.emphasisTop,
-  fill[0].linear-gradient.stops[1].color: Colors.gradients.emphasisBottom,
+  border[0].color: colors.theme.contrastStrongest,
+  fill[0].linear-gradient.stops[0].color: colors.gradients.emphasisTop,
+  fill[0].linear-gradient.stops[1].color: colors.gradients.emphasisBottom,
   shadow[1].inner-shadow.blur-radius: 0.5px,
-  shadow[1].inner-shadow.color: Colors.primitives.white50,
+  shadow[1].inner-shadow.color: colors.primitives.white50,
   shadow[1].inner-shadow.offset: [0px, 1px],
   shadow[1].inner-shadow.spread: 0px,
 
   mediumLabel {
-    fill[0].color: Colors.controls.foreground,
+    fill[0].color: colors.controls.foreground,
     left: 16px
   }
 }
@@ -82,24 +82,24 @@ mediumPrimary = frame : medium {
 mediumDanger = frame : medium {
   left: 1301px,
   top: 689px,
-  border[0].color: Colors.palette.red50,
-  fill[0].linear-gradient.stops[0].color: Colors.gradients.dangerTop,
-  fill[0].linear-gradient.stops[1].color: Colors.gradients.dangerBottom,
-  shadow[0].drop-shadow.color: Colors.primitives.blackAlpha05,
+  border[0].color: colors.palette.red50,
+  fill[0].linear-gradient.stops[0].color: colors.gradients.dangerTop,
+  fill[0].linear-gradient.stops[1].color: colors.gradients.dangerBottom,
+  shadow[0].drop-shadow.color: colors.primitives.blackAlpha05,
   shadow[1].inner-shadow.blur-radius: 0.5px,
-  shadow[1].inner-shadow.color: Colors.primitives.white50,
+  shadow[1].inner-shadow.color: colors.primitives.white50,
   shadow[1].inner-shadow.offset: [0px, 1.5px],
   shadow[1].inner-shadow.spread: 0px,
 
   mediumLabel {
-    fill[0].color: Colors.primitives.white
+    fill[0].color: colors.primitives.white
   }
 }
 
 mediumPressed = frame : medium {
   left: 962px,
   top: 769px,
-  fill[0].color: Colors.theme.contrastSubtle,
+  fill[0].color: colors.theme.contrastSubtle,
   shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 20%),
   shadow[0].inner-shadow.blur-radius: 3px,
   shadow[0].inner-shadow.color: rgb(0%, 0%, 0%, 20%),
@@ -110,31 +110,31 @@ mediumPressed = frame : medium {
 mediumPrimaryPressed = frame : medium {
   left: 1132px,
   top: 769px,
-  border[0].color: Colors.theme.contrastStrong,
-  fill[0].color: Colors.theme.contrastDefault,
+  border[0].color: colors.theme.contrastStrong,
+  fill[0].color: colors.theme.contrastDefault,
   shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 20%),
   shadow[0].inner-shadow.blur-radius: 3px,
   shadow[0].inner-shadow.color: rgb(0%, 0%, 0%, 20%),
   shadow[0].inner-shadow.offset: [0px, 3px],
 
   mediumLabel {
-    fill[0].color: Colors.controls.foreground
+    fill[0].color: colors.controls.foreground
   }
 }
 
 mediumDangerPressed = frame : medium {
   left: 1301px,
   top: 769px,
-  border[0].color: Colors.palette.red50,
-  fill[0].color: Colors.palette.red60,
-  shadow[0].drop-shadow.color: Colors.palette.red50,
+  border[0].color: colors.palette.red50,
+  fill[0].color: colors.palette.red60,
+  shadow[0].drop-shadow.color: colors.palette.red50,
   shadow[0].inner-shadow.blur-radius: 3px,
-  shadow[0].inner-shadow.color: Colors.palette.red50,
+  shadow[0].inner-shadow.color: colors.palette.red50,
   shadow[0].inner-shadow.offset: [0px, 3px],
   shadow[0].inner-shadow.style: .normal,
 
   mediumLabel {
-    fill[0].color: Colors.primitives.white
+    fill[0].color: colors.primitives.white
   }
 }
 
@@ -152,39 +152,39 @@ mediumDangerPressed = frame : medium {
 export small = frame {
   left: 962px,
   top: 917px,
-  height: Spacing.size.small,
+  height: spacing.size.small,
   layout: {stack: {justify-content: .center, align-items: .center}},
   fill: {
     linear-gradient: {
       angle: 180deg,
       stops: [
-        stop(0%, Colors.gradients.surfaceTop),
-        stop(100%, Colors.gradients.surfaceBottom)
+        stop(0%, colors.gradients.surfaceTop),
+        stop(100%, colors.gradients.surfaceBottom)
       ]
     }
   },
-  border: {color: Colors.theme.contrastAlpha25, width: 0.5px},
+  border: {color: colors.theme.contrastAlpha25, width: 0.5px},
   shadow: {
     drop-shadow: {
-      color: Colors.primitives.blackAlpha05,
+      color: colors.primitives.blackAlpha05,
       offset: point(0px, 1px),
       blur-radius: 1px,
       spread: 0px,
       style: .smooth
     }
   },
-  corner-radius: Radius.radius.full,
+  corner-radius: radius.radius.full,
   overflow: .clip,
-  padding: [0px, Spacing.padding.medium],
+  padding: [0px, spacing.padding.medium],
   children: smallLabel,
 
   smallLabel = text {
     left: 8px,
     top: 6.5px,
     width: .auto,
-    fill: Colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.button,
-    font-size: Typography.fontSize.small,
+    fill: colors.theme.contrastStrongest,
+    contents: strings.componentDefaults.button,
+    font-size: typography.fontSize.small,
     font-style: "SemiBold",
     align: .center
   }
@@ -193,38 +193,38 @@ export small = frame {
 smallDangerPressed = frame : small {
   left: 1301px,
   top: 993px,
-  fill[0].color: Colors.palette.red60,
-  shadow[0].drop-shadow.color: Colors.palette.red50,
+  fill[0].color: colors.palette.red60,
+  shadow[0].drop-shadow.color: colors.palette.red50,
   shadow[0].inner-shadow.blur-radius: 3px,
-  shadow[0].inner-shadow.color: Colors.palette.red50,
+  shadow[0].inner-shadow.color: colors.palette.red50,
   shadow[0].inner-shadow.offset: [0px, 3px],
   shadow[0].inner-shadow.style: .normal,
 
   smallLabel {
-    fill[0].color: Colors.primitives.white
+    fill[0].color: colors.primitives.white
   }
 }
 
 smallDanger = frame : small {
   left: 1301px,
   top: 917px,
-  border[0].color: Colors.palette.red50,
-  fill[0].linear-gradient.stops[0].color: Colors.gradients.dangerTop,
-  fill[0].linear-gradient.stops[1].color: Colors.gradients.dangerBottom,
+  border[0].color: colors.palette.red50,
+  fill[0].linear-gradient.stops[0].color: colors.gradients.dangerTop,
+  fill[0].linear-gradient.stops[1].color: colors.gradients.dangerBottom,
   shadow[1].inner-shadow.blur-radius: 0.5px,
-  shadow[1].inner-shadow.color: Colors.primitives.white50,
+  shadow[1].inner-shadow.color: colors.primitives.white50,
   shadow[1].inner-shadow.offset: [0px, 1.5px],
   shadow[1].inner-shadow.spread: 0px,
 
   smallLabel {
-    fill[0].color: Colors.primitives.white
+    fill[0].color: colors.primitives.white
   }
 }
 
 smallPressed = frame : small {
   left: 962px,
   top: 993px,
-  fill[0].color: Colors.theme.contrastSubtle,
+  fill[0].color: colors.theme.contrastSubtle,
   shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 20%),
   shadow[0].inner-shadow.blur-radius: 3px,
   shadow[0].inner-shadow.color: rgb(0%, 0%, 0%, 20%),
@@ -235,38 +235,38 @@ smallPressed = frame : small {
 smallPrimary = frame : small {
   left: 1132px,
   top: 917px,
-  border[1].color: Colors.theme.contrastStrongest,
+  border[1].color: colors.theme.contrastStrongest,
   border[1].width: 0.5px,
-  fill[0].linear-gradient.stops[0].color: Colors.gradients.emphasisTop,
-  fill[0].linear-gradient.stops[1].color: Colors.gradients.emphasisBottom,
+  fill[0].linear-gradient.stops[0].color: colors.gradients.emphasisTop,
+  fill[0].linear-gradient.stops[1].color: colors.gradients.emphasisBottom,
   shadow[1].inner-shadow.blur-radius: 0.5px,
-  shadow[1].inner-shadow.color: Colors.primitives.white50,
+  shadow[1].inner-shadow.color: colors.primitives.white50,
   shadow[1].inner-shadow.offset: [0px, 1px],
   shadow[1].inner-shadow.spread: 0px,
 
   smallLabel {
-    fill[0].color: Colors.theme.base
+    fill[0].color: colors.theme.base
   }
 }
 
 smallPrimaryPressed = frame : small {
   left: 1132px,
   top: 993px,
-  fill[0].color: Colors.theme.contrastDefault,
+  fill[0].color: colors.theme.contrastDefault,
   shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 20%),
   shadow[0].inner-shadow.blur-radius: 3px,
   shadow[0].inner-shadow.color: rgb(0%, 0%, 0%, 20%),
   shadow[0].inner-shadow.offset: [0px, 3px],
 
   smallLabel {
-    fill[0].color: Colors.theme.base
+    fill[0].color: colors.theme.base
   }
 }
 
 mediumIcon = frame : medium {
   left: 1588px,
   top: 689px,
-  width: Spacing.size.medium,
+  width: spacing.size.medium,
   padding-left: 0px,
   padding-right: 0px,
   overrides: [insert(mediumIconGlyph, after = .nil), remove(medium.mediumLabel)],
@@ -276,7 +276,7 @@ mediumIcon = frame : medium {
     top: 705px,
     width: 24px,
     height: 24px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: calendar24
   }
 }
@@ -284,11 +284,11 @@ mediumIcon = frame : medium {
 mediumClose = frame : medium {
   left: 1511px,
   top: 689px,
-  width: Spacing.size.medium,
+  width: spacing.size.medium,
   padding-left: 0px,
   padding-right: 0px,
   border[0].visible: .false,
-  fill[0].color: Colors.theme.baseAlpha50,
+  fill[0].color: colors.theme.baseAlpha50,
   filter[0].radius: 40px,
   filter[0].type: .background-blur,
   overrides: [insert(mediumCloseIcon, after = .nil), remove(medium.mediumLabel)],
@@ -299,7 +299,7 @@ mediumClose = frame : medium {
     top: 682px,
     width: 24px,
     height: 24px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: close24
   }
 }
@@ -307,7 +307,7 @@ mediumClose = frame : medium {
 smallIconBackground = frame : small {
   left: 1588px,
   top: 917px,
-  width: Spacing.size.small,
+  width: spacing.size.small,
   padding-left: 0px,
   padding-right: 0px,
   overrides: [
@@ -320,7 +320,7 @@ smallIconBackground = frame : small {
     top: 918px,
     width: 20px,
     height: 20px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: trash20
   }
 }
@@ -328,11 +328,11 @@ smallIconBackground = frame : small {
 smallClose = frame : small {
   left: 1511px,
   top: 917px,
-  width: Spacing.size.small,
+  width: spacing.size.small,
   padding-left: 0px,
   padding-right: 0px,
   border[0].visible: .false,
-  fill[0].color: Colors.theme.baseAlpha50,
+  fill[0].color: colors.theme.baseAlpha50,
   filter[0].radius: 40px,
   filter[0].type: .background-blur,
   overrides: [insert(smallCloseIcon, after = .nil), remove(small.smallLabel)],
@@ -343,7 +343,7 @@ smallClose = frame : small {
     top: 918px,
     width: 20px,
     height: 20px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: close20
   }
 }
@@ -351,11 +351,11 @@ smallClose = frame : small {
 smallPrimaryRounded = frame : small {
   left: 1665px,
   top: 917px,
-  width: Spacing.size.small,
+  width: spacing.size.small,
   padding-left: 0px,
   padding-right: 0px,
-  fill[0].linear-gradient.stops[0].color: Colors.gradients.emphasisTop,
-  fill[0].linear-gradient.stops[1].color: Colors.gradients.emphasisBottom,
+  fill[0].linear-gradient.stops[0].color: colors.gradients.emphasisTop,
+  fill[0].linear-gradient.stops[1].color: colors.gradients.emphasisBottom,
   overrides: [
     insert(smallPrimaryRoundedIcon, after = .nil),
     remove(small.smallLabel)
@@ -366,7 +366,7 @@ smallPrimaryRounded = frame : small {
     top: 918px,
     width: 20px,
     height: 20px,
-    fill: Colors.theme.base,
+    fill: colors.theme.base,
     contents: trash20
   }
 }
@@ -374,7 +374,7 @@ smallPrimaryRounded = frame : small {
 smallIcon = frame : small {
   left: 1742px,
   top: 917px,
-  width: Spacing.size.small,
+  width: spacing.size.small,
   padding-left: 0px,
   padding-right: 0px,
   border[0]: .nil,
@@ -387,7 +387,7 @@ smallIcon = frame : small {
     top: 918px,
     width: 20px,
     height: 20px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: trash20
   }
 }
@@ -395,18 +395,18 @@ smallIcon = frame : small {
 mediumPrimaryRounded = frame : medium {
   left: 1665px,
   top: 689px,
-  width: Spacing.size.medium,
+  width: spacing.size.medium,
   padding-left: 0px,
   padding-right: 0px,
-  border[0].color: Colors.theme.contrastStrongest,
-  fill[0].linear-gradient.stops[0].color: Colors.gradients.emphasisTop,
-  fill[0].linear-gradient.stops[1].color: Colors.gradients.emphasisBottom,
+  border[0].color: colors.theme.contrastStrongest,
+  fill[0].linear-gradient.stops[0].color: colors.gradients.emphasisTop,
+  fill[0].linear-gradient.stops[1].color: colors.gradients.emphasisBottom,
   overrides: [
     insert(mediumPrimaryRoundedIcon, after = .nil),
     remove(medium.mediumLabel)
   ],
   shadow[1].inner-shadow.blur-radius: 0.5px,
-  shadow[1].inner-shadow.color: Colors.primitives.white50,
+  shadow[1].inner-shadow.color: colors.primitives.white50,
   shadow[1].inner-shadow.offset: [0px, 1px],
   shadow[1].inner-shadow.spread: 0px,
 
@@ -415,7 +415,7 @@ mediumPrimaryRounded = frame : medium {
     top: 701px,
     width: 24px,
     height: 24px,
-    fill: Colors.theme.base,
+    fill: colors.theme.base,
     contents: calendar24
   }
 }
@@ -423,7 +423,7 @@ mediumPrimaryRounded = frame : medium {
 mediumPlainIcon = frame : medium {
   left: 1742px,
   top: 689px,
-  width: Spacing.size.medium,
+  width: spacing.size.medium,
   padding-left: 0px,
   padding-right: 0px,
   border[0]: .nil,
@@ -439,7 +439,7 @@ mediumPlainIcon = frame : medium {
     top: 701px,
     width: 24px,
     height: 24px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: calendar24
   }
 }
@@ -459,7 +459,7 @@ export Play = frame {
     width: 96px,
     height: 96px,
     ignore-stack: .true,
-    fill: Colors.theme.baseAlpha50,
+    fill: colors.theme.baseAlpha50,
     filter: {type: .background-blur, radius: 40px},
     type: .ellipse
   }
@@ -469,7 +469,7 @@ export Play = frame {
     top: 38px,
     width: 64px,
     height: 64px,
-    fill: Colors.theme.contrastAlpha70,
+    fill: colors.theme.contrastAlpha70,
     contents: play20
   }
 }

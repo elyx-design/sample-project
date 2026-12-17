@@ -1,8 +1,8 @@
 import "tokens/colors.elyx" as colors
 
-// Provides dark-theme overrides for contextual color groups. Fixed primitives
-// remain unchanged
-@context(theme="dark")
+// Provides dark-appearance overrides for contextual color groups. Primitives,
+// palette, and status colors stay the same in both appearances.
+@context(appearance="dark")
 file {}
 
 export darkTheme = tokens : colors.theme {
@@ -19,20 +19,6 @@ export darkTheme = tokens : colors.theme {
   contrastAlpha25: rgb(100%, 100%, 100%, 25%),
   contrastAlpha50: rgb(100%, 100%, 100%, 50%),
   contrastAlpha70: rgb(100%, 100%, 100%, 70%)
-}
-
-export darkPalette = tokens : colors.palette {
-  yellow: rgb(100%, 83.1373%, 28.6275%),
-  yellowAlpha50: rgb(100%, 83.1373%, 28.6275%, 50%),
-  pink: rgb(100%, 0%, 51.37%),
-  purple: rgb(52.1569%, 0%, 100%),
-  cyan: rgb(0%, 72.94%, 92.94%),
-  green: rgb(0%, 74.5098%, 0%),
-  tealDark: rgb(7.84%, 12.94%, 13.7255%),
-  limeBright: rgb(67.48%, 100%, 0%),
-  lime: rgb(83.53%, 96.25%, 0%),
-  magenta: rgb(100%, 41.19%, 100%),
-  lavender: rgb(90.2878%, 81.12%, 100%)
 }
 
 export darkControls = tokens : colors.controls {

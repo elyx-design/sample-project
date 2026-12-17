@@ -1,4 +1,4 @@
-import "tokens/strings.elyx" as Strings
+import "tokens/strings.elyx" as strings
 import "tokens/colors.elyx" as colors
 import "tokens/spacing.elyx" as spacing
 import "tokens/typography.elyx" as typography
@@ -30,7 +30,7 @@ export tagTransparent = frame {
     left: 0px,
     top: 0px,
     fill: colors.theme.contrastAlpha50,
-    contents: Strings.componentDefaults.label,
+    contents: strings.componentDefaults.label,
     font-size: typography.fontSize.small,
     font-style: "Medium"
   }

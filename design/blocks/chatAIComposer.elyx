@@ -1,5 +1,5 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
 import "design/controls/cardBackground.elyx" as cardBackground
 import "tokens/colors.elyx" as colors
 import "design/controls/button.elyx" as button
@@ -15,18 +15,18 @@ export chatAIComposer = frame : cardBackground.transparent {
   top: 471px,
   width: 462px,
   height: 120px,
-  padding-top: Spacing.padding.large,
-  padding-left: Spacing.padding.large,
-  padding-bottom: Spacing.padding.large,
-  padding-right: Spacing.padding.large,
-  layout.stack.item-gap: Spacing.gap.xlarge,
+  padding-top: spacing.padding.large,
+  padding-left: spacing.padding.large,
+  padding-bottom: spacing.padding.large,
+  padding-right: spacing.padding.large,
+  layout.stack.item-gap: spacing.gap.xlarge,
   layout.stack.justify-content: .space-between,
   overrides: [insert(prompt, after = .nil), insert(actions, after = prompt)],
 
   actions = frame {
     width: 100%,
     layout: {
-      stack: {justify-content: .space-between, item-gap: Spacing.gap.small}
+      stack: {justify-content: .space-between, item-gap: spacing.gap.small}
     },
     children: [attachmentActions, messageActions]
   }
@@ -34,7 +34,7 @@ export chatAIComposer = frame : cardBackground.transparent {
 
 attachmentActions = frame {
   height: 100%,
-  layout: {stack: {item-gap: Spacing.gap.small}},
+  layout: {stack: {item-gap: spacing.gap.small}},
   children: [add, modelSelector, search, more],
 
   add = frame : button.smallIconBackground {
@@ -76,7 +76,7 @@ attachmentActions = frame {
 
 messageActions = frame {
   height: 100%,
-  layout: {stack: {item-gap: Spacing.gap.small}},
+  layout: {stack: {item-gap: spacing.gap.small}},
   children: [voice, send],
 
   voice = frame : button.smallIconBackground {
@@ -100,7 +100,7 @@ messageActions = frame {
 
 prompt = frame {
   width: 100%,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.small}},
   overflow: .clip,
   children: [small, placeholder],
 
@@ -113,6 +113,6 @@ prompt = frame {
     left: 633px,
     top: 581px,
     fill: colors.theme.contrastDefault,
-    contents: Strings.forms.askAnything
+    contents: strings.forms.askAnything
   }
 }

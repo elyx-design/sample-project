@@ -1,8 +1,8 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
-import "tokens/colors.elyx" as Colors
-import "tokens/radius.elyx" as Radius
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
+import "tokens/colors.elyx" as colors
+import "tokens/radius.elyx" as radius
 import "design/controls/button.elyx" as button
 import "icons/24 pixels/direct-24.svg" as direct24
 import "design/controls/tag.elyx" as tag
@@ -17,10 +17,10 @@ export planCard = frame {
   layout: {
     stack: {direction: .column, justify-content: .space-between, item-gap: 48px}
   },
-  fill: [{visible: .false, image: {ref: dots}}, Colors.theme.base],
-  corner-radius: Radius.radius.large,
+  fill: [{visible: .false, image: {ref: dots}}, colors.theme.base],
+  corner-radius: radius.radius.large,
   overflow: .clip,
-  padding: Spacing.padding.xxlarge,
+  padding: spacing.padding.xxlarge,
   children: [planContent, manageButton],
 
   manageButton = frame : button.medium {
@@ -28,7 +28,7 @@ export planCard = frame {
     top: 390px,
 
     mediumLabel {
-      contents: Strings.actions.managePlan
+      contents: strings.actions.managePlan
     }
   }
 }
@@ -40,13 +40,13 @@ planContent = frame {
 
   planSummary = frame {
     width: 100%,
-    layout: {stack: {align-items: .center, item-gap: Spacing.gap.medium}},
+    layout: {stack: {align-items: .center, item-gap: spacing.gap.medium}},
     children: [planIcon, planHeader]
   }
 
   planDetails = frame {
     width: 100%,
-    layout: {stack: {direction: .column, item-gap: Spacing.gap.xxlarge}},
+    layout: {stack: {direction: .column, item-gap: spacing.gap.xxlarge}},
     children: [pricingCopy, features]
   }
 }
@@ -59,8 +59,8 @@ planIcon = frame {
   layout: {
     stack: {direction: .column, justify-content: .center, align-items: .center}
   },
-  fill: Colors.theme.contrastStrongest,
-  corner-radius: Radius.radius.xsmall,
+  fill: colors.theme.contrastStrongest,
+  corner-radius: radius.radius.xsmall,
   overflow: .clip,
   children: planGlyph,
 
@@ -69,20 +69,20 @@ planIcon = frame {
     top: 29px,
     width: 32px,
     height: 32px,
-    fill: Colors.theme.base,
+    fill: colors.theme.base,
     contents: direct24
   }
 }
 
 planHeader = frame {
   width: .auto,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.large}},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.large}},
   children: [planName, badge],
 
   planName = text {
-    fill: Colors.theme.contrastStrongest,
-    contents: Strings.plans.starter,
-    font-size: Typography.fontSize.xxlarge,
+    fill: colors.theme.contrastStrongest,
+    contents: strings.plans.starter,
+    font-size: typography.fontSize.xxlarge,
     font-style: "Bold"
   }
 
@@ -90,15 +90,15 @@ planHeader = frame {
     left: 67px,
     top: 37px,
     border[0].visible: .false,
-    fill[0].color: Colors.palette.lavender,
+    fill[0].color: colors.palette.lavender,
 
     label {
-      fill[0].color: Colors.primitives.black,
-      contents: Strings.plans.best
+      fill[0].color: colors.primitives.black,
+      contents: strings.plans.best
     }
 
     tagIcon {
-      fill[0].color: Colors.primitives.black
+      fill[0].color: colors.primitives.black
     }
   }
 }
@@ -107,27 +107,27 @@ pricingCopy = frame {
   left: 24px,
   top: 112px,
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.small}},
   overflow: .clip,
   children: [priceRow, description],
 
   description = text {
     left: 20px,
     top: 262px,
-    fill: Colors.theme.contrastDefault,
-    contents: Strings.plans.starterDescription,
-    line-height: Typography.lineHeight.relaxed
+    fill: colors.theme.contrastDefault,
+    contents: strings.plans.starterDescription,
+    line-height: typography.lineHeight.relaxed
   }
 }
 
 priceRow = frame {
   width: 100%,
-  layout: {stack: {align-items: .end, item-gap: Spacing.gap.xsmall}},
+  layout: {stack: {align-items: .end, item-gap: spacing.gap.xsmall}},
   overflow: .clip,
   children: [price, billingPeriod],
 
   price = text {
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: "$12",
     font-size: 40,
     font-style: "Light"
@@ -137,9 +137,9 @@ priceRow = frame {
     left: 40px,
     top: 132px,
     height: 22px,
-    fill: Colors.theme.contrastAlpha50,
-    contents: Strings.plans.perMonth,
-    font-size: Typography.fontSize.medium,
+    fill: colors.theme.contrastAlpha50,
+    contents: strings.plans.perMonth,
+    font-size: typography.fontSize.medium,
     font-style: "SemiBold"
   }
 }
@@ -148,7 +148,7 @@ features = frame {
   left: 0px,
   top: 250px,
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.small}},
   overflow: .clip,
   children: [
     projectsFeature,
@@ -159,7 +159,7 @@ features = frame {
 
   projectsFeature = frame : listItem.projectsFeature {
     projectsLabel {
-      contents: Strings.plans.threeProjects
+      contents: strings.plans.threeProjects
     }
   }
 
@@ -168,7 +168,7 @@ features = frame {
     top: 45px,
 
     projectsLabel {
-      contents: Strings.plans.communitySupport
+      contents: strings.plans.communitySupport
     }
   }
 
@@ -177,7 +177,7 @@ features = frame {
     top: 70px,
 
     projectsLabel {
-      contents: Strings.plans.basicExport
+      contents: strings.plans.basicExport
     }
   }
 
@@ -186,7 +186,7 @@ features = frame {
     top: 95px,
 
     projectsLabel {
-      contents: Strings.plans.twoGigabytesStorage
+      contents: strings.plans.twoGigabytesStorage
     }
   }
 }

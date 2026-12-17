@@ -1,11 +1,11 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "collections": [
     {
       "id": "a03ec2a8-3cb2-41cd-8161-e2a20e4794e2",
       "name": "icons-large",
-      "gallery": {
-        "type": "folderGallery",
+      "source": {
+        "type": "folder",
         "rootPath": "icons/24 pixels",
         "query": {
           "filters": {
@@ -25,15 +25,13 @@
     {
       "id": "1916f407-4eef-4b27-bb36-751dcb7f42e0",
       "name": "screens",
-      "gallery": {
-        "type": "folderGallery",
+      "source": {
+        "type": "folder",
         "rootPath": "design/screens",
         "query": {
           "filters": {
             "diagnostics": [],
-            "extensions": [
-              ".elyx"
-            ],
+            "extensions": [".elyx"],
             "gitStatuses": [],
             "modifiedWithin": null
           },
@@ -48,15 +46,13 @@
     {
       "id": "7719aef6-d714-4b97-85c8-0854d6391c25",
       "name": "blocks",
-      "gallery": {
-        "type": "folderGallery",
+      "source": {
+        "type": "folder",
         "rootPath": "design/blocks",
         "query": {
           "filters": {
             "diagnostics": [],
-            "extensions": [
-              ".elyx"
-            ],
+            "extensions": [".elyx"],
             "gitStatuses": [],
             "modifiedWithin": null
           },
@@ -71,15 +67,13 @@
     {
       "id": "8eb496c0-ff70-4cd5-b4ed-d6302aa89500",
       "name": "controls",
-      "gallery": {
-        "type": "folderGallery",
+      "source": {
+        "type": "folder",
         "rootPath": "design/controls",
         "query": {
           "filters": {
             "diagnostics": [],
-            "extensions": [
-              ".elyx"
-            ],
+            "extensions": [".elyx"],
             "gitStatuses": [],
             "modifiedWithin": null
           },

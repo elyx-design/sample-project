@@ -1,5 +1,5 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
 import "tokens/colors.elyx" as colors
 import "design/controls/avatar.elyx" as userAvatar
 import "images/profileImgs/001.jpg" as module5
@@ -20,7 +20,7 @@ baseStack = frame {
   left: 0px,
   top: 0px,
   width: 140px,
-  height: Spacing.size.medium,
+  height: spacing.size.medium,
   children: [
     baseFifthPhoto,
     baseFourthPhoto,
@@ -99,7 +99,7 @@ labelRight = frame : avatarGroup {
   left: 484px,
   top: 595px,
   width: .auto,
-  layout.stack.item-gap: Spacing.gap.small,
+  layout.stack.item-gap: spacing.gap.small,
   overrides: [
     insert(rightStack, after = .nil),
     insert(rightCount, after = rightStack),
@@ -112,7 +112,7 @@ labelBottom = frame : avatarGroup {
   top: 679px,
   width: .auto,
   layout.stack.direction: .column,
-  layout.stack.item-gap: Spacing.gap.small,
+  layout.stack.item-gap: spacing.gap.small,
   overrides: [
     insert(bottomStack, after = .nil),
     insert(bottomCount, after = bottomStack),
@@ -141,7 +141,7 @@ bottomStack = frame {
   left: 0px,
   top: 0px,
   width: 140px,
-  height: Spacing.size.medium,
+  height: spacing.size.medium,
   children: [
     bottomFifthPhoto,
     bottomFourthPhoto,
@@ -238,7 +238,7 @@ labelTop = frame : avatarGroup {
   top: 788px,
   layout.stack.align-items: .start,
   layout.stack.direction: .column,
-  layout.stack.item-gap: Spacing.gap.xsmall,
+  layout.stack.item-gap: spacing.gap.xsmall,
   overrides: [
     insert(title, after = .nil),
     insert(topStack, after = title),
@@ -250,7 +250,7 @@ topStack = frame {
   left: 0px,
   top: 0px,
   width: 140px,
-  height: Spacing.size.medium,
+  height: spacing.size.medium,
   children: [
     topFifthPhoto,
     topFourthPhoto,
@@ -329,7 +329,7 @@ rightStack = frame {
   left: 0px,
   top: 0px,
   width: 140px,
-  height: Spacing.size.medium,
+  height: spacing.size.medium,
   children: [
     rightFifthPhoto,
     rightFourthPhoto,
@@ -417,7 +417,7 @@ title = frame {
     width: .auto,
     height: .auto,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.avatarGroupTitle,
+    contents: strings.componentDefaults.avatarGroupTitle,
     font-style: "SemiBold"
   }
 }

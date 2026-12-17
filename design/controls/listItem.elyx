@@ -1,11 +1,11 @@
-import "tokens/strings.elyx" as Strings
+import "tokens/strings.elyx" as strings
 import "icons/12 pixels/dot-12.svg" as dot12
 import "tokens/colors.elyx" as colors
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 
 export projectsFeature = frame {
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.small}},
   overflow: .clip,
   children: [projectsBullet, projectsLabel],
 
@@ -20,7 +20,7 @@ export projectsFeature = frame {
 
   projectsLabel = text {
     fill: colors.theme.contrastDefault,
-    contents: Strings.componentDefaults.label,
-    font-size: Typography.fontSize.medium
+    contents: strings.componentDefaults.label,
+    font-size: typography.fontSize.medium
   }
 }

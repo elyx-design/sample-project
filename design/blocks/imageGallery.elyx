@@ -1,4 +1,4 @@
-import "tokens/spacing.elyx" as Spacing
+import "tokens/spacing.elyx" as spacing
 import "design/blocks/thumbnailImage.elyx" as thumbnailImage
 import "images/thumbnails/thumb07.jpg" as thumb07
 import "images/thumbnails/thumb03.jpg" as thumb03
@@ -18,7 +18,7 @@ export imageGallery = frame {
       direction: .column,
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.xxsmall
+      item-gap: spacing.gap.xxsmall
     }
   },
   overflow: .clip,
@@ -34,7 +34,7 @@ topRow = frame {
     stack: {
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.xxsmall
+      item-gap: spacing.gap.xxsmall
     }
   },
   overflow: .clip,
@@ -73,7 +73,7 @@ middleRow = frame {
     stack: {
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.xxsmall
+      item-gap: spacing.gap.xxsmall
     }
   },
   overflow: .clip,
@@ -113,7 +113,7 @@ bottomRow = frame {
     stack: {
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.xxsmall
+      item-gap: spacing.gap.xxsmall
     }
   },
   overflow: .clip,

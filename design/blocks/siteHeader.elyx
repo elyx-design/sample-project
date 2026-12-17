@@ -1,4 +1,4 @@
-import "tokens/strings.elyx" as Strings
+import "tokens/strings.elyx" as strings
 import "design/controls/cardBackground.elyx" as cardBackground
 import "tokens/spacing.elyx" as spacing
 import "tokens/colors.elyx" as colors
@@ -50,7 +50,7 @@ export menu = frame {
     left: 0px,
     top: 0px,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.navigation.menu,
+    contents: strings.navigation.menu,
     font-style: "SemiBold"
   }
 }
@@ -116,7 +116,7 @@ headerCta = frame {
     top: 483px,
 
     label {
-      contents: Strings.actions.logIn
+      contents: strings.actions.logIn
     }
   }
 
@@ -125,7 +125,7 @@ headerCta = frame {
     top: 475px,
 
     mediumLabel {
-      contents: Strings.actions.getStartedHeader
+      contents: strings.actions.getStartedHeader
     }
   }
 }
@@ -141,7 +141,7 @@ headerActionGroup = frame {
     width: 180px,
 
     label {
-      contents: Strings.actions.search
+      contents: strings.actions.search
     }
   }
 }
@@ -230,7 +230,7 @@ bareNav = frame {
     top: 33.5256px,
 
     label {
-      contents: Strings.navigation.product
+      contents: strings.navigation.product
     }
   }
 
@@ -239,7 +239,7 @@ bareNav = frame {
     top: 53.5256px,
 
     label {
-      contents: Strings.navigation.pricing
+      contents: strings.navigation.pricing
     }
   }
 
@@ -248,7 +248,7 @@ bareNav = frame {
     top: 73.5256px,
 
     label {
-      contents: Strings.navigation.company
+      contents: strings.navigation.company
     }
   }
 
@@ -257,7 +257,7 @@ bareNav = frame {
     top: 93.5256px,
 
     label {
-      contents: Strings.navigation.resources
+      contents: strings.navigation.resources
     }
   }
 }
@@ -272,7 +272,7 @@ bareCta = frame {
     top: 483px,
 
     label {
-      contents: Strings.actions.logIn
+      contents: strings.actions.logIn
     }
   }
 
@@ -281,7 +281,7 @@ bareCta = frame {
     top: 475px,
 
     mediumLabel {
-      contents: Strings.actions.getStartedHeader
+      contents: strings.actions.getStartedHeader
     }
   }
 }
@@ -351,7 +351,7 @@ accountNav = frame {
     top: 33.5256px,
 
     label {
-      contents: Strings.navigation.product
+      contents: strings.navigation.product
     }
   }
 
@@ -360,7 +360,7 @@ accountNav = frame {
     top: 53.5256px,
 
     label {
-      contents: Strings.navigation.pricing
+      contents: strings.navigation.pricing
     }
   }
 
@@ -369,7 +369,7 @@ accountNav = frame {
     top: 73.5256px,
 
     label {
-      contents: Strings.navigation.company
+      contents: strings.navigation.company
     }
   }
 
@@ -378,7 +378,7 @@ accountNav = frame {
     top: 93.5256px,
 
     label {
-      contents: Strings.navigation.resources
+      contents: strings.navigation.resources
     }
   }
 }
@@ -396,7 +396,7 @@ accountActions = frame {
     width: 180px,
 
     label {
-      contents: Strings.actions.search
+      contents: strings.actions.search
     }
   }
 }
@@ -432,7 +432,7 @@ navLinks = frame {
     top: 33.5256px,
 
     label {
-      contents: Strings.navigation.product
+      contents: strings.navigation.product
     }
   }
 
@@ -441,7 +441,7 @@ navLinks = frame {
     top: 53.5256px,
 
     label {
-      contents: Strings.navigation.pricing
+      contents: strings.navigation.pricing
     }
   }
 
@@ -450,7 +450,7 @@ navLinks = frame {
     top: 73.5256px,
 
     label {
-      contents: Strings.navigation.company
+      contents: strings.navigation.company
     }
   }
 
@@ -459,7 +459,7 @@ navLinks = frame {
     top: 93.5256px,
 
     label {
-      contents: Strings.navigation.resources
+      contents: strings.navigation.resources
     }
   }
 }

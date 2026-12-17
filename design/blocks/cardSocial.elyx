@@ -1,8 +1,8 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "design/controls/cardBackground.elyx" as cardBackground
-import "tokens/radius.elyx" as Radius
+import "tokens/radius.elyx" as radius
 import "tokens/colors.elyx" as colors
 import "design/controls/button.elyx" as button
 import "design/blocks/userSummary.elyx" as userSummary
@@ -21,7 +21,7 @@ export socialCard = frame : cardBackground.transparent {
   padding-bottom: 0px,
   padding-right: 0px,
   layout.stack.align-items: .center,
-  layout.stack.item-gap: Spacing.gap.large,
+  layout.stack.item-gap: spacing.gap.large,
   layout.stack.justify-content: .space-between,
   overrides: [
     insert(cardContent, after = .nil),
@@ -35,7 +35,7 @@ export socialCard = frame : cardBackground.transparent {
       stack: {
         direction: .column,
         align-items: .end,
-        item-gap: Spacing.gap.xxlarge
+        item-gap: spacing.gap.xxlarge
       }
     },
     fill: {visible: .false, image: {ref: dots}},
@@ -45,8 +45,8 @@ export socialCard = frame : cardBackground.transparent {
       width: 0.5px,
       position: .outside
     },
-    corner-radius: Radius.radius.medium,
-    padding: Spacing.padding.xxlarge,
+    corner-radius: radius.radius.medium,
+    padding: spacing.padding.xxlarge,
     children: [cardActions, profileInfo]
   }
 }
@@ -58,10 +58,10 @@ socialFooter = frame {
     stack: {
       justify-content: .space-between,
       align-items: .center,
-      item-gap: Spacing.gap.xlarge
+      item-gap: spacing.gap.xlarge
     }
   },
-  padding: Spacing.padding.large,
+  padding: spacing.padding.large,
   children: [followerAvatars, followButton],
 
   followerAvatars = frame : avatarGroup.avatarGroup {
@@ -74,7 +74,7 @@ socialFooter = frame {
     top: 160px,
 
     mediumLabel {
-      contents: Strings.actions.follow
+      contents: strings.actions.follow
     }
   }
 }
@@ -85,7 +85,7 @@ cardActions = frame {
     stack: {
       justify-content: .end,
       align-items: .end,
-      item-gap: Spacing.gap.small
+      item-gap: spacing.gap.small
     }
   },
   overflow: .clip,
@@ -124,7 +124,7 @@ profileInfo = frame {
       direction: .column,
       justify-content: .space-between,
       align-items: .center,
-      item-gap: Spacing.gap.huge
+      item-gap: spacing.gap.huge
     }
   },
   overflow: .clip,
@@ -136,7 +136,7 @@ profileInfo = frame {
       stack: {
         justify-content: .space-evenly,
         align-items: .center,
-        item-gap: Spacing.gap.xxlarge
+        item-gap: spacing.gap.xxlarge
       }
     },
     children: [followingStat, followersStat, postsStat]
@@ -149,7 +149,7 @@ profileSummary = frame {
     stack: {
       direction: .column,
       align-items: .center,
-      item-gap: Spacing.gap.large
+      item-gap: spacing.gap.large
     }
   },
   children: [profileIdentity, bio],
@@ -172,8 +172,8 @@ profileSummary = frame {
     width: 100%,
     fill: colors.theme.contrastAlpha70,
     contents: "I love good coffee, long conversations, and finding beauty in the little things.",
-    font-size: Typography.fontSize.small,
-    line-height: Typography.lineHeight.relaxed,
+    font-size: typography.fontSize.small,
+    line-height: typography.lineHeight.relaxed,
     align: .center
   }
 }
@@ -197,7 +197,7 @@ followingStat = frame {
     top: 0px,
     fill: colors.theme.contrastStrongest,
     contents: "169",
-    font-size: Typography.fontSize.large,
+    font-size: typography.fontSize.large,
     font-style: "Bold",
     align: .center
   }
@@ -206,8 +206,8 @@ followingStat = frame {
     left: 0px,
     top: 18px,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.labels.following,
-    font-size: Typography.fontSize.small,
+    contents: strings.labels.following,
+    font-size: typography.fontSize.small,
     align: .center
   }
 }
@@ -231,7 +231,7 @@ followersStat = frame {
     top: 0px,
     fill: colors.theme.contrastStrongest,
     contents: "18k",
-    font-size: Typography.fontSize.large,
+    font-size: typography.fontSize.large,
     font-style: "Bold",
     align: .center
   }
@@ -240,8 +240,8 @@ followersStat = frame {
     left: 0px,
     top: 18px,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.labels.followers,
-    font-size: Typography.fontSize.small,
+    contents: strings.labels.followers,
+    font-size: typography.fontSize.small,
     align: .center
   }
 }
@@ -265,7 +265,7 @@ postsStat = frame {
     top: 0px,
     fill: colors.theme.contrastStrongest,
     contents: "1.2k",
-    font-size: Typography.fontSize.large,
+    font-size: typography.fontSize.large,
     font-style: "Bold",
     align: .center
   }
@@ -274,8 +274,8 @@ postsStat = frame {
     left: 0px,
     top: 18px,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.labels.posts,
-    font-size: Typography.fontSize.small,
+    contents: strings.labels.posts,
+    font-size: typography.fontSize.small,
     align: .center
   }
 }

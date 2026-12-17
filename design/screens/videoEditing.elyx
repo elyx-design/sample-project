@@ -1,6 +1,5 @@
-import "tokens/spacing.elyx" as Spacing
-import "tokens/colors.elyx" as Colors
-import "tokens/colors.dark.elyx" as colorsdark
+import "tokens/spacing.elyx" as spacing
+import "tokens/colors.elyx" as colors
 import "design/blocks/videoPlayer.elyx" as videoPlayer
 import "design/controls/slider.elyx" as slider
 import "design/controls/timelineRuler.elyx" as timelineRuler
@@ -19,7 +18,7 @@ import "icons/24 pixels/text-24.svg" as text24
 import "design/blocks/sidebar.elyx" as sidebar
 import "icons/24 pixels/notes-24.svg" as notes24
 
-@with-context(theme="dark")
+@with-context(appearance="dark")
 file {}
 
 export videoEditing = frame {
@@ -28,7 +27,7 @@ export videoEditing = frame {
   width: 1440px,
   height: 810px,
   layout: {stack: {justify-content: .center}},
-  fill: Colors.primitives.black,
+  fill: colors.primitives.black,
   overflow: .clip,
   children: [editingSidebar, workspace],
 
@@ -57,7 +56,7 @@ workspace = frame {
   layout: {stack: {direction: .column, align-items: .center}},
   shadow: {
     drop-shadow: {
-      color: Colors.primitives.blackAlpha10,
+      color: colors.primitives.blackAlpha10,
       offset: point(0px, 5px),
       blur-radius: 5px,
       spread: 0px
@@ -75,11 +74,11 @@ workspace = frame {
       stack: {
         direction: .column,
         align-items: .center,
-        item-gap: Spacing.gap.small
+        item-gap: spacing.gap.small
       }
     },
-    fill: {color: colorsdark.darkTheme.contrastStrongest, visible: .false},
-    padding-top: Spacing.padding.small,
+    fill: {color: colors.theme.contrastStrongest, visible: .false},
+    padding-top: spacing.padding.small,
     children: [ruler, tracks]
   }
 }
@@ -93,10 +92,10 @@ preview = frame {
     stack: {
       justify-content: .end,
       align-items: .end,
-      item-gap: Spacing.gap.xxsmall
+      item-gap: spacing.gap.xxsmall
     }
   },
-  fill: {color: colorsdark.darkTheme.contrastStrongest, visible: .false},
+  fill: {color: colors.theme.contrastStrongest, visible: .false},
   overflow: .clip,
   children: [player, gallery],
 
@@ -106,7 +105,7 @@ preview = frame {
     width: 60%,
     height: 100%,
     fill[0].image.ref: bird,
-    fill[1].linear-gradient.stops[1].color: colorsdark.darkGradients.overlayEnd,
+    fill[1].linear-gradient.stops[1].color: colors.gradients.overlayEnd,
 
     controls {
       videoPlayer.playbackControl.tools {
@@ -128,7 +127,7 @@ preview = frame {
         progressSlider {
           slider.thumb.handle_2 {
             thumbHandle_2 {
-              fill[0].color: Colors.primitives.white,
+              fill[0].color: colors.primitives.white,
               border[0].visible: .false
             }
           }
@@ -284,7 +283,7 @@ ruler = frame : timelineRuler.timelineRuler {
   top: 442.5px,
   width: 100%,
   overflow: .visible,
-  padding-left: Spacing.padding.xxlarge,
+  padding-left: spacing.padding.xxlarge,
   padding-right: 0px,
   overrides: [
     insert(marker4, after = timelineRuler.timelineRuler.marker3),
@@ -382,18 +381,18 @@ tracks = frame {
     stack: {
       direction: .column,
       align-items: .center,
-      item-gap: Spacing.gap.small
+      item-gap: spacing.gap.small
     }
   },
   overflow: .clip,
-  padding: [Spacing.padding.xxlarge, 0px],
+  padding: [spacing.padding.xxlarge, 0px],
   children: [videoTrackRow, audioTrack, titleTrack],
 
   audioTrack = frame : mediaTrack.track {
     left: 4241.5px,
     top: 788px,
     width: 48.3773%,
-    fill[0].color: colorsdark.darkPalette.magenta,
+    fill[0].color: colors.palette.magenta,
 
     mediaTrack.content {
       mediaTrack.dateLabel {
@@ -442,7 +441,7 @@ tracks = frame {
 
 videoTrackRow = frame {
   width: 100%,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.small}},
   overflow: .clip,
   padding-left: 80px,
   children: [birdTrack, thumbnailTrack],
@@ -497,7 +496,7 @@ timelinePlayHead = frame {
   layout: {
     stack: {direction: .column, justify-content: .center, align-items: .center}
   },
-  padding-top: Spacing.padding.medium,
+  padding-top: spacing.padding.medium,
   children: [line, handle],
 
   line = shape {
@@ -506,20 +505,20 @@ timelinePlayHead = frame {
     width: 2px,
     height: 100%,
     fill: [
-      colorsdark.darkPalette.lime,
+      colors.palette.lime,
       {
         linear-gradient: {
           from: point(50%, 88.7466%),
           to: point(50%, 100%),
           stops: [
             stop(0%, .transparent),
-            stop(100%, colorsdark.darkGradients.overlayEnd)
+            stop(100%, colors.gradients.overlayEnd)
           ]
         }
       }
     ],
     border: {
-      color: colorsdark.darkTheme.contrastAlpha70,
+      color: colors.theme.contrastAlpha70,
       width: 0.5px,
       position: .outside
     },
@@ -532,8 +531,8 @@ timelinePlayHead = frame {
     width: 12px,
     height: 12px,
     ignore-stack: .true,
-    fill: colorsdark.darkTheme.contrastAlpha70,
-    border: {color: colorsdark.darkPalette.lime, width: 2px},
+    fill: colors.theme.contrastAlpha70,
+    border: {color: colors.palette.lime, width: 2px},
     type: .ellipse
   }
 }

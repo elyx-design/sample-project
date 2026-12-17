@@ -1,5 +1,5 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
 import "design/controls/cardBackground.elyx" as cardBackground
 import "tokens/colors.elyx" as colors
 import "design/blocks/header.elyx" as header
@@ -15,7 +15,7 @@ export reviewCard = frame : cardBackground.cardBackground {
   height: 470px,
   border[0].color: colors.primitives.black25,
   fill[0].image.ref: nightMountain,
-  layout.stack.item-gap: Spacing.gap.xlarge,
+  layout.stack.item-gap: spacing.gap.xlarge,
   layout.stack.justify-content: .space-between,
   overrides: [
     insert(reviewAuthor, after = .nil),
@@ -25,7 +25,7 @@ export reviewCard = frame : cardBackground.cardBackground {
 
 reviewFooter = frame {
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.huge}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.huge}},
   children: [reviewInfo, readReviewButton],
 
   readReviewButton = frame : button.medium {
@@ -33,14 +33,14 @@ reviewFooter = frame {
     top: 165px,
 
     mediumLabel {
-      contents: Strings.actions.readFullReview
+      contents: strings.actions.readFullReview
     }
   }
 }
 
 reviewInfo = frame {
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.large}},
   children: [reviewHeader, tags],
 
   reviewHeader = frame : header.mediumLeft {
@@ -61,7 +61,7 @@ reviewInfo = frame {
 
 tags = frame {
   width: 100%,
-  layout: {stack: {item-gap: Spacing.gap.small}},
+  layout: {stack: {item-gap: spacing.gap.small}},
   children: [ratingTag, thrillerTag, dramaTag],
 
   ratingTag = frame : tag.iconAndLabel {
@@ -103,7 +103,7 @@ tags = frame {
 reviewAuthor = frame {
   width: 100%,
   layout: {
-    stack: {justify-content: .space-between, item-gap: Spacing.gap.xlarge}
+    stack: {justify-content: .space-between, item-gap: spacing.gap.xlarge}
   },
   children: [small, closeButton],
 

@@ -1,5 +1,5 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
 import "design/blocks/playbackControl.elyx" as playbackControl
 import "tokens/radius.elyx" as radius
 import "tokens/colors.elyx" as colors
@@ -33,7 +33,7 @@ export videoPlayer = frame {
   corner-radius: radius.radius.small,
   corner-smoothing: radius.radius.smoothing,
   overflow: .clip,
-  padding: Spacing.padding.xlarge,
+  padding: spacing.padding.xlarge,
   children: [headerRow, controls],
 
   controls = frame : playbackControl.playbackControl {
@@ -110,7 +110,7 @@ headerRow = frame {
 
     label {
       fill[0].color: colors.primitives.white,
-      contents: Strings.status.live
+      contents: strings.status.live
     }
 
     statusIcon {

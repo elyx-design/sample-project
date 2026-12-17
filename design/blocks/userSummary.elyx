@@ -1,5 +1,5 @@
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "design/controls/avatar.elyx" as userAvatar
 import "design/blocks/header.elyx" as header
 
@@ -7,8 +7,8 @@ import "design/blocks/header.elyx" as header
 export small = frame {
   left: 558px,
   top: 0px,
-  height: Spacing.size.medium,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.medium}},
+  height: spacing.size.medium,
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.medium}},
   children: [smallAvatar, smallHeader],
 
   smallAvatar = frame : userAvatar.smallPhoto {
@@ -50,7 +50,7 @@ export medium = frame {
     stack: {
       justify-content: .end,
       align-items: .center,
-      item-gap: Spacing.gap.xlarge
+      item-gap: spacing.gap.xlarge
     }
   },
   children: [mediumAvatar, mediumHeader],
@@ -66,12 +66,12 @@ export medium = frame {
 
     mediumSubtitle {
       contents: "nora@mail.com",
-      font-size: Typography.fontSize.xlarge
+      font-size: typography.fontSize.xlarge
     }
 
     mediumTitle {
       contents: "Nora Harper",
-      font-size: Typography.fontSize.xxxlarge,
+      font-size: typography.fontSize.xxxlarge,
       font-style: "Bold"
     }
   }

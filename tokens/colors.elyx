@@ -1,7 +1,7 @@
 import "tokens/colors.dark.elyx" as dark
 
-// Defines fixed primitives and palette colors alongside theme-aware neutral,
-// control, surface, status, and gradient tokens.
+// Defines fixed primitive, palette, and status colors alongside
+// appearance-aware neutral, control, surface, and gradient tokens.
 file {}
 
 @variants(dark.darkTheme)
@@ -21,7 +21,6 @@ export theme = tokens {
   contrastAlpha70: rgb(9.8%, 9.8%, 9.8%, 70%)
 }
 
-@variants(dark.darkPalette)
 export palette = tokens {
   blue: rgb(0%, 50.56%, 100%),
   red70: rgb(100%, 10.15%, 17.63%),

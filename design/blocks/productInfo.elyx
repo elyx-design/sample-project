@@ -1,6 +1,6 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "design/controls/product.elyx" as product
 import "tokens/colors.elyx" as colors
 import "design/controls/tag.elyx" as tag
@@ -12,7 +12,7 @@ export productInfo = frame {
     stack: {
       direction: .column,
       justify-content: .center,
-      item-gap: Spacing.gap.xlarge
+      item-gap: spacing.gap.xlarge
     }
   },
   children: [productPreview, productDetails],
@@ -25,7 +25,7 @@ export productInfo = frame {
 
 productDetails = frame {
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.large}},
   children: [productCopy, ratingTag],
 
   ratingTag = frame : tag.iconAndLabel {
@@ -41,7 +41,7 @@ productDetails = frame {
 
 productCopy = frame {
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.xsmall}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.xsmall}},
   overflow: .clip,
   children: [productName, subtitle],
 
@@ -50,8 +50,8 @@ productCopy = frame {
     top: 344px,
     width: 100%,
     fill: colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.productName,
-    font-size: Typography.fontSize.xlarge,
+    contents: strings.componentDefaults.productName,
+    font-size: typography.fontSize.xlarge,
     font-style: "SemiBold"
   }
 
@@ -60,8 +60,8 @@ productCopy = frame {
     top: 364px,
     width: 100%,
     fill: colors.theme.contrastAlpha70,
-    contents: Strings.componentDefaults.subtitle,
-    font-size: Typography.fontSize.medium,
+    contents: strings.componentDefaults.subtitle,
+    font-size: typography.fontSize.medium,
     font-style: "Medium"
   }
 }

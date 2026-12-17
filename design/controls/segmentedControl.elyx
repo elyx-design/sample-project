@@ -1,20 +1,20 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/colors.elyx" as Colors
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
-import "tokens/radius.elyx" as Radius
+import "tokens/strings.elyx" as strings
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
+import "tokens/radius.elyx" as radius
 
 @variants(small)
 export medium = frame {
   left: 623px,
   top: 656px,
   width: 100%,
-  height: Spacing.size.medium,
+  height: spacing.size.medium,
   layout: {stack: {justify-content: .center, align-items: .center}},
-  fill: Colors.controls.surface,
-  corner-radius: Radius.radius.full,
+  fill: colors.controls.surface,
+  corner-radius: radius.radius.full,
   overflow: .clip,
-  padding: Spacing.padding.xsmall,
+  padding: spacing.padding.xsmall,
   children: [leadingSegment, middleSegment, trailingSegment],
 
   leadingSegment = frame : mediumSelected {
@@ -41,25 +41,25 @@ export mediumSelected = frame {
   left: 623px,
   top: 736px,
   width: .auto,
-  height: Spacing.size.small,
+  height: spacing.size.small,
   layout: {stack: {justify-content: .center, align-items: .center}},
   fill: {
     linear-gradient: {
       angle: 180deg,
       stops: [
-        stop(0%, Colors.gradients.surfaceTop),
-        stop(100%, Colors.gradients.surfaceBottom)
+        stop(0%, colors.gradients.surfaceTop),
+        stop(100%, colors.gradients.surfaceBottom)
       ]
     }
   },
   border: {
-    color: Colors.theme.contrastAlpha25,
+    color: colors.theme.contrastAlpha25,
     width: 0.5px,
     position: .outside
   },
   shadow: {
     drop-shadow: {
-      color: Colors.primitives.blackAlpha05,
+      color: colors.primitives.blackAlpha05,
       offset: point(0px, 1px),
       blur-radius: 0px,
       spread: 0px,
@@ -67,17 +67,17 @@ export mediumSelected = frame {
       visible: .false
     }
   },
-  corner-radius: Radius.radius.full,
-  padding-left: Spacing.padding.medium,
-  padding-right: Spacing.padding.medium,
+  corner-radius: radius.radius.full,
+  padding-left: spacing.padding.medium,
+  padding-right: spacing.padding.medium,
   children: label,
 
   label = text {
     left: 0px,
     top: 0px,
-    fill: Colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.item,
-    font-size: Typography.fontSize.small,
+    fill: colors.theme.contrastStrongest,
+    contents: strings.componentDefaults.item,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 }
@@ -89,7 +89,7 @@ mediumInactive = frame : mediumSelected {
   fill[0]: .nil,
 
   label {
-    fill[0].color: Colors.theme.contrastAlpha50
+    fill[0].color: colors.theme.contrastAlpha50
   }
 }
 
@@ -98,7 +98,7 @@ small = frame : medium {
   top: 656px,
   width: .auto,
   height: .auto,
-  fill[0].color: Colors.theme.contrastFaint,
+  fill[0].color: colors.theme.contrastFaint,
   overrides: [
     insert(smallLeadingSegment, after = .nil),
     remove(medium.leadingSegment)
@@ -121,14 +121,14 @@ smallInactive = frame : mediumSelected {
   left: 756px,
   top: 812px,
   height: .auto,
-  padding-top: Spacing.padding.xsmall,
-  padding-bottom: Spacing.padding.xsmall,
+  padding-top: spacing.padding.xsmall,
+  padding-bottom: spacing.padding.xsmall,
   border[0]: .nil,
   fill[0]: .nil,
   shadow[0]: .nil,
 
   label {
-    fill[0].color: Colors.theme.contrastAlpha50
+    fill[0].color: colors.theme.contrastAlpha50
   }
 }
 
@@ -136,6 +136,6 @@ smallSelected = frame : mediumSelected {
   left: 756px,
   top: 736px,
   height: .auto,
-  padding-top: Spacing.padding.xsmall,
-  padding-bottom: Spacing.padding.xsmall
+  padding-top: spacing.padding.xsmall,
+  padding-bottom: spacing.padding.xsmall
 }

@@ -1,8 +1,8 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "design/blocks/productInfo.elyx" as productInfo
-import "tokens/radius.elyx" as Radius
+import "tokens/radius.elyx" as radius
 import "tokens/colors.elyx" as colors
 import "design/controls/tag.elyx" as tag
 import "design/blocks/siteHeader.elyx" as siteHeader
@@ -80,28 +80,28 @@ export MovieUI = frame {
 
           label {
             fill[0].color: colors.theme.baseAlpha70,
-            contents: Strings.navigation.favourites
+            contents: strings.navigation.favorites
           }
         }
 
         accountCompany {
           label {
             fill[0].color: colors.theme.baseAlpha70,
-            contents: Strings.status.live
+            contents: strings.status.live
           }
         }
 
         accountPricing {
           label {
             fill[0].color: colors.theme.baseAlpha70,
-            contents: Strings.navigation.tvShows
+            contents: strings.navigation.tvShows
           }
         }
 
         accountProduct {
           label {
             fill[0].color: colors.theme.baseAlpha70,
-            contents: Strings.navigation.movies
+            contents: strings.navigation.movies
           }
         }
       }
@@ -122,7 +122,7 @@ movieContent = frame {
     stack: {
       direction: .column,
       align-items: .center,
-      item-gap: Spacing.gap.large
+      item-gap: spacing.gap.large
     }
   },
   padding-top: 0px,
@@ -142,7 +142,7 @@ movieContent = frame {
 
   movieDetails = frame {
     width: 100%,
-    layout: {stack: {item-gap: Spacing.gap.xxlarge}},
+    layout: {stack: {item-gap: spacing.gap.xxlarge}},
     children: [details, gallerySection]
   }
 }
@@ -157,7 +157,7 @@ movieHero = frame {
       direction: .column,
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.large
+      item-gap: spacing.gap.large
     }
   },
   padding-top: 0px,
@@ -180,14 +180,14 @@ movieTitleRow = frame {
     top: 852px,
     fill: colors.primitives.white,
     contents: "Silent Hues",
-    font-size: Typography.fontSize.xxxlarge,
+    font-size: typography.fontSize.xxxlarge,
     font-style: "SemiBold"
   }
 }
 
 movieTags = frame {
   height: 100%,
-  layout: {stack: {item-gap: Spacing.gap.small}},
+  layout: {stack: {item-gap: spacing.gap.small}},
   children: [genreTag, themeTag],
 
   genreTag = frame : tag.tagTransparent {
@@ -211,7 +211,7 @@ movieTags = frame {
 
 details = frame {
   width: 100%,
-  layout: {stack: {item-gap: Spacing.gap.xxlarge}},
+  layout: {stack: {item-gap: spacing.gap.xxlarge}},
   children: [movieInfo, aboutSection],
 
   movieInfo = frame : productInfo.productInfo {
@@ -250,7 +250,7 @@ aboutSection = frame {
     stack: {
       direction: .column,
       align-items: .center,
-      item-gap: Spacing.gap.large
+      item-gap: spacing.gap.large
     }
   },
   children: [
@@ -275,7 +275,7 @@ aboutSection = frame {
 
   castSections = frame {
     width: 100%,
-    layout: {stack: {item-gap: Spacing.gap.large}},
+    layout: {stack: {item-gap: spacing.gap.large}},
     children: [starringSection, crewSection]
   }
 
@@ -298,7 +298,7 @@ synopsisSection = frame {
     stack: {
       direction: .column,
       align-items: .center,
-      item-gap: Spacing.gap.small
+      item-gap: spacing.gap.small
     }
   },
   children: [synopsisHeading, synopsisBody],
@@ -308,8 +308,8 @@ synopsisSection = frame {
     top: 826px,
     width: 100%,
     fill: colors.primitives.white,
-    contents: Strings.labels.synopsis,
-    font-size: Typography.fontSize.large,
+    contents: strings.labels.synopsis,
+    font-size: typography.fontSize.large,
     font-style: "Bold"
   }
 
@@ -320,7 +320,7 @@ synopsisSection = frame {
     fill: colors.primitives.white70,
     contents: "A rising performance artist begins to lose the line between the faces she paints and the self underneath. As each new piece grows bolder, so does the fracture between who she shows the world and who she has left in private. Chroma is an intimate portrait of identity, spectacle, and the cost of being seen.",
     font-style: "Light",
-    line-height: Typography.lineHeight.relaxed
+    line-height: typography.lineHeight.relaxed
   }
 }
 
@@ -328,7 +328,7 @@ starringSection = frame {
   left: 20px,
   top: 109px,
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.medium}},
   children: [starringHeading, actors],
 
   starringHeading = text {
@@ -336,21 +336,21 @@ starringSection = frame {
     top: 826px,
     width: 100%,
     fill: colors.primitives.white,
-    contents: Strings.labels.starring,
-    font-size: Typography.fontSize.large,
+    contents: strings.labels.starring,
+    font-size: typography.fontSize.large,
     font-style: "Bold"
   }
 
   actors = frame {
     width: 100%,
-    layout: {stack: {direction: .column, item-gap: Spacing.gap.xsmall}},
+    layout: {stack: {direction: .column, item-gap: spacing.gap.xsmall}},
     children: [niaActor, danielActor, simoneActor, graceActor]
   }
 }
 
 niaActor = frame {
   width: 100%,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.small}},
   children: [niaAvatar, niaName],
 
   niaAvatar = frame : avatar.xsmallPhoto {
@@ -381,7 +381,7 @@ danielActor = frame {
   left: 20px,
   top: 83px,
   width: 100%,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.small}},
   children: [danielAvatar, danielName],
 
   danielAvatar = frame : avatar.xsmallPhoto {
@@ -412,7 +412,7 @@ simoneActor = frame {
   left: 40px,
   top: 103px,
   width: 100%,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.small}},
   children: [simoneAvatar, simoneName],
 
   simoneAvatar = frame : avatar.xsmallPhoto {
@@ -443,7 +443,7 @@ graceActor = frame {
   left: 60px,
   top: 123px,
   width: 100%,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.small}},
   children: [graceAvatar, graceName],
 
   graceAvatar = frame : avatar.xsmallPhoto {
@@ -474,7 +474,7 @@ crewSection = frame {
   left: 40px,
   top: 129px,
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.medium}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.medium}},
   children: [crewHeading, crewCredits],
 
   crewHeading = text {
@@ -482,8 +482,8 @@ crewSection = frame {
     top: 826px,
     width: 100%,
     fill: colors.primitives.white,
-    contents: Strings.labels.castAndCrew,
-    font-size: Typography.fontSize.large,
+    contents: strings.labels.castAndCrew,
+    font-size: typography.fontSize.large,
     font-style: "Bold"
   }
 }
@@ -492,7 +492,7 @@ crewCredits = frame {
   left: 0px,
   top: 31px,
   width: 100%,
-  layout: {stack: {item-gap: Spacing.gap.small}},
+  layout: {stack: {item-gap: spacing.gap.small}},
   children: crewText,
 
   crewText = text {
@@ -509,7 +509,7 @@ crewCredits = frame {
     ],
     contents: "Director: Amara Vale\nWritten by: Amara Vale, Julian Foss\nProduced by: Rina Kapoor, Marcus Bell\nCinematography: Yusuf Adeyemi\nOriginal Score: Lena Vasquez",
     font-style: "Light",
-    line-height: Typography.lineHeight.relaxed
+    line-height: typography.lineHeight.relaxed
   }
 }
 
@@ -521,7 +521,7 @@ ratingsSummary = frame {
     stack: {
       direction: .column,
       align-items: .center,
-      item-gap: Spacing.gap.small
+      item-gap: spacing.gap.small
     }
   },
   children: ratingsText,
@@ -533,13 +533,13 @@ ratingsSummary = frame {
     fill: colors.primitives.white70,
     contents: "Critics: 89% Fresh • Audience: 76% • IMDb: 7.8 / 10 • Metascore: 82",
     font-style: "Light",
-    line-height: Typography.lineHeight.relaxed
+    line-height: typography.lineHeight.relaxed
   }
 }
 
 gallerySection = frame {
   height: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.large}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.large}},
   children: [galleryHeading, galleryThumbnails],
 
   galleryHeading = text {
@@ -547,15 +547,15 @@ gallerySection = frame {
     top: 141px,
     width: 100%,
     fill: colors.primitives.white,
-    contents: Strings.labels.gallery,
-    font-size: Typography.fontSize.large,
+    contents: strings.labels.gallery,
+    font-size: typography.fontSize.large,
     font-style: "Bold"
   }
 }
 
 galleryThumbnails = frame {
   width: 100%,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.small}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.small}},
   children: [featuredThumbnail, thumbnailRow],
 
   featuredThumbnail = frame : thumbnailImage.thumbnailVideo {
@@ -563,7 +563,7 @@ galleryThumbnails = frame {
     top: 283.2895px,
     width: 234px,
     height: 145px,
-    corner-radius: Radius.radius.xsmall,
+    corner-radius: radius.radius.xsmall,
     border[0].color: colors.primitives.whiteAlpha10,
     fill[0].image.ref: thumb10,
     fill[1]: .nil
@@ -572,7 +572,7 @@ galleryThumbnails = frame {
 
 thumbnailRow = frame {
   width: 100%,
-  layout: {stack: {item-gap: Spacing.gap.small}},
+  layout: {stack: {item-gap: spacing.gap.small}},
   children: [secondaryThumbnail, tertiaryThumbnail],
 
   secondaryThumbnail = frame : thumbnailImage.thumbnailImage {
@@ -580,7 +580,7 @@ thumbnailRow = frame {
     top: 303.2895px,
     width: 100%,
     height: 76px,
-    corner-radius: Radius.radius.xsmall,
+    corner-radius: radius.radius.xsmall,
     border[0].color: colors.primitives.whiteAlpha10,
     fill[0].image.ref: thumb11,
     fill[1]: .nil,
@@ -599,7 +599,7 @@ thumbnailRow = frame {
     top: 491.2895px,
     width: 100%,
     height: 76px,
-    corner-radius: Radius.radius.xsmall,
+    corner-radius: radius.radius.xsmall,
     border[0].color: colors.primitives.whiteAlpha10,
     fill[0].image.ref: thumb12,
     fill[1]: .nil,

@@ -1,6 +1,6 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "tokens/colors.elyx" as colors
 import "images/thumbnails/thumb01.jpg" as thumb01
 import "icons/20 pixels/heart-20.svg" as heart20
@@ -28,7 +28,7 @@ export thumbnailImage = frame {
     }
   ],
   overflow: .clip,
-  padding: Spacing.padding.medium,
+  padding: spacing.padding.medium,
   children: [actions, imageName],
 
   imageName = text {
@@ -36,8 +36,8 @@ export thumbnailImage = frame {
     top: 197px,
     width: 100%,
     fill: colors.primitives.white70,
-    contents: Strings.componentDefaults.imageName,
-    font-size: Typography.fontSize.small,
+    contents: strings.componentDefaults.imageName,
+    font-size: typography.fontSize.small,
     font-style: "Medium"
   }
 }
@@ -80,7 +80,7 @@ thumbnailVideo = frame : thumbnailImage {
     }
 
     label {
-      contents: Strings.actions.watchTrailer
+      contents: strings.actions.watchTrailer
     }
   }
 }

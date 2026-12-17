@@ -1,5 +1,5 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
 import "design/blocks/videoPlayer.elyx" as videoPlayer
 import "tokens/radius.elyx" as radius
 import "tokens/colors.elyx" as colors
@@ -35,25 +35,25 @@ export liveEvent = frame {
       siteHeader.accountNav {
         accountResources {
           label {
-            contents: Strings.navigation.playlists
+            contents: strings.navigation.playlists
           }
         }
 
         accountCompany {
           label {
-            contents: Strings.navigation.categories
+            contents: strings.navigation.categories
           }
         }
 
         accountPricing {
           label {
-            contents: Strings.navigation.browse
+            contents: strings.navigation.browse
           }
         }
 
         accountProduct {
           label {
-            contents: Strings.status.liveNow
+            contents: strings.status.liveNow
           }
         }
       }
@@ -96,7 +96,7 @@ eventVideo = frame {
     stack: {
       direction: .column,
       align-items: .end,
-      item-gap: Spacing.gap.xxsmall
+      item-gap: spacing.gap.xxsmall
     }
   },
   overflow: .scroll,
@@ -128,7 +128,7 @@ eventVideo = frame {
     videoPlayer.headerRow {
       eventHeader {
         smallSubtitle {
-          contents: Strings.liveEvent.streamTitle
+          contents: strings.liveEvent.streamTitle
         }
 
         smallTitle {
@@ -144,11 +144,11 @@ aboutSection = frame {
   top: 654px,
   width: 100%,
   height: 320px,
-  layout: {stack: {direction: .column, item-gap: Spacing.gap.xxlarge}},
+  layout: {stack: {direction: .column, item-gap: spacing.gap.xxlarge}},
   fill: {image: {ref: bikeBGBanner}},
   corner-radius: radius.radius.small,
   corner-smoothing: radius.radius.smoothing,
-  padding: Spacing.padding.xlarge,
+  padding: spacing.padding.xlarge,
   children: [channelSummary, actionButtons],
 
   channelSummary = frame : userSummary.small {
@@ -158,7 +158,7 @@ aboutSection = frame {
     smallHeader {
       smallSubtitle {
         fill[0].color: colors.primitives.white70,
-        contents: Strings.liveEvent.channelDescription
+        contents: strings.liveEvent.channelDescription
       }
 
       smallTitle {
@@ -173,7 +173,7 @@ aboutSection = frame {
 
 actionButtons = frame {
   width: 100%,
-  layout: {stack: {item-gap: Spacing.gap.small}},
+  layout: {stack: {item-gap: spacing.gap.small}},
   children: [followButton, giftButton, subscribeButton],
 
   followButton = frame : button.small {
@@ -181,7 +181,7 @@ actionButtons = frame {
     top: 58px,
 
     smallLabel {
-      contents: Strings.actions.follow
+      contents: strings.actions.follow
     }
   }
 
@@ -190,7 +190,7 @@ actionButtons = frame {
     top: 78px,
 
     smallLabel {
-      contents: Strings.actions.giftSubscription
+      contents: strings.actions.giftSubscription
     }
   }
 
@@ -199,7 +199,7 @@ actionButtons = frame {
     top: 98px,
 
     smallLabel {
-      contents: Strings.actions.subscribeDiscount
+      contents: strings.actions.subscribeDiscount
     }
   }
 }

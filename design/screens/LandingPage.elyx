@@ -1,8 +1,8 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
 import "images/background/night.jpg" as night
 import "design/blocks/siteHeader.elyx" as siteHeader
-import "tokens/radius.elyx" as Radius
+import "tokens/radius.elyx" as radius
 import "tokens/colors.elyx" as colors
 import "design/controls/button.elyx" as button
 import "design/blocks/header.elyx" as header
@@ -29,8 +29,8 @@ export LandingPage = frame {
   layout: {stack: {direction: .column, align-items: .center, item-gap: 248px}},
   fill: [colors.theme.base, {mix-blend-mode: .multiply, image: {ref: night}}],
   overflow: .scroll,
-  padding-top: Spacing.padding.xxlarge,
-  padding-bottom: Spacing.padding.xxlarge,
+  padding-top: spacing.padding.xxlarge,
+  padding-bottom: spacing.padding.xxlarge,
   children: [top, featureSection, gallerySection]
 }
 
@@ -72,7 +72,7 @@ heroContent = frame {
     stack: {
       direction: .column,
       align-items: .center,
-      item-gap: Spacing.gap.huge
+      item-gap: spacing.gap.huge
     }
   },
   children: [heroHeading, heroActions],
@@ -84,11 +84,11 @@ heroContent = frame {
 
     largeTitle {
       width: 100%,
-      contents: Strings.landingPage.heroTitle
+      contents: strings.landingPage.heroTitle
     }
 
     largeSubtitle {
-      contents: Strings.landingPage.heroDescription
+      contents: strings.landingPage.heroDescription
     }
   }
 }
@@ -99,7 +99,7 @@ heroActions = frame {
     stack: {
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.xlarge
+      item-gap: spacing.gap.xlarge
     }
   },
   children: [getStartedButton, watchDemoLabel],
@@ -109,7 +109,7 @@ heroActions = frame {
     top: 353px,
 
     mediumLabel {
-      contents: Strings.actions.getStarted
+      contents: strings.actions.getStarted
     }
   }
 
@@ -117,7 +117,7 @@ heroActions = frame {
     left: 854px,
     top: 477px,
     fill: colors.theme.contrastAlpha50,
-    contents: Strings.actions.watchDemo,
+    contents: strings.actions.watchDemo,
     font-style: "SemiBold"
   }
 }
@@ -128,7 +128,7 @@ featureSection = frame {
     stack: {
       direction: .column,
       align-items: .center,
-      item-gap: Spacing.gap.huge
+      item-gap: spacing.gap.huge
     }
   },
   children: [bottom, base],
@@ -138,7 +138,7 @@ featureSection = frame {
     top: 840px,
     width: 60%,
     height: .auto,
-    layout: {stack: {align-items: .center, item-gap: Spacing.gap.xxlarge}},
+    layout: {stack: {align-items: .center, item-gap: spacing.gap.xxlarge}},
     children: [layer1, layer2, layer3]
   }
 
@@ -151,7 +151,7 @@ featureSection = frame {
 
     label {
       fill[0].color: colors.theme.baseAlpha70,
-      contents: Strings.actions.scrollDown
+      contents: strings.actions.scrollDown
     }
 
     tagIcon {
@@ -166,11 +166,11 @@ layer1 = frame {
   top: 0px,
   width: 100%,
   height: 100%,
-  layout: {stack: {item-gap: Spacing.gap.medium}},
+  layout: {stack: {item-gap: spacing.gap.medium}},
   fill: colors.theme.baseAlpha50,
   filter: {type: .background-blur, radius: 40px},
-  corner-radius: Radius.radius.medium,
-  padding: Spacing.padding.large,
+  corner-radius: radius.radius.medium,
+  padding: spacing.padding.large,
   children: [directIcon, directHeader],
 
   directIcon = asset {
@@ -186,11 +186,11 @@ layer1 = frame {
     top: 0px,
 
     smallSubtitle {
-      contents: Strings.landingPage.minimalDescription
+      contents: strings.landingPage.minimalDescription
     }
 
     smallTitle {
-      contents: Strings.landingPage.minimalTitle
+      contents: strings.landingPage.minimalTitle
     }
   }
 }
@@ -200,11 +200,11 @@ layer2 = frame {
   top: 0px,
   width: 100%,
   height: 100%,
-  layout: {stack: {item-gap: Spacing.gap.medium}},
+  layout: {stack: {item-gap: spacing.gap.medium}},
   fill: colors.theme.baseAlpha50,
   filter: {type: .background-blur, radius: 40px},
-  corner-radius: Radius.radius.medium,
-  padding: Spacing.padding.large,
+  corner-radius: radius.radius.medium,
+  padding: spacing.padding.large,
   children: [reliabilityIcon, steadyHeader],
 
   reliabilityIcon = asset {
@@ -220,11 +220,11 @@ layer2 = frame {
     top: 0px,
 
     smallSubtitle {
-      contents: Strings.landingPage.reliabilityDescription
+      contents: strings.landingPage.reliabilityDescription
     }
 
     smallTitle {
-      contents: Strings.landingPage.reliabilityTitle
+      contents: strings.landingPage.reliabilityTitle
     }
   }
 }
@@ -234,11 +234,11 @@ layer3 = frame {
   top: 0px,
   width: 100%,
   height: 100%,
-  layout: {stack: {item-gap: Spacing.gap.medium}},
+  layout: {stack: {item-gap: spacing.gap.medium}},
   fill: colors.theme.baseAlpha50,
   filter: {type: .background-blur, radius: 40px},
-  corner-radius: Radius.radius.medium,
-  padding: Spacing.padding.large,
+  corner-radius: radius.radius.medium,
+  padding: spacing.padding.large,
   children: [collaborationIcon, teamHeader],
 
   collaborationIcon = asset {
@@ -254,11 +254,11 @@ layer3 = frame {
     top: 0px,
 
     smallSubtitle {
-      contents: Strings.landingPage.collaborationDescription
+      contents: strings.landingPage.collaborationDescription
     }
 
     smallTitle {
-      contents: Strings.landingPage.collaborationTitle
+      contents: strings.landingPage.collaborationTitle
     }
   }
 }
@@ -275,11 +275,11 @@ gallerySection = frame {
 
     largeTitle {
       width: 100%,
-      contents: Strings.landingPage.galleryTitle
+      contents: strings.landingPage.galleryTitle
     }
 
     largeSubtitle {
-      contents: Strings.landingPage.galleryDescription
+      contents: strings.landingPage.galleryDescription
     }
   }
 

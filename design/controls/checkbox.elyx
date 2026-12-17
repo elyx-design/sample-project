@@ -1,5 +1,8 @@
-import "tokens/colors.elyx" as Colors
-import "tokens/radius.elyx" as Radius
+import "tokens/colors.elyx" as colors
+import "tokens/radius.elyx" as radius
+
+@with-context(appearance="dark")
+file {}
 
 @variants(off, mixed)
 export on = frame {
@@ -12,13 +15,13 @@ export on = frame {
     linear-gradient: {
       angle: 180deg,
       stops: [
-        stop(0%, Colors.gradients.emphasisTop),
-        stop(100%, Colors.gradients.emphasisBottom)
+        stop(0%, colors.gradients.emphasisTop),
+        stop(100%, colors.gradients.emphasisBottom)
       ]
     }
   },
-  border: {color: Colors.primitives.blackAlpha10, width: 0.5px},
-  corner-radius: Radius.radius.full,
+  border: {color: colors.primitives.blackAlpha10, width: 0.5px},
+  corner-radius: radius.radius.full,
   overflow: .clip,
   padding: 3px,
   children: knob,
@@ -32,12 +35,12 @@ export on = frame {
       linear-gradient: {
         angle: 180deg,
         stops: [
-          stop(0%, Colors.gradients.surfaceTop),
-          stop(100%, Colors.gradients.surfaceBottom)
+          stop(0%, colors.gradients.surfaceTop),
+          stop(100%, colors.gradients.surfaceBottom)
         ]
       }
     },
-    corner-radius: Radius.radius.full
+    corner-radius: radius.radius.full
   }
 }
 

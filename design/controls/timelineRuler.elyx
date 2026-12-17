@@ -1,6 +1,6 @@
 import "tokens/colors.elyx" as colors
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "tokens/radius.elyx" as radius
 
 export timelineRuler = frame {
@@ -11,7 +11,7 @@ export timelineRuler = frame {
     stack: {
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.small
+      item-gap: spacing.gap.small
     }
   },
   overflow: .clip,
@@ -58,7 +58,7 @@ export timeMarker = frame {
     height: 15px,
     fill: colors.primitives.white,
     contents: "0",
-    font-size: Typography.fontSize.xsmall,
+    font-size: typography.fontSize.xsmall,
     align: .center
   }
 }

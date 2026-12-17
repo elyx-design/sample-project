@@ -56,7 +56,7 @@ export navigation = tokens {
   playlists: "Playlists",
   categories: "Categories",
   browse: "Browse",
-  favourites: "Favourites",
+  favorites: "Favorites",
   tvShows: "TV Shows",
   movies: "Movies",
   privacy: "Privacy",
@@ -187,16 +187,15 @@ export pricingPage = tokens {
 @variants(fr.sampleProject)
 export sampleProject = tokens {
   welcomeTitle: "Welcome to the Elyx sample project",
-  welcomeDescription: "This project demonstrates best practices for organizing and building with .elyx files.",
-  structureDescription: "UI files live under design/ in four layers: controls, blocks, screens, and flows.",
-  controlsTitle: "CONTROLS",
-  controlsDescription: "Controls are focused reusable UI elements such as buttons, text fields, tags, and avatars.",
-  blocksTitle: "BLOCKS",
-  blocksDescription: "Blocks combine controls into reusable interface sections such as panels, menus, forms, and alerts.",
-  screensTitle: "SCREENS",
-  screensDescription: "Screens are complete views or standalone states such as Sign in, Dashboard, Settings, or Account.",
-  flowsTitle: "FLOWS",
-  flowsDescription: "Flows connect screens into multi-step journeys and hold flow-specific annotations.",
-  assetsDescription: "The project also includes folders for assets such as images and icons. Add a /fonts folder if the project needs custom fonts.",
-  tokensDescription: "The tokens/ folder contains related token families, such as color, typography, spacing, and radius, that are referenced throughout the project."
+  conceptsTitle: "Elyx concepts",
+  introDescription: "Elyx is a new take on design. We believe design needs to get closer to development and friendlier to agents.",
+  introDetails: "Rather than large, opaque design files, Elyx splits design up into many small files; agent-friendly and git-friendly. We’re also moving design to where developers live, in the codebase. By following this approach, you can create a knowledge base for your product.",
+  componentsTitle: "COMPONENTS",
+  componentsDescription: "We encourage you to create components from simple controls to entire views. Think of Elyx as the knowledge base of your project.",
+  projectTitle: "A PROJECT IS THE UNIT",
+  projectDescription: "This sample project contains dozens of small files. Use a single project for a product you are working on — from a website to an app.",
+  agentsTitle: "AGENTS AND DEVELOPERS",
+  agentsDescription: "Elyx is stored as plain text files: easy for agents to read, and friendly to git. Agents can translate .elyx files to whatever you want. No need for an MCP; the files are already on your computer.",
+  structureDescription: "This project demonstrates best practices for organizing and building with .elyx files. Fundamentally everything is just a component, but for organizational purposes we group these components in four folders: controls, blocks, screens, and flows.\n\nThe project also includes folders for assets such as images and icons. Add a fonts folder if the project needs custom fonts.",
+  tokensDescription: "The tokens folder contains related token families, such as color, typography, spacing, and radius, that are referenced throughout the project."
 }

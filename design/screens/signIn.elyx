@@ -1,8 +1,8 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
+import "tokens/strings.elyx" as strings
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
 import "design/blocks/authForm.elyx" as AuthForm
-import "tokens/colors.elyx" as Colors
+import "tokens/colors.elyx" as colors
 import "design/blocks/avatarGroup.elyx" as profileGroup
 import "images/background/desert.png" as desert
 import "design/screens/AIchat.elyx" as AIchat
@@ -20,7 +20,7 @@ export signInScreen = frame {
   height: 810px,
   layout: {stack: {direction: .column, align-items: .center, item-gap: 48px}},
   fill: [
-    Colors.gradients.surfaceTop,
+    colors.gradients.surfaceTop,
     {mix-blend-mode: .multiply, image: {ref: desert}}
   ],
   overflow: .clip,
@@ -38,7 +38,7 @@ content = frame {
       direction: .column,
       justify-content: .center,
       align-items: .center,
-      item-gap: Spacing.gap.huge
+      item-gap: spacing.gap.huge
     }
   },
   children: [signInForm, activeUsers, footerLinks],
@@ -61,7 +61,7 @@ content = frame {
 
     profileGroup.bottomCount {
       bottomCountText {
-        fill[0].color: Colors.primitives.white70,
+        fill[0].color: colors.primitives.white70,
         contents: "+28k online"
       }
     }
@@ -78,20 +78,20 @@ footerLinks = frame {
   children: [privacy, terms, help],
 
   privacy = text {
-    fill: Colors.primitives.white50,
-    contents: Strings.navigation.privacy,
-    font-size: Typography.fontSize.small
+    fill: colors.primitives.white50,
+    contents: strings.navigation.privacy,
+    font-size: typography.fontSize.small
   }
 
   terms = text {
-    fill: Colors.primitives.white50,
-    contents: Strings.navigation.terms,
-    font-size: Typography.fontSize.small
+    fill: colors.primitives.white50,
+    contents: strings.navigation.terms,
+    font-size: typography.fontSize.small
   }
 
   help = text {
-    fill: Colors.primitives.white50,
-    contents: Strings.navigation.help,
-    font-size: Typography.fontSize.small
+    fill: colors.primitives.white50,
+    contents: strings.navigation.help,
+    font-size: typography.fontSize.small
   }
 }

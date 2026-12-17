@@ -1,5 +1,5 @@
-import "tokens/spacing.elyx" as Spacing
-import "tokens/radius.elyx" as Radius
+import "tokens/spacing.elyx" as spacing
+import "tokens/radius.elyx" as radius
 import "tokens/colors.elyx" as colors
 
 // Defines reusable card surfaces and variants for solid, transparent,
@@ -14,7 +14,7 @@ export cardBackground = frame {
   height: .auto,
   min-width: 100px,
   min-height: 60px,
-  layout: {stack: {direction: .column, item-gap: Spacing.padding.xlarge}},
+  layout: {stack: {direction: .column, item-gap: spacing.padding.xlarge}},
   fill: colors.theme.base,
   border: {
     color: colors.theme.contrastAlpha25,
@@ -29,10 +29,10 @@ export cardBackground = frame {
       spread: 0px
     }
   },
-  corner-radius: Radius.radius.xlarge,
-  corner-smoothing: Radius.radius.smoothing,
+  corner-radius: radius.radius.xlarge,
+  corner-smoothing: radius.radius.smoothing,
   overflow: .clip,
-  padding: Spacing.padding.xxlarge
+  padding: spacing.padding.xxlarge
 }
 
 transparent = frame : cardBackground {
@@ -54,7 +54,7 @@ none = frame : cardBackground {
 transparentFullRadius = frame : cardBackground {
   left: 275px,
   top: 575px,
-  corner-radius: Radius.radius.full,
+  corner-radius: radius.radius.full,
   fill[0].color: colors.theme.baseAlpha50,
   filter[0].radius: 40px,
   filter[0].type: .background-blur
@@ -63,5 +63,5 @@ transparentFullRadius = frame : cardBackground {
 solidFullRadius = frame : cardBackground {
   left: 275.05px,
   top: 467px,
-  corner-radius: Radius.radius.full
+  corner-radius: radius.radius.full
 }

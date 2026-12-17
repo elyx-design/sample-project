@@ -1,8 +1,8 @@
-import "tokens/strings.elyx" as Strings
-import "tokens/colors.elyx" as Colors
-import "tokens/spacing.elyx" as Spacing
-import "tokens/typography.elyx" as Typography
-import "tokens/radius.elyx" as Radius
+import "tokens/strings.elyx" as strings
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typography
+import "tokens/radius.elyx" as radius
 import "icons/24 pixels/calendar-24.svg" as calendar24
 import "design/controls/button.elyx" as button
 import "icons/20 pixels/arrowUp-20.svg" as arrowUp20
@@ -24,26 +24,26 @@ export textField = frame {
   left: 869px,
   top: 770px,
   width: 100%,
-  height: Spacing.size.medium,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.xsmall}},
-  fill: Colors.theme.base,
+  height: spacing.size.medium,
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.xsmall}},
+  fill: colors.theme.base,
   border: {
-    color: Colors.theme.contrastAlpha25,
+    color: colors.theme.contrastAlpha25,
     width: 0.5px,
     position: .outside
   },
-  corner-radius: Radius.radius.full,
+  corner-radius: radius.radius.full,
   overflow: .clip,
-  padding-left: Spacing.gap.large,
-  padding-right: Spacing.gap.large,
+  padding-left: spacing.gap.large,
+  padding-right: spacing.gap.large,
   children: label,
 
   label = text {
     left: 0px,
     top: 0px,
-    fill: Colors.theme.contrastStrongest,
-    contents: Strings.componentDefaults.label,
-    font-size: Typography.fontSize.medium,
+    fill: colors.theme.contrastStrongest,
+    contents: strings.componentDefaults.label,
+    font-size: typography.fontSize.medium,
     font-style: "Regular"
   }
 }
@@ -53,14 +53,14 @@ placeholder = frame : textField {
   top: 850px,
 
   label {
-    fill[0].color: Colors.theme.contrastMuted
+    fill[0].color: colors.theme.contrastMuted
   }
 }
 
 focused = frame : textField {
   left: 869px,
   top: 930px,
-  border[0].color: Colors.theme.contrastStrongest,
+  border[0].color: colors.theme.contrastStrongest,
   border[0].position: .center,
   border[0].width: 1.5px
 }
@@ -68,20 +68,20 @@ focused = frame : textField {
 error = frame : textField {
   left: 869px,
   top: 1010px,
-  border[0].color: Colors.palette.red70,
+  border[0].color: colors.palette.red70,
   border[0].position: .center,
   border[0].width: 1.5px,
 
   label {
-    fill[0].color: Colors.palette.red70
+    fill[0].color: colors.palette.red70
   }
 }
 
 withIcon = frame : textField {
   left: 989.73px,
   top: 770px,
-  padding-left: Spacing.padding.small,
-  padding-right: Spacing.padding.small,
+  padding-left: spacing.padding.small,
+  padding-right: spacing.padding.small,
   overrides: [insert(defaultIcon, after = .nil)],
 
   defaultIcon = asset {
@@ -89,7 +89,7 @@ withIcon = frame : textField {
     top: 782px,
     width: 24px,
     height: 24px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: calendar24
   }
 }
@@ -97,12 +97,12 @@ withIcon = frame : textField {
 iconPlaceholder = frame : textField {
   left: 988.65px,
   top: 850px,
-  padding-left: Spacing.padding.small,
-  padding-right: Spacing.padding.small,
+  padding-left: spacing.padding.small,
+  padding-right: spacing.padding.small,
   overrides: [insert(placeholderIcon, after = .nil)],
 
   label {
-    fill[0].color: Colors.theme.contrastMuted
+    fill[0].color: colors.theme.contrastMuted
   }
 
   placeholderIcon = asset {
@@ -110,7 +110,7 @@ iconPlaceholder = frame : textField {
     top: 782px,
     width: 24px,
     height: 24px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: search24
   }
 }
@@ -118,9 +118,9 @@ iconPlaceholder = frame : textField {
 iconFocused = frame : textField {
   left: 987.9291px,
   top: 930px,
-  padding-left: Spacing.padding.small,
-  padding-right: Spacing.padding.small,
-  border[0].color: Colors.theme.contrastStrongest,
+  padding-left: spacing.padding.small,
+  padding-right: spacing.padding.small,
+  border[0].color: colors.theme.contrastStrongest,
   border[0].width: 1.5px,
   overrides: [insert(focusedIcon, after = .nil)],
 
@@ -129,7 +129,7 @@ iconFocused = frame : textField {
     top: 782px,
     width: 24px,
     height: 24px,
-    fill: Colors.theme.contrastStrongest,
+    fill: colors.theme.contrastStrongest,
     contents: calendar24
   }
 }
@@ -137,14 +137,14 @@ iconFocused = frame : textField {
 iconError = frame : textField {
   left: 988.2896px,
   top: 1010px,
-  padding-left: Spacing.padding.small,
-  padding-right: Spacing.padding.small,
-  border[0].color: Colors.palette.red70,
+  padding-left: spacing.padding.small,
+  padding-right: spacing.padding.small,
+  border[0].color: colors.palette.red70,
   border[0].width: 1.5px,
   overrides: [insert(errorIcon, after = .nil)],
 
   label {
-    fill[0].color: Colors.palette.red70
+    fill[0].color: colors.palette.red70
   }
 
   errorIcon = asset {
@@ -152,7 +152,7 @@ iconError = frame : textField {
     top: 782px,
     width: 24px,
     height: 24px,
-    fill: Colors.palette.red70,
+    fill: colors.palette.red70,
     contents: calendar24
   }
 }
@@ -160,7 +160,7 @@ iconError = frame : textField {
 withButton = frame : textField {
   left: 1139px,
   top: 770px,
-  padding-right: Spacing.padding.xsmall,
+  padding-right: spacing.padding.xsmall,
   layout.stack.justify-content: .space-between,
   overrides: [insert(submitButton, after = textField.label)],
 
@@ -177,18 +177,18 @@ withButton = frame : textField {
 buttonPlaceholder = frame : textField {
   left: 1142.4px,
   top: 850px,
-  padding-right: Spacing.padding.xsmall,
+  padding-right: spacing.padding.xsmall,
   layout.stack.justify-content: .space-between,
   overrides: [insert(inputActionGroup, after = textField.label)],
 
   label {
-    fill[0].color: Colors.theme.contrastMuted
+    fill[0].color: colors.theme.contrastMuted
   }
 }
 
 inputActionGroup = frame {
   height: .auto,
-  layout: {stack: {align-items: .center, item-gap: Spacing.gap.small}},
+  layout: {stack: {align-items: .center, item-gap: spacing.gap.small}},
   children: [small, placeholderButton],
 
   small = frame : button.smallIcon {
